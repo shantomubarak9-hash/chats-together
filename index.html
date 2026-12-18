@@ -8,119 +8,158 @@
   <title>Chat Together</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div id="app">
+<div id="app">
 
-    <section id="welcomeScreen" class="screen active">
-      <h1>Chat Together</h1>
-      <p>Connect with friends and family.</p>
-      <button id="goLogin">Login</button>
-      <button id="goSignup">Create Account</button>
-    </section>
+  <!-- WELCOME SCREEN -->
+  <section id="welcomeScreen" class="screen active">
+    <h1>Chat Together</h1>
+    <p>Connect with friends and family.</p>
+    <button id="goLogin">Login</button>
+    <button id="goSignup">Create Account</button>
+  </section>
 
-    <section id="signupScreen" class="screen">
-      <h2>Create Account</h2>
-      <input id="signupName" placeholder="Full name">
-      <input id="signupUsername" placeholder="Username">
-      <input id="signupEmail" type="email" placeholder="Email">
-      <input id="signupPassword" type="password" placeholder="Password">
-      <button id="signupBtn">Sign Up</button>
-      <button id="signupBack">Back</button>
-    </section>
+  <!-- SIGNUP SCREEN -->
+  <section id="signupScreen" class="screen">
+    <h2>Create Account</h2>
+    <input id="signupName" placeholder="Full name">
+    <input id="signupUsername" placeholder="Username">
+    <input id="signupEmail" type="email" placeholder="Email">
+    <input id="signupPassword" type="password" placeholder="Password">
+    <button id="signupBtn">Sign Up</button>
+    <button id="signupBack">Back</button>
+  </section>
 
-    <section id="loginScreen" class="screen">
-      <h2>Login</h2>
-      <input id="loginEmail" type="email" placeholder="Email">
-      <input id="loginPassword" type="password" placeholder="Password">
-      <button id="loginBtn">Login</button>
-      <button id="forgotBtn">Forgot Password?</button>
-      <button id="loginBack">Back</button>
-    </section>
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen" class="screen">
+    <h2>Login</h2>
+    <input id="loginEmail" type="email" placeholder="Email">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+    <button id="forgotBtn">Forgot Password?</button>
+    <button id="loginBack">Back</button>
+  </section>
 
-    <section id="verifyScreen" class="screen">
-      <h2>Verify Email</h2>
-      <p>Check your email for the verification link.</p>
-      <button id="resendVerify">Resend Email</button>
-      <button id="checkVerify">I Verified</button>
-    </section>
+  <!-- VERIFY SCREEN -->
+  <section id="verifyScreen" class="screen">
+    <h2>Verify Email</h2>
+    <p>Check your email for the verification link.</p>
+    <button id="resendVerify">Resend Email</button>
+    <button id="checkVerify">I Verified</button>
+  </section>
 
-    <section id="homeScreen" class="screen">
-      <header class="topbar">
-        <h2>Chat Together</h2>
-        <button id="menuBtn">☰</button>
-      </header>
-      <input id="friendSearch" placeholder="Search chats">
-      <nav class="tabs">
-        <button>Chats</button>
-        <button>Updates</button>
-        <button>Communities</button>
-        <button>Calls</button>
-      </nav>
-      <div id="chatList"></div>
-      <div id="communityList"></div>
-      
-<nav class="bottom-nav">
-  <button class="nav-item active" data-tab="chats">
-    <span>💬</span>
-    Chats
-  </button>
-  <button class="nav-item" data-tab="updates">
-    <span>◉</span>
-    Updates
-  </button>
-  <button class="nav-item" data-tab="groups">
-    <span>👥</span>
-    Groups
-  </button>
-  <button class="nav-item" data-tab="calls">
-    <span>☎</span>
-    Calls
-  </button>
-  <button class="nav-item" data-tab="settings">
-    <span>⚙</span>
-    Settings
-  </button>
-</nav>
+  <!-- HOME SCREEN -->
+  <section id="homeScreen" class="screen">
 
-      <button id="newChatBtn">New Chat</button>
-    </section>
+    <header class="topbar">
+      <h2>Chat Together</h2>
+      <button id="menuBtn">☰</button>
+    </header>
 
-    <section id="chatScreen" class="screen">
-      <header class="topbar">
-        <button id="backHome">←</button>
-        <div>
-          <strong id="chatFriendName">Friend</strong>
-          <small id="chatFriendStatus"></small>
-        </div>
-      </header>
-      <div id="messages"></div>
-      <div id="replyBar" hidden>
-        <span id="replyBarText"></span>
-        <button id="cancelReply">×</button>
+    <input
+      id="friendSearch"
+      placeholder="Search or enter username"
+    >
+
+    <nav class="tabs">
+      <button>Chats</button>
+      <button>Updates</button>
+      <button>Communities</button>
+      <button>Calls</button>
+    </nav>
+
+    <!-- CHAT LIST -->
+    <div id="chatList"></div>
+
+    <!-- GROUP LIST -->
+    <div id="communityList" style="display:none;"></div>
+
+    <!-- NEW CHAT -->
+    <button id="newChatBtn">＋ New Chat</button>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+      <button class="nav-item active" data-tab="chats">
+        <span>💬</span>
+        Chats
+      </button>
+
+      <button class="nav-item" data-tab="updates">
+        <span>◉</span>
+        Updates
+      </button>
+
+      <button class="nav-item" data-tab="groups">
+        <span>👥</span>
+        Groups
+      </button>
+
+      <button class="nav-item" data-tab="calls">
+        <span>☎</span>
+        Calls
+      </button>
+
+      <button class="nav-item" data-tab="settings">
+        <span>⚙</span>
+        Settings
+      </button>
+
+    </nav>
+
+  </section>
+
+  <!-- CHAT SCREEN -->
+  <section id="chatScreen" class="screen">
+
+    <header class="topbar">
+      <button id="backHome">←</button>
+      <div>
+        <strong id="chatFriendName">Friend</strong>
+        <small id="chatFriendStatus"></small>
       </div>
-      <footer class="composer">
-        <button id="attachBtn">＋</button>
-        <input id="messageInput" placeholder="Message">
-        <button id="sendBtn">Send</button>
-      </footer>
-    </section>
+    </header>
 
-    <section id="settingsScreen" class="screen">
-      <button id="settingsBack">← Back</button>
-      <div id="profileAvatar"></div>
-      <h2 id="profileName"></h2>
-      <p id="profileUsername"></p>
-      <button id="editProfileBtn">Edit Profile</button>
-      <button id="logoutBtn">Logout</button>
-    </section>
+    <div id="messages"></div>
 
-    <div id="modalContainer"></div>
-    <div id="appToast"></div>
+    <div id="replyBar" hidden>
+      <span id="replyBarText"></span>
+      <button id="cancelReply">×</button>
+    </div>
 
-  </div>
+    <footer class="composer">
+      <button id="attachBtn">＋</button>
+      <input id="messageInput" placeholder="Message">
+      <button id="sendBtn">➤</button>
+    </footer>
 
-  <script type="module" src="firebase.js"></script>
-  <script type="module" src="app.js"></script>
-  <script type="module" src="features.js"></script>
+  </section>
+
+  <!-- SETTINGS SCREEN -->
+  <section id="settingsScreen" class="screen">
+
+    <button id="settingsBack">← Back</button>
+
+    <div id="profileAvatar"></div>
+
+    <h2 id="profileName"></h2>
+    <p id="profileUsername"></p>
+
+    <button id="editProfileBtn">Edit Profile</button>
+    <button id="logoutBtn">Logout</button>
+
+  </section>
+
+  <!-- MODAL AND TOAST -->
+  <div id="modalContainer"></div>
+  <div id="appToast"></div>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="features.js"></script>
+
 </body>
 </html>
