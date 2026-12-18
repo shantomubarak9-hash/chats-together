@@ -36,6 +36,120 @@ let allMessages = [];
 let replyTo = null;
 let searchRequest = 0;
 
+// MESSAGE MENU STYLE
+const messageStyle = document.createElement("style");
+messageStyle.textContent = `
+.message {
+  position: relative;
+  overflow: visible;
+  margin: 10px 5px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  max-width: 85%;
+  word-break: break-word;
+}
+.message.mine {
+  margin-left: auto;
+}
+.message p {
+  white-space: pre-wrap;
+  margin: 0 25px 5px 0;
+}
+.message-time {
+  display: block;
+  font-size: 11px;
+  opacity: .65;
+  text-align: right;
+}
+.message-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 5px;
+}
+.message-menu-button {
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 2px 8px;
+}
+.message-menu {
+  display: none;
+  position: absolute;
+  z-index: 50;
+  right: 5px;
+  top: 35px;
+  min-width: 175px;
+  padding: 6px;
+  background: white;
+  color: #17251e;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #0003;
+}
+.message-menu.open {
+  display: block;
+}
+.message-menu button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 10px;
+  border-radius: 7px;
+  color: inherit;
+  font-size: 14px;
+}
+.message-menu button:active {
+  background: #e8f5ee;
+}
+.message-menu .delete-option {
+  color: #d32f2f;
+}
+.message-reactions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.message-reactions button {
+  border: 0;
+  border-radius: 20px;
+  padding: 3px 7px;
+  background: #ffffff;
+  cursor: pointer;
+}
+.reaction-picker {
+  display: flex;
+  gap: 8px;
+  padding: 7px;
+  background: white;
+  border-radius: 25px;
+  margin-top: 7px;
+  box-shadow: 0 2px 8px #0002;
+}
+.reaction-picker button {
+  border: 0;
+  background: transparent;
+  font-size: 21px;
+  cursor: pointer;
+}
+.reply-preview {
+  font-size: 12px;
+  padding: 7px;
+  background: #e8f5ee;
+  border-left: 3px solid #087f5b;
+  margin-bottom: 5px;
+}
+.pinned-label {
+  font-size: 11px;
+  color: #087f5b;
+  margin-bottom: 5px;
+}
+`;
+document.head.appendChild(messageStyle);
+
 // NOTIFICATION
 function notify(message) {
   const box = $("appToast");
@@ -66,21 +180,10 @@ function cleanUsername(value) {
 }
 
 // WELCOME
-$("goLogin")?.addEventListener("click", () => {
-  showScreen("loginScreen");
-});
-
-$("goSignup")?.addEventListener("click", () => {
-  showScreen("signupScreen");
-});
-
-$("loginBack")?.addEventListener("click", () => {
-  showScreen("welcomeScreen");
-});
-
-$("signupBack")?.addEventListener("click", () => {
-  showScreen("welcomeScreen");
-});
+$("goLogin")?.addEventListener("click", () => showScreen("loginScreen"));
+$("goSignup")?.addEventListener("click", () => showScreen("signupScreen"));
+$("loginBack")?.addEventListener("click", () => showScreen("welcomeScreen"));
+$("signupBack")?.addEventListener("click", () => showScreen("welcomeScreen"));
 
 // SIGNUP
 $("signupBtn")?.addEventListener("click", async () => {
@@ -115,9 +218,7 @@ $("signupBtn")?.addEventListener("click", async () => {
     }
 
     const credential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
+      auth, email, password
     );
 
     const user = credential.user;
@@ -133,7 +234,6 @@ $("signupBtn")?.addEventListener("click", async () => {
     });
 
     await sendEmailVerification(user);
-
     notify("Verification email sent.");
     showScreen("verifyScreen");
 
@@ -149,9 +249,7 @@ $("loginBtn")?.addEventListener("click", async () => {
   const email = $("loginEmail")?.value.trim().toLowerCase();
   const password = $("loginPassword")?.value;
 
-  if (!email || !password) {
-    return notify("Enter email and password.");
-  }
+  if (!email || !password) return notify("Enter email and password.");
 
   const button = $("loginBtn");
   if (button) button.disabled = true;
@@ -169,9 +267,7 @@ $("loginBtn")?.addEventListener("click", async () => {
 $("forgotBtn")?.addEventListener("click", async () => {
   const email = $("loginEmail")?.value.trim().toLowerCase();
 
-  if (!email) {
-    return notify("Enter your email first.");
-  }
+  if (!email) return notify("Enter your email first.");
 
   try {
     await sendPasswordResetEmail(auth, email);
@@ -213,9 +309,7 @@ $("checkVerify")?.addEventListener("click", async () => {
 async function loadProfile(user) {
   currentUser = user;
 
-  const profileSnap = await getDoc(
-    doc(db, "users", user.uid)
-  );
+  const profileSnap = await getDoc(doc(db, "users", user.uid));
 
   if (!profileSnap.exists()) {
     notify("Profile not found.");
@@ -234,8 +328,7 @@ function renderProfile() {
   if (!currentProfile) return;
 
   if ($("profileName")) {
-    $("profileName").textContent =
-      currentProfile.name || "User";
+    $("profileName").textContent = currentProfile.name || "User";
   }
 
   if ($("profileUsername")) {
@@ -338,16 +431,12 @@ function loadChats() {
 
 // GET OTHER MEMBER
 function getOtherMember(chat) {
-  return chat.participants?.find(
-    id => id !== currentUser?.uid
-  );
+  return chat.participants?.find(id => id !== currentUser?.uid);
 }
 
 // CHAT NAME
 function getChatName(chat) {
-  if (chat.isGroup) {
-    return chat.name || "Group";
-  }
+  if (chat.isGroup) return chat.name || "Group";
 
   const otherId = getOtherMember(chat);
   const friend = chat.memberProfiles?.[otherId] || {};
@@ -362,20 +451,14 @@ function renderChats() {
 
   list.innerHTML = "";
 
-  const search = $("friendSearch")?.value
-    .trim().toLowerCase() || "";
+  const search = $("friendSearch")?.value.trim().toLowerCase() || "";
 
   const filtered = allChats.filter(chat => {
     const otherId = getOtherMember(chat);
     const friend = chat.memberProfiles?.[otherId] || {};
 
-    const name = getChatName(chat).toLowerCase();
-    const username = (friend.username || "").toLowerCase();
-
-    return (
-      name.includes(search) ||
-      username.includes(search)
-    );
+    return getChatName(chat).toLowerCase().includes(search)
+      || (friend.username || "").toLowerCase().includes(search);
   });
 
   filtered.sort((a, b) =>
@@ -392,7 +475,6 @@ function renderChats() {
     empty.style.padding = "25px";
     empty.style.textAlign = "center";
     empty.style.color = "#819087";
-
     list.appendChild(empty);
     return;
   }
@@ -421,15 +503,12 @@ function renderChats() {
     details.append(title, preview);
     item.append(avatar, details);
 
-    item.addEventListener("click", () => {
-      openChat(chat, otherId);
-    });
-
+    item.addEventListener("click", () => openChat(chat, otherId));
     list.appendChild(item);
   });
 }
 
-// SEARCH USERS BY EXACT USERNAME
+// SEARCH USERS
 async function searchUsers(value) {
   const resultsBox = $("userSearchResults");
   if (!resultsBox || !currentUser) return;
@@ -456,9 +535,7 @@ async function searchUsers(value) {
 
     resultsBox.innerHTML = "";
 
-    const friendDoc = result.docs.find(
-      item => item.id !== currentUser.uid
-    );
+    const friendDoc = result.docs.find(item => item.id !== currentUser.uid);
 
     if (!friendDoc) {
       const empty = document.createElement("p");
@@ -474,7 +551,6 @@ async function searchUsers(value) {
     item.className = "user-search-item";
 
     const info = document.createElement("div");
-
     const name = document.createElement("strong");
     name.textContent = friend.name || "User";
 
@@ -486,10 +562,7 @@ async function searchUsers(value) {
     const messageButton = document.createElement("button");
     messageButton.type = "button";
     messageButton.textContent = "Message";
-
-    messageButton.addEventListener("click", () => {
-      startChatWithUser(friend);
-    });
+    messageButton.addEventListener("click", () => startChatWithUser(friend));
 
     item.append(info, messageButton);
     resultsBox.appendChild(item);
@@ -498,16 +571,13 @@ async function searchUsers(value) {
     if (requestNumber !== searchRequest) return;
 
     resultsBox.innerHTML = "";
-
     const errorText = document.createElement("p");
     errorText.textContent = "Search failed: " + error.message;
     errorText.style.padding = "12px";
-
     resultsBox.appendChild(errorText);
   }
 }
 
-// SEARCH INPUT
 $("friendSearch")?.addEventListener("input", event => {
   renderChats();
   searchUsers(event.target.value);
@@ -523,9 +593,9 @@ async function startChatWithUser(friend) {
 
   try {
     const existing = allChats.find(chat =>
-      !chat.isGroup &&
-      chat.participants?.includes(currentUser.uid) &&
-      chat.participants?.includes(friend.uid)
+      !chat.isGroup
+      && chat.participants?.includes(currentUser.uid)
+      && chat.participants?.includes(friend.uid)
     );
 
     if (existing) {
@@ -536,10 +606,7 @@ async function startChatWithUser(friend) {
     const chatRef = doc(collection(db, "chats"));
 
     const chatData = {
-      participants: [
-        currentUser.uid,
-        friend.uid
-      ],
+      participants: [currentUser.uid, friend.uid],
       isGroup: false,
       memberProfiles: {
         [currentUser.uid]: {
@@ -566,13 +633,8 @@ async function startChatWithUser(friend) {
 
     notify("Chat created.");
 
-    if ($("friendSearch")) {
-      $("friendSearch").value = "";
-    }
-
-    if ($("userSearchResults")) {
-      $("userSearchResults").innerHTML = "";
-    }
+    if ($("friendSearch")) $("friendSearch").value = "";
+    if ($("userSearchResults")) $("userSearchResults").innerHTML = "";
 
     openChat(newChat, friend.uid);
 
@@ -585,10 +647,7 @@ async function startChatWithUser(friend) {
 async function startDirectChat() {
   if (!currentUser) return;
 
-  const username = cleanUsername(
-    prompt("Enter friend's username:") || ""
-  );
-
+  const username = cleanUsername(prompt("Enter friend's username:") || "");
   if (!username) return;
 
   if (username === currentProfile.username) {
@@ -601,9 +660,7 @@ async function startDirectChat() {
       where("username", "==", username)
     ));
 
-    if (result.empty) {
-      return notify("User not found.");
-    }
+    if (result.empty) return notify("User not found.");
 
     await startChatWithUser(result.docs[0].data());
 
@@ -659,6 +716,280 @@ function loadMessages(chatId) {
   });
 }
 
+// CLOSE ALL MESSAGE MENUS
+function closeMessageMenus() {
+  document.querySelectorAll(".message-menu.open").forEach(menu => {
+    menu.classList.remove("open");
+  });
+}
+
+// REPLY BAR
+function showReplyBar(message) {
+  replyTo = {
+    id: message.id,
+    text: message.text || "",
+    senderId: message.senderId
+  };
+
+  const bar = $("replyBar");
+  if (!bar) return;
+
+  let preview = $("replyPreview");
+
+  if (!preview) {
+    preview = document.createElement("div");
+    preview.id = "replyPreview";
+    preview.className = "reply-preview";
+    bar.prepend(preview);
+  }
+
+  preview.textContent = "Replying to: " + (message.text || "Message");
+  bar.hidden = false;
+  bar.style.display = "block";
+}
+
+// REACTION
+async function reactToMessage(message, emoji) {
+  if (!currentUser || !activeChatId) return;
+
+  try {
+    const reactions = { ...(message.reactions || {}) };
+
+    if (reactions[currentUser.uid] === emoji) {
+      delete reactions[currentUser.uid];
+    } else {
+      reactions[currentUser.uid] = emoji;
+    }
+
+    await updateDoc(
+      doc(db, "chats", activeChatId, "messages", message.id),
+      { reactions }
+    );
+
+  } catch (error) {
+    notify("Reaction failed: " + error.message);
+  }
+}
+
+// COPY MESSAGE
+async function copyMessage(message) {
+  const text = message.text || "";
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+
+    notify("Message copied.");
+  } catch (error) {
+    notify("Could not copy message.");
+  }
+}
+
+// PIN / UNPIN
+async function togglePinMessage(message) {
+  try {
+    const pinned = !message.isPinned;
+
+    await updateDoc(
+      doc(db, "chats", activeChatId, "messages", message.id),
+      {
+        isPinned: pinned,
+        pinnedBy: pinned ? currentUser.uid : null,
+        pinnedAt: pinned ? serverTimestamp() : null
+      }
+    );
+
+    notify(pinned ? "Message pinned." : "Message unpinned.");
+
+  } catch (error) {
+    notify("Pin failed: " + error.message);
+  }
+}
+
+// TRANSLATE
+function translateMessage(message) {
+  const text = message.text || "";
+
+  if (!text) return notify("Nothing to translate.");
+
+  const url =
+    "https://translate.google.com/?sl=auto&tl=bn&text="
+    + encodeURIComponent(text)
+    + "&op=translate";
+
+  window.open(url, "_blank");
+}
+
+// FORWARD
+async function forwardMessage(message) {
+  const availableChats = allChats.filter(chat => chat.id !== activeChatId);
+
+  if (!availableChats.length) {
+    return notify("No other chat available.");
+  }
+
+  const choices = availableChats.map((chat, index) =>
+    `${index + 1}. ${getChatName(chat)}`
+  ).join("\n");
+
+  const answer = prompt(
+    "Choose a chat number to forward:\n\n" + choices
+  );
+
+  if (!answer) return;
+
+  const index = Number(answer) - 1;
+
+  if (!Number.isInteger(index) || !availableChats[index]) {
+    return notify("Invalid chat number.");
+  }
+
+  const targetChat = availableChats[index];
+
+  try {
+    await addDoc(
+      collection(db, "chats", targetChat.id, "messages"),
+      {
+        senderId: currentUser.uid,
+        text: message.text || "",
+        kind: "text",
+        forwarded: true,
+        createdAt: serverTimestamp()
+      }
+    );
+
+    await updateDoc(doc(db, "chats", targetChat.id), {
+      lastMessage: message.text || "Forwarded message",
+      updatedAt: serverTimestamp()
+    });
+
+    notify("Message forwarded.");
+
+  } catch (error) {
+    notify("Forward failed: " + error.message);
+  }
+}
+
+// EDIT MESSAGE
+async function editMessage(message) {
+  const newText = prompt("Edit your message:", message.text || "");
+
+  if (newText === null || !newText.trim()) return;
+
+  if (newText.trim().length > 5000) {
+    return notify("Message is too long.");
+  }
+
+  try {
+    await updateDoc(
+      doc(db, "chats", activeChatId, "messages", message.id),
+      {
+        text: newText.trim(),
+        edited: true,
+        editedAt: serverTimestamp()
+      }
+    );
+
+    notify("Message edited.");
+
+  } catch (error) {
+    notify("Edit failed: " + error.message);
+  }
+}
+
+// DELETE FOR ME
+async function deleteForMe(message) {
+  try {
+    const hiddenFor = [...(message.hiddenFor || [])];
+
+    if (hiddenFor.includes(currentUser.uid)) return;
+
+    hiddenFor.push(currentUser.uid);
+
+    await updateDoc(
+      doc(db, "chats", activeChatId, "messages", message.id),
+      { hiddenFor }
+    );
+
+    notify("Message deleted for you.");
+
+  } catch (error) {
+    notify("Delete failed: " + error.message);
+  }
+}
+
+// DELETE FOR EVERYONE
+async function deleteForEveryone(message) {
+  if (message.senderId !== currentUser.uid) {
+    return notify("You can only delete your own message for everyone.");
+  }
+
+  if (!confirm("Delete this message for everyone?")) return;
+
+  try {
+    await deleteDoc(
+      doc(db, "chats", activeChatId, "messages", message.id)
+    );
+
+    notify("Message deleted for everyone.");
+
+  } catch (error) {
+    notify("Delete failed: " + error.message);
+  }
+}
+
+// MESSAGE MENU
+function createMessageMenu(message, mine) {
+  const menu = document.createElement("div");
+  menu.className = "message-menu";
+
+  const options = [
+    ["Copy", () => copyMessage(message)],
+    [message.isPinned ? "Unpin" : "Pin", () => togglePinMessage(message)],
+    ["Translate", () => translateMessage(message)],
+    ["Forward", () => forwardMessage(message)],
+    ["Reply", () => showReplyBar(message)]
+  ];
+
+  if (mine) {
+    options.push(["Edit", () => editMessage(message)]);
+  }
+
+  options.push(["Delete for me", () => deleteForMe(message)]);
+
+  if (mine) {
+    options.push(["Delete for everyone", () => deleteForEveryone(message)]);
+  }
+
+  options.forEach(([label, action]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+
+    if (label.toLowerCase().includes("delete")) {
+      button.className = "delete-option";
+    }
+
+    button.addEventListener("click", event => {
+      event.stopPropagation();
+      closeMessageMenus();
+      action();
+    });
+
+    menu.appendChild(button);
+  });
+
+  return menu;
+}
+
 // RENDER MESSAGES
 function renderMessages() {
   const box = $("messages");
@@ -667,31 +998,110 @@ function renderMessages() {
   box.innerHTML = "";
 
   allMessages.forEach(message => {
+    if (message.hiddenFor?.includes(currentUser.uid)) return;
+
     const mine = message.senderId === currentUser.uid;
 
     const item = document.createElement("div");
     item.className = mine ? "message mine" : "message";
 
+    if (message.isPinned) {
+      const pinned = document.createElement("div");
+      pinned.className = "pinned-label";
+      pinned.textContent = "📌 Pinned message";
+      item.appendChild(pinned);
+    }
+
+    if (message.forwarded) {
+      const forwarded = document.createElement("small");
+      forwarded.textContent = "↗ Forwarded";
+      forwarded.style.display = "block";
+      item.appendChild(forwarded);
+    }
+
+    if (message.replyToText) {
+      const replyPreview = document.createElement("div");
+      replyPreview.className = "reply-preview";
+      replyPreview.textContent = "↩ " + message.replyToText;
+      item.appendChild(replyPreview);
+    }
+
     const text = document.createElement("p");
     text.textContent = message.text || "";
+    item.appendChild(text);
 
     const time = document.createElement("small");
+    time.className = "message-time";
     time.textContent = message.edited ? "Edited" : "";
+    item.appendChild(time);
 
-    item.append(text, time);
+    // THREE DOTS
+    const actions = document.createElement("div");
+    actions.className = "message-actions";
 
-    if (mine) {
-      const edit = document.createElement("button");
-      edit.type = "button";
-      edit.textContent = "Edit";
-      edit.addEventListener("click", () => editMessage(message));
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "message-menu-button";
+    more.textContent = "⋮";
+    more.setAttribute("aria-label", "Message options");
 
-      const remove = document.createElement("button");
-      remove.type = "button";
-      remove.textContent = "Delete";
-      remove.addEventListener("click", () => deleteMessage(message));
+    const menu = createMessageMenu(message, mine);
 
-      item.append(edit, remove);
+    more.addEventListener("click", event => {
+      event.stopPropagation();
+
+      const wasOpen = menu.classList.contains("open");
+      closeMessageMenus();
+
+      if (!wasOpen) menu.classList.add("open");
+    });
+
+    actions.appendChild(more);
+    item.append(actions, menu);
+
+    // EMOJI REACTIONS
+    const picker = document.createElement("div");
+    picker.className = "reaction-picker";
+
+    ["👍", "❤️", "😂", "😮", "😢", "🙏"].forEach(emoji => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = emoji;
+      button.setAttribute("aria-label", "React " + emoji);
+
+      button.addEventListener("click", () => {
+        reactToMessage(message, emoji);
+      });
+
+      picker.appendChild(button);
+    });
+
+    item.appendChild(picker);
+
+    const reactions = message.reactions || {};
+    const reactionEntries = Object.entries(reactions);
+
+    if (reactionEntries.length) {
+      const reactionBox = document.createElement("div");
+      reactionBox.className = "message-reactions";
+
+      const counts = {};
+
+      reactionEntries.forEach(([, emoji]) => {
+        counts[emoji] = (counts[emoji] || 0) + 1;
+      });
+
+      Object.entries(counts).forEach(([emoji, count]) => {
+        const reaction = document.createElement("button");
+        reaction.type = "button";
+        reaction.textContent = `${emoji} ${count}`;
+        reaction.addEventListener("click", () => {
+          reactToMessage(message, emoji);
+        });
+        reactionBox.appendChild(reaction);
+      });
+
+      item.appendChild(reactionBox);
     }
 
     box.appendChild(item);
@@ -699,6 +1109,14 @@ function renderMessages() {
 
   box.scrollTop = box.scrollHeight;
 }
+
+// CLOSE MENU WHEN CLICKING OUTSIDE
+document.addEventListener("click", event => {
+  if (!event.target.closest(".message-menu")
+      && !event.target.closest(".message-menu-button")) {
+    closeMessageMenus();
+  }
+});
 
 // SEND MESSAGE
 async function sendMessage() {
@@ -726,6 +1144,12 @@ async function sendMessage() {
       createdAt: serverTimestamp()
     };
 
+    if (replyTo) {
+      messageData.replyToId = replyTo.id;
+      messageData.replyToText = replyTo.text;
+      messageData.replyToSender = replyTo.senderId;
+    }
+
     await addDoc(
       collection(db, "chats", activeChatId, "messages"),
       messageData
@@ -737,6 +1161,12 @@ async function sendMessage() {
     });
 
     input.value = "";
+    replyTo = null;
+
+    if ($("replyBar")) {
+      $("replyBar").hidden = true;
+      $("replyBar").style.display = "none";
+    }
 
   } catch (error) {
     notify("Message failed: " + error.message);
@@ -753,49 +1183,6 @@ $("messageInput")?.addEventListener("keydown", event => {
     sendMessage();
   }
 });
-
-// EDIT MESSAGE
-async function editMessage(message) {
-  const newText = prompt("Edit your message:", message.text);
-
-  if (!newText || !newText.trim()) return;
-
-  if (newText.trim().length > 5000) {
-    return notify("Message is too long.");
-  }
-
-  try {
-    await updateDoc(
-      doc(db, "chats", activeChatId, "messages", message.id),
-      {
-        text: newText.trim(),
-        edited: true,
-        editedAt: serverTimestamp()
-      }
-    );
-
-    notify("Message edited.");
-
-  } catch (error) {
-    notify("Edit failed: " + error.message);
-  }
-}
-
-// DELETE MESSAGE
-async function deleteMessage(message) {
-  if (!confirm("Delete this message?")) return;
-
-  try {
-    await deleteDoc(
-      doc(db, "chats", activeChatId, "messages", message.id)
-    );
-
-    notify("Message deleted.");
-
-  } catch (error) {
-    notify("Delete failed: " + error.message);
-  }
-}
 
 // BACK HOME
 $("backHome")?.addEventListener("click", () => {
@@ -815,6 +1202,7 @@ $("cancelReply")?.addEventListener("click", () => {
 
   if ($("replyBar")) {
     $("replyBar").hidden = true;
+    $("replyBar").style.display = "none";
   }
 });
 
@@ -833,40 +1221,31 @@ function changeTab(tab) {
   showScreen("homeScreen");
 
   if ($("chatList")) {
-    $("chatList").style.display =
-      tab === "chats" ? "block" : "none";
+    $("chatList").style.display = tab === "chats" ? "block" : "none";
   }
 
   if ($("updatesPanel")) {
-    $("updatesPanel").style.display =
-      tab === "updates" ? "block" : "none";
+    $("updatesPanel").style.display = tab === "updates" ? "block" : "none";
   }
 
   if ($("communityList")) {
-    $("communityList").style.display =
-      tab === "groups" ? "block" : "none";
+    $("communityList").style.display = tab === "groups" ? "block" : "none";
   }
 
   if ($("friendSearch")) {
-    $("friendSearch").style.display =
-      tab === "chats" ? "block" : "none";
+    $("friendSearch").style.display = tab === "chats" ? "block" : "none";
   }
 
   if ($("userSearchResults")) {
-    $("userSearchResults").style.display =
-      tab === "chats" ? "" : "none";
+    $("userSearchResults").style.display = tab === "chats" ? "" : "none";
   }
 
   if ($("newChatBtn")) {
-    $("newChatBtn").style.display =
-      tab === "chats" ? "block" : "none";
+    $("newChatBtn").style.display = tab === "chats" ? "block" : "none";
   }
 
   document.querySelectorAll(".nav-item").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.tab === tab
-    );
+    button.classList.toggle("active", button.dataset.tab === tab);
   });
 }
 
