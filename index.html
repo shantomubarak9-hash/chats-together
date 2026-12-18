@@ -8,11 +8,9 @@
   <title>Chat Together</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 <div id="app">
 
-  <!-- WELCOME SCREEN -->
   <section id="welcomeScreen" class="screen active">
     <h1>Chat Together</h1>
     <p>Connect with friends and family.</p>
@@ -20,7 +18,6 @@
     <button id="goSignup">Create Account</button>
   </section>
 
-  <!-- SIGNUP SCREEN -->
   <section id="signupScreen" class="screen">
     <h2>Create Account</h2>
     <input id="signupName" placeholder="Full name">
@@ -31,7 +28,6 @@
     <button id="signupBack">Back</button>
   </section>
 
-  <!-- LOGIN SCREEN -->
   <section id="loginScreen" class="screen">
     <h2>Login</h2>
     <input id="loginEmail" type="email" placeholder="Email">
@@ -41,7 +37,6 @@
     <button id="loginBack">Back</button>
   </section>
 
-  <!-- VERIFY SCREEN -->
   <section id="verifyScreen" class="screen">
     <h2>Verify Email</h2>
     <p>Check your email for the verification link.</p>
@@ -49,7 +44,6 @@
     <button id="checkVerify">I Verified</button>
   </section>
 
-  <!-- HOME SCREEN -->
   <section id="homeScreen" class="screen">
 
     <header class="topbar">
@@ -57,62 +51,84 @@
       <button id="menuBtn">☰</button>
     </header>
 
-    <input
-      id="friendSearch"
-      placeholder="Search or enter username"
-    >
+    <input id="friendSearch" placeholder="Search or enter username">
 
     <nav class="tabs">
-      <button>Chats</button>
-      <button>Updates</button>
-      <button>Communities</button>
-      <button>Calls</button>
+      <button data-tab="chats">Chats</button>
+      <button data-tab="updates">Updates</button>
+      <button data-tab="groups">Communities</button>
+      <button data-tab="calls">Calls</button>
     </nav>
 
-    <!-- CHAT LIST -->
     <div id="chatList"></div>
 
-    <!-- GROUP LIST -->
     <div id="communityList" style="display:none;"></div>
 
-    <!-- NEW CHAT -->
+    <!-- UPDATES SECTION -->
+    <section id="updatesPanel" style="display:none;">
+
+      <div class="updates-heading">
+        <h2>Updates</h2>
+        <p>Share what's happening with you.</p>
+      </div>
+
+      <div class="my-status-card">
+        <div class="status-avatar">＋</div>
+        <div class="status-info">
+          <strong>My Status</strong>
+          <small>Share a text update</small>
+        </div>
+      </div>
+
+      <div class="status-create-card">
+        <h3>Create Text Status</h3>
+
+        <textarea
+          id="statusText"
+          maxlength="500"
+          rows="4"
+          placeholder="What's on your mind?"
+        ></textarea>
+
+        <div class="status-create-footer">
+          <small id="statusCharCount">0/500</small>
+          <button id="publishStatusBtn">Share Status</button>
+        </div>
+      </div>
+
+      <h3 class="recent-status-title">Recent Updates</h3>
+
+      <div id="myStatusList"></div>
+
+      <div id="friendStatusList">
+        <p class="status-empty">No updates yet.</p>
+      </div>
+
+    </section>
+
     <button id="newChatBtn">＋ New Chat</button>
 
-    <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
-
       <button class="nav-item active" data-tab="chats">
-        <span>💬</span>
-        Chats
+        <span>💬</span>Chats
       </button>
-
       <button class="nav-item" data-tab="updates">
-        <span>◉</span>
-        Updates
+        <span>◉</span>Updates
       </button>
-
       <button class="nav-item" data-tab="groups">
-        <span>👥</span>
-        Groups
+        <span>👥</span>Groups
       </button>
-
       <button class="nav-item" data-tab="calls">
-        <span>☎</span>
-        Calls
+        <span>☎</span>Calls
       </button>
-
       <button class="nav-item" data-tab="settings">
-        <span>⚙</span>
-        Settings
+        <span>⚙</span>Settings
       </button>
-
     </nav>
 
   </section>
 
-  <!-- CHAT SCREEN -->
   <section id="chatScreen" class="screen">
-
     <header class="topbar">
       <button id="backHome">←</button>
       <div>
@@ -133,25 +149,17 @@
       <input id="messageInput" placeholder="Message">
       <button id="sendBtn">➤</button>
     </footer>
-
   </section>
 
-  <!-- SETTINGS SCREEN -->
   <section id="settingsScreen" class="screen">
-
     <button id="settingsBack">← Back</button>
-
     <div id="profileAvatar"></div>
-
     <h2 id="profileName"></h2>
     <p id="profileUsername"></p>
-
     <button id="editProfileBtn">Edit Profile</button>
     <button id="logoutBtn">Logout</button>
-
   </section>
 
-  <!-- MODAL AND TOAST -->
   <div id="modalContainer"></div>
   <div id="appToast"></div>
 
