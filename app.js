@@ -384,3 +384,51 @@ onAuthStateChanged(auth, async user => {
     toast(error.message);
   }
 });
+ 
+/* Bottom Navigation */
+
+document.querySelectorAll(".nav-item").forEach(button => {
+  button.addEventListener("click", () => {
+    const tab = button.dataset.tab;
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    if (tab === "chats") {
+      $("chatList").style.display = "block";
+      $("communityList").style.display = "none";
+      $("newChatBtn").style.display = "block";
+    }
+
+    else if (tab === "groups") {
+      $("chatList").style.display = "none";
+      $("communityList").style.display = "block";
+      $("newChatBtn").style.display = "none";
+    }
+
+    else if (tab === "settings") {
+      showScreen("settingsScreen");
+      return;
+    }
+
+    else if (tab === "updates") {
+      toast("Updates feature is coming soon.");
+      return;
+    }
+
+    else if (tab === "calls") {
+      toast("Calls feature is coming soon.");
+      return;
+    }
+  });
+});
+
+/* Settings Back */
+
+$("settingsBack").onclick = () => {
+  showScreen("homeScreen");
+};
+
