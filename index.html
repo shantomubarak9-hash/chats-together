@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +6,15 @@
   <meta name="theme-color" content="#075e45">
   <meta name="description" content="Chat Together - Connect with friends">
   <title>Chat Together</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chat Together">
+
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -107,129 +115,3 @@
           <small>Share a text update</small>
         </div>
       </div>
-
-      <div class="status-create-card">
-        <h3>Create Text Status</h3>
-
-        <textarea
-          id="statusText"
-          maxlength="500"
-          rows="4"
-          placeholder="What's on your mind?"
-        ></textarea>
-
-        <div class="status-create-footer">
-          <small id="statusCharCount">0/500</small>
-          <button id="publishStatusBtn">Share Status</button>
-        </div>
-      </div>
-
-      <h3 class="recent-status-title">Recent Updates</h3>
-
-      <div id="myStatusList"></div>
-
-      <div id="friendStatusList">
-        <p class="status-empty">No updates yet.</p>
-      </div>
-
-    </section>
-
-    <!-- NEW CHAT BUTTON -->
-    <button id="newChatBtn">＋ New Chat</button>
-
-    <!-- BOTTOM NAVIGATION -->
-    <nav class="bottom-nav">
-
-      <button class="nav-item active" data-tab="chats">
-        <span>💬</span>
-        Chats
-      </button>
-
-      <button class="nav-item" data-tab="updates">
-        <span>◉</span>
-        Updates
-      </button>
-
-      <button class="nav-item" data-tab="groups">
-        <span>👥</span>
-        Groups
-      </button>
-
-      <button class="nav-item" data-tab="calls">
-        <span>☎</span>
-        Calls
-      </button>
-
-      <button class="nav-item" data-tab="settings">
-        <span>⚙</span>
-        Settings
-      </button>
-
-    </nav>
-
-  </section>
-
-  <!-- CHAT SCREEN -->
-  <section id="chatScreen" class="screen">
-
-    <header class="topbar chat-header">
-      <button id="backHome">←</button>
-
-      <div class="chat-header-info">
-        <strong id="chatFriendName">Friend</strong>
-        <small id="chatFriendStatus"></small>
-      </div>
-    </header>
-
-    <div id="messages"></div>
-
-    <!-- REPLY BAR -->
-    <div id="replyBar" hidden>
-      <span id="replyBarText"></span>
-      <button id="cancelReply">×</button>
-    </div>
-
-    <!-- MESSAGE COMPOSER -->
-    <footer class="composer">
-      <button id="attachBtn">＋</button>
-
-      <input
-        id="messageInput"
-        type="text"
-        placeholder="Message"
-        autocomplete="off"
-      >
-
-      <button id="sendBtn">➤</button>
-    </footer>
-
-  </section>
-
-  <!-- SETTINGS SCREEN -->
-  <section id="settingsScreen" class="screen">
-
-    <button id="settingsBack">← Back</button>
-
-    <div id="profileAvatar"></div>
-
-    <h2 id="profileName"></h2>
-    <p id="profileUsername"></p>
-
-    <button id="editProfileBtn">Edit Profile</button>
-    <button id="logoutBtn">Logout</button>
-
-  </section>
-
-  <!-- MODALS AND NOTIFICATIONS -->
-  <div id="modalContainer"></div>
-  <div id="appToast"></div>
-
-</div>
-
-<!-- JAVASCRIPT -->
-<script type="module" src="firebase.js"></script>
-<script type="module" src="app.js"></script>
-<script type="module" src="features.js"></script>
-
-</body>
-</html>
