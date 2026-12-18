@@ -34,32 +34,38 @@ let messageListener = null;
 let allChats = [];
 let allMessages = [];
 let replyTo = null;
+let searchRequest = 0;
 
+// NOTIFICATION
 function notify(message) {
   const box = $("appToast");
 
-  if (box) {
-    box.textContent = message;
-    box.style.display = "block";
-    setTimeout(() => {
-      box.style.display = "none";
-    }, 3000);
-  } else {
+  if (!box) {
     alert(message);
+    return;
   }
+
+  box.textContent = message;
+  box.style.display = "block";
+
+  setTimeout(() => {
+    box.style.display = "none";
+  }, 3000);
 }
 
+// SCREEN
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.toggle("active", screen.id === id);
   });
 }
 
+// USERNAME
 function cleanUsername(value) {
   return value.trim().toLowerCase().replace(/^@/, "");
 }
 
-// WELCOME / LOGIN / SIGNUP
+// WELCOME
 $("goLogin")?.addEventListener("click", () => {
   showScreen("loginScreen");
 });
@@ -128,7 +134,7 @@ $("signupBtn")?.addEventListener("click", async () => {
 
     await sendEmailVerification(user);
 
-    notify("Verification email sent. Please verify your email.");
+    notify("Verification email sent.");
     showScreen("verifyScreen");
 
   } catch (error) {
@@ -207,11 +213,12 @@ $("checkVerify")?.addEventListener("click", async () => {
 async function loadProfile(user) {
   currentUser = user;
 
-  const profileRef = doc(db, "users", user.uid);
-  const profileSnap = await getDoc(profileRef);
+  const profileSnap = await getDoc(
+    doc(db, "users", user.uid)
+  );
 
   if (!profileSnap.exists()) {
-    notify("Profile not found. Please contact support.");
+    notify("Profile not found.");
     return;
   }
 
@@ -219,7 +226,6 @@ async function loadProfile(user) {
 
   showScreen("homeScreen");
   renderProfile();
-
   loadChats();
 }
 
@@ -228,7 +234,8 @@ function renderProfile() {
   if (!currentProfile) return;
 
   if ($("profileName")) {
-    $("profileName").textContent = currentProfile.name || "User";
+    $("profileName").textContent =
+      currentProfile.name || "User";
   }
 
   if ($("profileUsername")) {
@@ -281,6 +288,8 @@ onAuthStateChanged(auth, async user => {
     currentUser = null;
     currentProfile = null;
     activeChatId = null;
+    allChats = [];
+    allMessages = [];
 
     if (chatListener) chatListener();
     if (messageListener) messageListener();
@@ -304,7 +313,7 @@ onAuthStateChanged(auth, async user => {
   }
 });
 
-// LOAD DIRECT CHATS
+// LOAD CHATS
 function loadChats() {
   if (!currentUser) return;
 
@@ -327,10 +336,29 @@ function loadChats() {
   });
 }
 
-// RENDER CHAT LIST
+// GET OTHER MEMBER
+function getOtherMember(chat) {
+  return chat.participants?.find(
+    id => id !== currentUser?.uid
+  );
+}
+
+// CHAT NAME
+function getChatName(chat) {
+  if (chat.isGroup) {
+    return chat.name || "Group";
+  }
+
+  const otherId = getOtherMember(chat);
+  const friend = chat.memberProfiles?.[otherId] || {};
+
+  return friend.name || friend.username || "Friend";
+}
+
+// RENDER CHATS
 function renderChats() {
   const list = $("chatList");
-  if (!list) return;
+  if (!list || !currentUser) return;
 
   list.innerHTML = "";
 
@@ -338,43 +366,40 @@ function renderChats() {
     .trim().toLowerCase() || "";
 
   const filtered = allChats.filter(chat => {
-    const otherId = chat.participants?.find(
-      id => id !== currentUser.uid
-    );
-
+    const otherId = getOtherMember(chat);
     const friend = chat.memberProfiles?.[otherId] || {};
-    const name = chat.isGroup
-      ? chat.name || ""
-      : friend.name || "";
 
-    const username = friend.username || "";
+    const name = getChatName(chat).toLowerCase();
+    const username = (friend.username || "").toLowerCase();
 
     return (
-      name.toLowerCase().includes(search) ||
-      username.toLowerCase().includes(search)
+      name.includes(search) ||
+      username.includes(search)
     );
   });
-
-  if (!filtered.length) {
-    list.innerHTML = "<p class='empty-state'>No chats yet.</p>";
-    return;
-  }
 
   filtered.sort((a, b) =>
     (b.updatedAt?.toMillis?.() || 0) -
     (a.updatedAt?.toMillis?.() || 0)
   );
 
+  if (!filtered.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = search
+      ? "No matching chats. Search a username above."
+      : "No chats yet. Search a friend's username to start.";
+    empty.style.padding = "25px";
+    empty.style.textAlign = "center";
+    empty.style.color = "#819087";
+
+    list.appendChild(empty);
+    return;
+  }
+
   filtered.forEach(chat => {
-    const otherId = chat.participants?.find(
-      id => id !== currentUser.uid
-    );
-
-    const friend = chat.memberProfiles?.[otherId] || {};
-
-    const name = chat.isGroup
-      ? chat.name || "Group"
-      : friend.name || "Friend";
+    const otherId = getOtherMember(chat);
+    const name = getChatName(chat);
 
     const item = document.createElement("button");
     item.className = "chat-list-item";
@@ -385,7 +410,7 @@ function renderChats() {
     avatar.textContent = name.charAt(0).toUpperCase();
 
     const details = document.createElement("span");
-    details.className = "chat-details";
+    details.className = "chat-info";
 
     const title = document.createElement("strong");
     title.textContent = name;
@@ -404,9 +429,159 @@ function renderChats() {
   });
 }
 
-$("friendSearch")?.addEventListener("input", renderChats);
+// SEARCH USERS BY EXACT USERNAME
+async function searchUsers(value) {
+  const resultsBox = $("userSearchResults");
+  if (!resultsBox || !currentUser) return;
 
-// FIND FRIEND AND START CHAT
+  const username = cleanUsername(value);
+  const requestNumber = ++searchRequest;
+
+  resultsBox.innerHTML = "";
+
+  if (username.length < 3) return;
+
+  const loading = document.createElement("p");
+  loading.textContent = "Searching...";
+  loading.style.padding = "12px";
+  resultsBox.appendChild(loading);
+
+  try {
+    const result = await getDocs(query(
+      collection(db, "users"),
+      where("username", "==", username)
+    ));
+
+    if (requestNumber !== searchRequest) return;
+
+    resultsBox.innerHTML = "";
+
+    const friendDoc = result.docs.find(
+      item => item.id !== currentUser.uid
+    );
+
+    if (!friendDoc) {
+      const empty = document.createElement("p");
+      empty.textContent = "No user found with this username.";
+      empty.style.padding = "12px";
+      resultsBox.appendChild(empty);
+      return;
+    }
+
+    const friend = friendDoc.data();
+
+    const item = document.createElement("div");
+    item.className = "user-search-item";
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = friend.name || "User";
+
+    const handle = document.createElement("small");
+    handle.textContent = "@" + (friend.username || "");
+
+    info.append(name, handle);
+
+    const messageButton = document.createElement("button");
+    messageButton.type = "button";
+    messageButton.textContent = "Message";
+
+    messageButton.addEventListener("click", () => {
+      startChatWithUser(friend);
+    });
+
+    item.append(info, messageButton);
+    resultsBox.appendChild(item);
+
+  } catch (error) {
+    if (requestNumber !== searchRequest) return;
+
+    resultsBox.innerHTML = "";
+
+    const errorText = document.createElement("p");
+    errorText.textContent = "Search failed: " + error.message;
+    errorText.style.padding = "12px";
+
+    resultsBox.appendChild(errorText);
+  }
+}
+
+// SEARCH INPUT
+$("friendSearch")?.addEventListener("input", event => {
+  renderChats();
+  searchUsers(event.target.value);
+});
+
+// CREATE OR OPEN DIRECT CHAT
+async function startChatWithUser(friend) {
+  if (!currentUser || !friend?.uid) return;
+
+  if (friend.uid === currentUser.uid) {
+    return notify("You cannot chat with yourself.");
+  }
+
+  try {
+    const existing = allChats.find(chat =>
+      !chat.isGroup &&
+      chat.participants?.includes(currentUser.uid) &&
+      chat.participants?.includes(friend.uid)
+    );
+
+    if (existing) {
+      openChat(existing, friend.uid);
+      return;
+    }
+
+    const chatRef = doc(collection(db, "chats"));
+
+    const chatData = {
+      participants: [
+        currentUser.uid,
+        friend.uid
+      ],
+      isGroup: false,
+      memberProfiles: {
+        [currentUser.uid]: {
+          name: currentProfile.name,
+          username: currentProfile.username
+        },
+        [friend.uid]: {
+          name: friend.name || "Friend",
+          username: friend.username || ""
+        }
+      },
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+      lastMessage: ""
+    };
+
+    await setDoc(chatRef, chatData);
+
+    const newChat = {
+      id: chatRef.id,
+      ...chatData,
+      memberProfiles: chatData.memberProfiles
+    };
+
+    notify("Chat created.");
+
+    if ($("friendSearch")) {
+      $("friendSearch").value = "";
+    }
+
+    if ($("userSearchResults")) {
+      $("userSearchResults").innerHTML = "";
+    }
+
+    openChat(newChat, friend.uid);
+
+  } catch (error) {
+    notify("Could not start chat: " + error.message);
+  }
+}
+
+// NEW CHAT BUTTON
 async function startDirectChat() {
   if (!currentUser) return;
 
@@ -430,51 +605,10 @@ async function startDirectChat() {
       return notify("User not found.");
     }
 
-    const friendDoc = result.docs[0];
-    const friend = friendDoc.data();
+    await startChatWithUser(result.docs[0].data());
 
-    if (!friend.uid || friend.uid === currentUser.uid) {
-      return notify("Invalid friend.");
-    }
-
-    const existing = allChats.find(chat =>
-      !chat.isGroup &&
-      chat.participants?.includes(friend.uid)
-    );
-
-    if (existing) {
-      openChat(existing, friend.uid);
-      return;
-    }
-
-    const chatRef = doc(collection(db, "chats"));
-
-    const participants = [
-      currentUser.uid,
-      friend.uid
-    ];
-
-    await setDoc(chatRef, {
-      participants,
-      isGroup: false,
-      memberProfiles: {
-        [currentUser.uid]: {
-          name: currentProfile.name,
-          username: currentProfile.username
-        },
-        [friend.uid]: {
-          name: friend.name || "Friend",
-          username: friend.username || username
-        }
-      },
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-      lastMessage: ""
-    });
-
-    notify("Chat created.");
   } catch (error) {
-    notify("Could not start chat: " + error.message);
+    notify("Could not find user: " + error.message);
   }
 }
 
@@ -486,13 +620,15 @@ function openChat(chat, friendId) {
   activeFriend = chat.memberProfiles?.[friendId] || {};
 
   if ($("chatFriendName")) {
-    $("chatFriendName").textContent =
-      chat.isGroup ? chat.name : activeFriend.name || "Friend";
+    $("chatFriendName").textContent = chat.isGroup
+      ? chat.name || "Group"
+      : activeFriend.name || "Friend";
   }
 
   if ($("chatFriendStatus")) {
-    $("chatFriendStatus").textContent =
-      chat.isGroup ? "Group conversation" : "Chat";
+    $("chatFriendStatus").textContent = chat.isGroup
+      ? "Group conversation"
+      : "Chat";
   }
 
   showScreen("chatScreen");
@@ -502,6 +638,9 @@ function openChat(chat, friendId) {
 // LOAD MESSAGES
 function loadMessages(chatId) {
   if (messageListener) messageListener();
+
+  allMessages = [];
+  renderMessages();
 
   const messageQuery = query(
     collection(db, "chats", chatId, "messages"),
@@ -523,7 +662,7 @@ function loadMessages(chatId) {
 // RENDER MESSAGES
 function renderMessages() {
   const box = $("messages");
-  if (!box) return;
+  if (!box || !currentUser) return;
 
   box.innerHTML = "";
 
@@ -545,12 +684,12 @@ function renderMessages() {
       const edit = document.createElement("button");
       edit.type = "button";
       edit.textContent = "Edit";
-      edit.onclick = () => editMessage(message);
+      edit.addEventListener("click", () => editMessage(message));
 
       const remove = document.createElement("button");
       remove.type = "button";
       remove.textContent = "Delete";
-      remove.onclick = () => deleteMessage(message);
+      remove.addEventListener("click", () => deleteMessage(message));
 
       item.append(edit, remove);
     }
@@ -598,6 +737,7 @@ async function sendMessage() {
     });
 
     input.value = "";
+
   } catch (error) {
     notify("Message failed: " + error.message);
   } finally {
@@ -635,6 +775,7 @@ async function editMessage(message) {
     );
 
     notify("Message edited.");
+
   } catch (error) {
     notify("Edit failed: " + error.message);
   }
@@ -650,15 +791,17 @@ async function deleteMessage(message) {
     );
 
     notify("Message deleted.");
+
   } catch (error) {
     notify("Delete failed: " + error.message);
   }
 }
 
-// BACK TO HOME
+// BACK HOME
 $("backHome")?.addEventListener("click", () => {
   activeChatId = null;
   activeFriend = null;
+  replyTo = null;
 
   if (messageListener) messageListener();
   messageListener = null;
@@ -666,12 +809,12 @@ $("backHome")?.addEventListener("click", () => {
   showScreen("homeScreen");
 });
 
-// REPLY BAR PLACEHOLDER
+// CANCEL REPLY
 $("cancelReply")?.addEventListener("click", () => {
   replyTo = null;
 
   if ($("replyBar")) {
-    $("replyBar").style.display = "none";
+    $("replyBar").hidden = true;
   }
 });
 
@@ -704,6 +847,16 @@ function changeTab(tab) {
       tab === "groups" ? "block" : "none";
   }
 
+  if ($("friendSearch")) {
+    $("friendSearch").style.display =
+      tab === "chats" ? "block" : "none";
+  }
+
+  if ($("userSearchResults")) {
+    $("userSearchResults").style.display =
+      tab === "chats" ? "" : "none";
+  }
+
   if ($("newChatBtn")) {
     $("newChatBtn").style.display =
       tab === "chats" ? "block" : "none";
@@ -717,10 +870,12 @@ function changeTab(tab) {
   });
 }
 
+// SETTINGS BACK
 $("settingsBack")?.addEventListener("click", () => {
   showScreen("homeScreen");
 });
 
+// TAB BUTTONS
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-tab]");
   if (!button) return;
