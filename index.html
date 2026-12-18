@@ -5,45 +5,59 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#075e45">
+  <meta name="description" content="Chat Together - Connect with friends">
   <title>Chat Together</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 <div id="app">
 
+  <!-- WELCOME SCREEN -->
   <section id="welcomeScreen" class="screen active">
-    <h1>Chat Together</h1>
-    <p>Connect with friends and family.</p>
-    <button id="goLogin">Login</button>
-    <button id="goSignup">Create Account</button>
+    <div class="welcome-content">
+      <h1>Chat Together</h1>
+      <p>Connect with friends and family.</p>
+      <button id="goLogin">Login</button>
+      <button id="goSignup">Create Account</button>
+    </div>
   </section>
 
+  <!-- SIGNUP SCREEN -->
   <section id="signupScreen" class="screen">
     <h2>Create Account</h2>
+
     <input id="signupName" placeholder="Full name">
     <input id="signupUsername" placeholder="Username">
     <input id="signupEmail" type="email" placeholder="Email">
     <input id="signupPassword" type="password" placeholder="Password">
+
     <button id="signupBtn">Sign Up</button>
     <button id="signupBack">Back</button>
   </section>
 
+  <!-- LOGIN SCREEN -->
   <section id="loginScreen" class="screen">
-    <h2>Login</h2>
+    <h2>Welcome Back</h2>
+
     <input id="loginEmail" type="email" placeholder="Email">
     <input id="loginPassword" type="password" placeholder="Password">
+
     <button id="loginBtn">Login</button>
     <button id="forgotBtn">Forgot Password?</button>
     <button id="loginBack">Back</button>
   </section>
 
+  <!-- EMAIL VERIFY SCREEN -->
   <section id="verifyScreen" class="screen">
     <h2>Verify Email</h2>
     <p>Check your email for the verification link.</p>
+
     <button id="resendVerify">Resend Email</button>
     <button id="checkVerify">I Verified</button>
   </section>
 
+  <!-- HOME SCREEN -->
   <section id="homeScreen" class="screen">
 
     <header class="topbar">
@@ -51,8 +65,19 @@
       <button id="menuBtn">☰</button>
     </header>
 
-    <input id="friendSearch" placeholder="Search or enter username">
+    <!-- SEARCH -->
+    <div class="search-container">
+      <input
+        id="friendSearch"
+        type="search"
+        placeholder="Search chats or enter username..."
+        autocomplete="off"
+      >
 
+      <div id="userSearchResults" class="user-search-results"></div>
+    </div>
+
+    <!-- TOP TABS -->
     <nav class="tabs">
       <button data-tab="chats">Chats</button>
       <button data-tab="updates">Updates</button>
@@ -60,11 +85,13 @@
       <button data-tab="calls">Calls</button>
     </nav>
 
+    <!-- CHAT LIST -->
     <div id="chatList"></div>
 
+    <!-- GROUPS -->
     <div id="communityList" style="display:none;"></div>
 
-    <!-- UPDATES SECTION -->
+    <!-- UPDATES -->
     <section id="updatesPanel" style="display:none;">
 
       <div class="updates-heading">
@@ -74,6 +101,7 @@
 
       <div class="my-status-card">
         <div class="status-avatar">＋</div>
+
         <div class="status-info">
           <strong>My Status</strong>
           <small>Share a text update</small>
@@ -106,32 +134,48 @@
 
     </section>
 
+    <!-- NEW CHAT BUTTON -->
     <button id="newChatBtn">＋ New Chat</button>
 
+    <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
+
       <button class="nav-item active" data-tab="chats">
-        <span>💬</span>Chats
+        <span>💬</span>
+        Chats
       </button>
+
       <button class="nav-item" data-tab="updates">
-        <span>◉</span>Updates
+        <span>◉</span>
+        Updates
       </button>
+
       <button class="nav-item" data-tab="groups">
-        <span>👥</span>Groups
+        <span>👥</span>
+        Groups
       </button>
+
       <button class="nav-item" data-tab="calls">
-        <span>☎</span>Calls
+        <span>☎</span>
+        Calls
       </button>
+
       <button class="nav-item" data-tab="settings">
-        <span>⚙</span>Settings
+        <span>⚙</span>
+        Settings
       </button>
+
     </nav>
 
   </section>
 
+  <!-- CHAT SCREEN -->
   <section id="chatScreen" class="screen">
-    <header class="topbar">
+
+    <header class="topbar chat-header">
       <button id="backHome">←</button>
-      <div>
+
+      <div class="chat-header-info">
         <strong id="chatFriendName">Friend</strong>
         <small id="chatFriendStatus"></small>
       </div>
@@ -139,32 +183,50 @@
 
     <div id="messages"></div>
 
+    <!-- REPLY BAR -->
     <div id="replyBar" hidden>
       <span id="replyBarText"></span>
       <button id="cancelReply">×</button>
     </div>
 
+    <!-- MESSAGE COMPOSER -->
     <footer class="composer">
       <button id="attachBtn">＋</button>
-      <input id="messageInput" placeholder="Message">
+
+      <input
+        id="messageInput"
+        type="text"
+        placeholder="Message"
+        autocomplete="off"
+      >
+
       <button id="sendBtn">➤</button>
     </footer>
+
   </section>
 
+  <!-- SETTINGS SCREEN -->
   <section id="settingsScreen" class="screen">
+
     <button id="settingsBack">← Back</button>
+
     <div id="profileAvatar"></div>
+
     <h2 id="profileName"></h2>
     <p id="profileUsername"></p>
+
     <button id="editProfileBtn">Edit Profile</button>
     <button id="logoutBtn">Logout</button>
+
   </section>
 
+  <!-- MODALS AND NOTIFICATIONS -->
   <div id="modalContainer"></div>
   <div id="appToast"></div>
 
 </div>
 
+<!-- JAVASCRIPT -->
 <script type="module" src="firebase.js"></script>
 <script type="module" src="app.js"></script>
 <script type="module" src="features.js"></script>
