@@ -30,6 +30,10 @@ button,input{font:inherit}button{cursor:pointer;border:0}
 .authfoot{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}
 .notice{background:#fff8df;border:1px solid #f3e5ad;color:#715b13;padding:12px;border-radius:12px;font-size:12px;line-height:1.45;margin-top:14px}
 .otpboxes{display:flex;gap:8px;margin:20px 0}.otpboxes input{width:16.2%;min-width:0;text-align:center;font-size:22px;font-weight:700;padding:14px 0;border:1px solid #dce7e0;border-radius:12px;background:white}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:66px}
+.password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);background:#edf5f0;color:#087f5b;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700}
+.forgot-link{display:block;text-align:right;margin-top:8px;color:#087f5b;background:none;font-size:13px;font-weight:700;padding:7px 0 2px}
 .topbar{background:var(--deep);color:white;padding:17px 18px 12px}
 .topline{display:flex;justify-content:space-between;align-items:center}.topbar .brand{color:white}.topbar .brandmark{background:#ffffff20;color:white;box-shadow:none}
 .topicons{display:flex;gap:18px;font-size:21px}.iconbtn{background:none;color:white;font-size:23px;padding:2px}
@@ -71,222 +75,190 @@ button,input{font:inherit}button{cursor:pointer;border:0}
 </head>
 <body>
 <div class="app">
-  <section id="splash" class="screen active splash">
-    <div class="brandmark">✉</div><h1>Chat Together</h1><p>Connect • Chat • Share</p><div class="loader"></div>
-  </section>
+<section id="splash" class="screen active splash"><div class="brandmark">✉</div><h1>Chat Together</h1><p>Connect • Chat • Share</p><div class="loader"></div></section>
 
-  <section id="welcome" class="screen auth">
-    <div class="brand"><div class="brandmark">✉</div> Chat Together</div>
-    <h1>Stay connected.</h1><p class="sub">Simple, private and friendly conversations with the people who matter.</p>
-    <button class="primary" onclick="show('signup')">Create account</button>
-    <button class="textbtn" onclick="show('login')">I already have an account · Log in</button>
-  </section>
+<section id="welcome" class="screen auth">
+<div class="brand"><div class="brandmark">✉</div> Chat Together</div>
+<h1>Stay connected.</h1><p class="sub">Simple, private and friendly conversations with the people who matter.</p>
+<button class="primary" onclick="show('signup')">Create account</button>
+<button class="textbtn" onclick="show('login')">I already have an account · Log in</button>
+</section>
 
-  <section id="signup" class="screen auth">
-    <div class="brand"><div class="brandmark">✉</div> Chat Together</div>
-    <h1>Create account</h1><p class="sub">Join Chat Together and start connecting.</p>
-    <div class="field"><label>Full name</label><input id="fullName" placeholder="Your name" autocomplete="name"></div>
-    <div class="field"><label>Username</label><input id="username" placeholder="Choose a username" autocomplete="username"></div>
-    <div class="field"><label>Email address</label><input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
-    <div class="field"><label>Password</label><input id="signupPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password"></div>
-    <button class="primary" onclick="startVerification()">Continue to email verification</button>
-    <div class="notice">Frontend preview only. Real email verification and account creation need a secure backend/Firebase setup.</div>
-    <div class="authfoot">Already have an account? <button class="textbtn" onclick="show('login')">Log in</button></div>
-  </section>
+<section id="signup" class="screen auth">
+<div class="brand"><div class="brandmark">✉</div> Chat Together</div>
+<h1>Create account</h1><p class="sub">Join Chat Together and start connecting.</p>
+<div class="field"><label>Full name</label><input id="fullName" placeholder="Your name" autocomplete="name"></div>
+<div class="field"><label>Username</label><input id="username" placeholder="Choose a username" autocomplete="username"></div>
+<div class="field"><label>Email address</label><input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+<div class="field"><label>Password</label><div class="password-wrap"><input id="signupPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password"><button type="button" class="password-toggle" onclick="togglePassword('signupPassword',this)">Show</button></div></div>
+<button class="primary" onclick="startVerification()">Continue to email verification</button>
+<div class="notice">Frontend preview only. Real email verification and account creation need a secure backend/Firebase setup.</div>
+<div class="authfoot">Already have an account? <button class="textbtn" onclick="show('login')">Log in</button></div>
+</section>
 
-  <section id="verify" class="screen auth">
-    <div class="brand"><div class="brandmark">✉</div> Chat Together</div>
-    <h1>Verify your email</h1><p class="sub">Enter the 6-digit code sent to <b id="verifyAddress">your email</b>.</p>
-    <div class="otpboxes">
-      <input maxlength="1" inputmode="numeric" aria-label="Code digit 1"><input maxlength="1" inputmode="numeric" aria-label="Code digit 2"><input maxlength="1" inputmode="numeric" aria-label="Code digit 3"><input maxlength="1" inputmode="numeric" aria-label="Code digit 4"><input maxlength="1" inputmode="numeric" aria-label="Code digit 5"><input maxlength="1" inputmode="numeric" aria-label="Code digit 6">
-    </div>
-    <button class="primary" onclick="demoVerify()">Verify email</button><button class="textbtn" onclick="show('signup')">Change email</button>
-    <div class="notice">Demo only — no email or real OTP is sent yet. Do not use a real password in this preview.</div>
-  </section>
+<section id="verify" class="screen auth">
+<div class="brand"><div class="brandmark">✉</div> Chat Together</div>
+<h1>Verify your email</h1><p class="sub">Enter the 6-digit code sent to <b id="verifyAddress">your email</b>.</p>
+<div class="otpboxes"><input maxlength="1" inputmode="numeric" aria-label="Code digit 1"><input maxlength="1" inputmode="numeric" aria-label="Code digit 2"><input maxlength="1" inputmode="numeric" aria-label="Code digit 3"><input maxlength="1" inputmode="numeric" aria-label="Code digit 4"><input maxlength="1" inputmode="numeric" aria-label="Code digit 5"><input maxlength="1" inputmode="numeric" aria-label="Code digit 6"></div>
+<button class="primary" onclick="demoVerify()">Verify email</button><button class="textbtn" onclick="show('signup')">Change email</button>
+<div class="notice">Demo only — no email or real OTP is sent yet. Do not use a real password in this preview.</div>
+</section>
 
-  <section id="login" class="screen auth">
-    <div class="brand"><div class="brandmark">✉</div> Chat Together</div>
-    <h1>Welcome back</h1><p class="sub">Log in to continue your conversations.</p>
-    <div class="field"><label>Email address</label><input type="email" placeholder="you@example.com"></div>
-    <div class="field"><label>Password</label><input type="password" placeholder="Your password"></div>
-    <button class="primary" onclick="alert('Login will work after Firebase Authentication is connected.')">Log in</button>
-    <div class="authfoot">New to Chat Together? <button class="textbtn" onclick="show('signup')">Create account</button></div>
-  </section>
+<section id="login" class="screen auth">
+<div class="brand"><div class="brandmark">✉</div> Chat Together</div>
+<h1>Welcome back</h1><p class="sub">Log in to continue your conversations.</p>
+<div class="field"><label>Email address</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+<div class="field"><label>Password</label><div class="password-wrap"><input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password"><button type="button" class="password-toggle" onclick="togglePassword('loginPassword',this)">Show</button></div>
+<button type="button" class="forgot-link" onclick="forgotPassword()">Forgot Password?</button></div>
+<button class="primary" onclick="alert('Login will work after Firebase Authentication is connected.')">Log in</button>
+<div class="authfoot">New to Chat Together? <button class="textbtn" onclick="show('signup')">Create account</button></div>
+</section>
 
-  <section id="home" class="screen">
-    <header class="topbar">
-      <div class="topline"><div class="brand"><div class="brandmark">✉</div> Chat Together</div><div class="topicons"><button class="iconbtn" onclick="focusSearch()" aria-label="Search">⌕</button><button class="iconbtn" onclick="openNewChat()" aria-label="More">⋮</button></div></div>
-      <div class="search">⌕ <input id="chatSearch" placeholder="Search chats..." oninput="searchChats()"></div>
-    </header>
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab(this,'chats')">CHATS</button><button class="tab" onclick="switchTab(this,'updates')">UPDATES</button><button class="tab" onclick="switchTab(this,'communities')">COMMUNITIES</button><button class="tab" onclick="switchTab(this,'calls')">CALLS</button>
-    </div>
-    <main id="homeContent" class="content">
-      <div id="chats">
-        <div class="chatrow" data-name="Alex Morgan" onclick="openChat('Alex Morgan','AM')"><div class="avatar">AM</div><div class="chatinfo"><div class="chatname">Alex Morgan</div><div class="preview">Hey! How are you doing?</div></div><div class="chatmeta">10:42<br><span class="unread">2</span></div></div>
-        <div class="chatrow" data-name="Sarah Lee" onclick="openChat('Sarah Lee','SL')"><div class="avatar">SL</div><div class="chatinfo"><div class="chatname">Sarah Lee</div><div class="preview">📷 Photo</div></div><div class="chatmeta">Yesterday</div></div>
-        <div class="chatrow" data-name="Design Team" onclick="openChat('Design Team','DT')"><div class="avatar">DT</div><div class="chatinfo"><div class="chatname">Design Team</div><div class="preview">You: The new design looks great!</div></div><div class="chatmeta">Yesterday</div></div>
-        <div class="chatrow" data-name="David Kim" onclick="openChat('David Kim','DK')"><div class="avatar">DK</div><div class="chatinfo"><div class="chatname">David Kim</div><div class="preview">Voice message</div></div><div class="chatmeta">Mon</div></div>
-      </div>
-      <div id="updates" class="hidden"><div class="pagehead">Updates</div><div class="empty"><div class="big">◉</div><b>Status updates</b><p>See what your friends are sharing. Status feature will be connected later.</p></div></div>
-      <div id="communities" class="hidden"><div class="pagehead">Communities</div><div class="empty"><div class="big">♧</div><b>Bring groups together</b><p>Community creation and group announcements are coming soon.</p></div></div>
-      <div id="calls" class="hidden"><div class="pagehead">Calls</div><div class="empty"><div class="big">☎</div><b>Stay close with calls</b><p>Your recent calls will appear here after calling is connected.</p></div></div>
-    </main>
-    <button class="fab" onclick="openNewChat()" aria-label="New chat">＋</button>
-    <nav class="bottomnav">
-      <button class="navbtn active" onclick="showHomeTab('chats',this)"><b>▤</b>Chats</button><button class="navbtn" onclick="showHomeTab('updates',this)"><b>◉</b>Updates</button><button class="navbtn" onclick="showHomeTab('communities',this)"><b>♧</b>Communities</button><button class="navbtn" onclick="showHomeTab('calls',this)"><b>☎</b>Calls</button><button class="navbtn" onclick="show('settings')"><b>⚙</b>Settings</button>
-    </nav>
-  </section>
+<section id="home" class="screen">
+<header class="topbar"><div class="topline"><div class="brand"><div class="brandmark">✉</div> Chat Together</div><div class="topicons"><button class="iconbtn" onclick="focusSearch()" aria-label="Search">⌕</button><button class="iconbtn" onclick="openNewChat()" aria-label="More">⋮</button></div></div>
+<div class="search">⌕ <input id="chatSearch" placeholder="Search chats..." oninput="searchChats()"></div></header>
+<div class="tabs"><button class="tab active" onclick="switchTab(this,'chats')">CHATS</button><button class="tab" onclick="switchTab(this,'updates')">UPDATES</button><button class="tab" onclick="switchTab(this,'communities')">COMMUNITIES</button><button class="tab" onclick="switchTab(this,'calls')">CALLS</button></div>
+<main id="homeContent" class="content">
+<div id="chats">
+<div class="chatrow" data-name="Alex Morgan" onclick="openChat('Alex Morgan','AM')"><div class="avatar">AM</div><div class="chatinfo"><div class="chatname">Alex Morgan</div><div class="preview">Hey! How are you doing?</div></div><div class="chatmeta">10:42<br><span class="unread">2</span></div></div>
+<div class="chatrow" data-name="Sarah Lee" onclick="openChat('Sarah Lee','SL')"><div class="avatar">SL</div><div class="chatinfo"><div class="chatname">Sarah Lee</div><div class="preview">📷 Photo</div></div><div class="chatmeta">Yesterday</div></div>
+<div class="chatrow" data-name="Design Team" onclick="openChat('Design Team','DT')"><div class="avatar">DT</div><div class="chatinfo"><div class="chatname">Design Team</div><div class="preview">You: The new design looks great!</div></div><div class="chatmeta">Yesterday</div></div>
+<div class="chatrow" data-name="David Kim" onclick="openChat('David Kim','DK')"><div class="avatar">DK</div><div class="chatinfo"><div class="chatname">David Kim</div><div class="preview">Voice message</div></div><div class="chatmeta">Mon</div></div>
+</div>
+<div id="updates" class="hidden"><div class="pagehead">Updates</div><div class="empty"><div class="big">◉</div><b>Status updates</b><p>See what your friends are sharing. Status feature will be connected later.</p></div></div>
+<div id="communities" class="hidden"><div class="pagehead">Communities</div><div class="empty"><div class="big">♧</div><b>Bring groups together</b><p>Community creation and group announcements are coming soon.</p></div></div>
+<div id="calls" class="hidden"><div class="pagehead">Calls</div><div class="empty"><div class="big">☎</div><b>Stay close with calls</b><p>Your recent calls will appear here after calling is connected.</p></div></div>
+</main>
+<button class="fab" onclick="openNewChat()" aria-label="New chat">＋</button>
+<nav class="bottomnav"><button class="navbtn active" onclick="showHomeTab('chats',this)"><b>▤</b>Chats</button><button class="navbtn" onclick="showHomeTab('updates',this)"><b>◉</b>Updates</button><button class="navbtn" onclick="showHomeTab('communities',this)"><b>♧</b>Communities</button><button class="navbtn" onclick="showHomeTab('calls',this)"><b>☎</b>Calls</button><button class="navbtn" onclick="show('settings')"><b>⚙</b>Settings</button></nav>
+</section>
 
-  <section id="chatview" class="screen chatview">
-    <header class="chathead"><button class="textbtn" style="color:white" onclick="show('home')">‹</button><div class="avatar" id="chatAvatar">AM</div><div><b id="chatTitle">Alex Morgan</b><div style="font-size:11px;color:#c9e8d9">Tap for contact info</div></div><span style="margin-left:auto">☎　⋮</span></header>
-    <div id="messages" class="messages"><div class="bubble">Hi! Welcome to Chat Together 👋</div><div class="bubble mine">This is a frontend preview.</div></div>
-    <form class="composer" onsubmit="sendMessage(event)"><input id="messageInput" placeholder="Message" autocomplete="off"><button type="submit">➤</button></form>
-  </section>
+<section id="chatview" class="screen chatview">
+<header class="chathead"><button class="textbtn" style="color:white" onclick="show('home')">‹</button><div class="avatar" id="chatAvatar">AM</div><div><b id="chatTitle">Alex Morgan</b><div style="font-size:11px;color:#c9e8d9">Tap for contact info</div></div><span style="margin-left:auto">☎　⋮</span></header>
+<div id="messages" class="messages"><div class="bubble">Hi! Welcome to Chat Together 👋</div><div class="bubble mine">This is a frontend preview.</div></div>
+<form class="composer" onsubmit="sendMessage(event)"><input id="messageInput" placeholder="Message" autocomplete="off"><button type="submit">➤</button></form>
+</section>
 
-  <section id="settings" class="screen">
-    <div class="pagehead">Settings</div>
-    <div class="profilecard"><div class="avatar" id="profileAvatar">CT</div><h2 id="profileName" style="margin:12px 0 4px">Your Profile</h2><div id="profileUsername" style="color:#718078;font-size:13px">@username</div><button class="primary" style="max-width:220px" onclick="openProfileEdit()">Edit Profile</button></div>
-    <div class="settingrow">👤 <b>Account</b><span>›</span></div><div class="settingrow">🔒 <b>Privacy</b><span>›</span></div><div class="settingrow">💬 <b>Chats</b><span>›</span></div><div class="settingrow">🔔 <b>Notifications</b><span>›</span></div><div class="settingrow">🎨 <b>Theme</b><span>›</span></div>
-    <button class="primary" style="width:calc(100% - 36px);margin:20px 18px" onclick="show('home')">Back to Chats</button>
-  </section>
+<section id="settings" class="screen">
+<div class="pagehead">Settings</div>
+<div class="profilecard"><div class="avatar" id="profileAvatar">CT</div><h2 id="profileName" style="margin:12px 0 4px">Your Profile</h2><div id="profileUsername" style="color:#718078;font-size:13px">@username</div><button class="primary" style="max-width:220px" onclick="openProfileEdit()">Edit Profile</button></div>
+<div class="settingrow">👤 <b>Account</b><span>›</span></div><div class="settingrow">🔒 <b>Privacy</b><span>›</span></div><div class="settingrow">💬 <b>Chats</b><span>›</span></div><div class="settingrow">🔔 <b>Notifications</b><span>›</span></div><div class="settingrow">🎨 <b>Theme</b><span>›</span></div>
+<button class="primary" style="width:calc(100% - 36px);margin:20px 18px" onclick="show('home')">Back to Chats</button>
+</section>
 </div>
 
-<div id="newChatModal" class="modalback" onclick="if(event.target===this)closeModal('newChatModal')">
-  <div class="modal"><div class="modalhead">New chat <button class="closebtn" onclick="closeModal('newChatModal')">×</button></div>
-    <div class="field"><label>Find a person</label><input id="contactSearch" placeholder="Search contacts..." oninput="filterContacts()"></div>
-    <div id="contactList"></div>
-    <div class="notice">These are sample contacts for the frontend preview. Real users and contacts will be loaded from Firebase later.</div>
-  </div>
-</div>
-
-<div id="profileModal" class="modalback" onclick="if(event.target===this)closeModal('profileModal')">
-  <div class="modal"><div class="modalhead">Edit profile <button class="closebtn" onclick="closeModal('profileModal')">×</button></div>
-    <div class="profile-edit">
-      <div class="field"><label>Display name</label><input id="editName" placeholder="Your name"></div>
-      <div class="field"><label>Username</label><input id="editUsername" placeholder="username"></div>
-      <button class="primary" onclick="saveProfile()">Save profile</button>
-    </div>
-  </div>
-</div>
+<div id="newChatModal" class="modalback" onclick="if(event.target===this)closeModal('newChatModal')"><div class="modal"><div class="modalhead">New chat <button class="closebtn" onclick="closeModal('newChatModal')">×</button></div><div class="field"><label>Find a person</label><input id="contactSearch" placeholder="Search contacts..." oninput="filterContacts()"></div><div id="contactList"></div><div class="notice">These are sample contacts for the frontend preview. Real users and contacts will be loaded from Firebase later.</div></div></div>
+<div id="profileModal" class="modalback" onclick="if(event.target===this)closeModal('profileModal')"><div class="modal"><div class="modalhead">Edit profile <button class="closebtn" onclick="closeModal('profileModal')">×</button></div><div class="profile-edit"><div class="field"><label>Display name</label><input id="editName" placeholder="Your name"></div><div class="field"><label>Username</label><input id="editUsername" placeholder="username"></div><button class="primary" onclick="saveProfile()">Save profile</button></div></div></div>
 
 <script>
 const sampleContacts=[
-  {name:'Alex Morgan',initials:'AM',detail:'Available'},
-  {name:'Sarah Lee',initials:'SL',detail:'Hey there! I am using Chat Together'},
-  {name:'Design Team',initials:'DT',detail:'Group chat'},
-  {name:'David Kim',initials:'DK',detail:'Available'},
-  {name:'Emma Wilson',initials:'EW',detail:'Available'},
-  {name:'Noah Smith',initials:'NS',detail:'Available'}
+{name:'Alex Morgan',initials:'AM',detail:'Available'},
+{name:'Sarah Lee',initials:'SL',detail:'Hey there! I am using Chat Together'},
+{name:'Design Team',initials:'DT',detail:'Group chat'},
+{name:'David Kim',initials:'DK',detail:'Available'},
+{name:'Emma Wilson',initials:'EW',detail:'Available'},
+{name:'Noah Smith',initials:'NS',detail:'Available'}
 ];
 
 function show(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  const target=document.getElementById(id);
-  if(target)target.classList.add('active');
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+const target=document.getElementById(id);if(target)target.classList.add('active');
 }
 setTimeout(()=>{if(document.getElementById('splash').classList.contains('active'))show('welcome')},1500);
 
+function togglePassword(id,button){
+const input=document.getElementById(id);
+if(!input)return;
+if(input.type==='password'){input.type='text';button.textContent='Hide';}
+else{input.type='password';button.textContent='Show';}
+}
+function forgotPassword(){
+const email=document.getElementById('loginEmail').value.trim();
+if(!email){alert('Please enter your email address first.');document.getElementById('loginEmail').focus();return;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Please enter a valid email address.');return;}
+alert('Password reset email is not available yet. Connect Firebase Authentication to send a real reset email.');
+}
+
 function startVerification(){
- const name=document.getElementById('fullName').value.trim();
- const user=document.getElementById('username').value.trim();
- const email=document.getElementById('signupEmail').value.trim();
- const pass=document.getElementById('signupPassword').value;
- if(!name||!user||!email||!pass){alert('Please complete all fields.');return}
- if(!/^[a-zA-Z0-9_]{3,20}$/.test(user)){alert('Username must be 3–20 characters using letters, numbers or underscore.');return}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Please enter a valid email address.');return}
- if(pass.length<8){alert('Password must be at least 8 characters.');return}
- document.getElementById('verifyAddress').textContent=email;
- show('verify');
+const name=document.getElementById('fullName').value.trim();
+const user=document.getElementById('username').value.trim();
+const email=document.getElementById('signupEmail').value.trim();
+const pass=document.getElementById('signupPassword').value;
+if(!name||!user||!email||!pass){alert('Please complete all fields.');return;}
+if(!/^[a-zA-Z0-9_]{3,20}$/.test(user)){alert('Username must be 3–20 characters using letters, numbers or underscore.');return;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Please enter a valid email address.');return;}
+if(pass.length<8){alert('Password must be at least 8 characters.');return;}
+document.getElementById('verifyAddress').textContent=email;show('verify');
 }
 function demoVerify(){
- const digits=[...document.querySelectorAll('.otpboxes input')].map(x=>x.value).join('');
- if(digits.length!==6){alert('Enter all 6 digits to preview the next screen.');return}
- const name=document.getElementById('fullName').value.trim();
- const user=document.getElementById('username').value.trim();
- document.getElementById('profileName').textContent=name||'Your Profile';
- document.getElementById('profileUsername').textContent='@'+(user||'username');
- document.getElementById('profileAvatar').textContent=(name||'CT').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
- alert('Frontend demo only. Real email verification will be added with the backend.');
- show('home');
+const digits=[...document.querySelectorAll('.otpboxes input')].map(x=>x.value).join('');
+if(digits.length!==6){alert('Enter all 6 digits to preview the next screen.');return;}
+const name=document.getElementById('fullName').value.trim();
+const user=document.getElementById('username').value.trim();
+document.getElementById('profileName').textContent=name||'Your Profile';
+document.getElementById('profileUsername').textContent='@'+(user||'username');
+document.getElementById('profileAvatar').textContent=(name||'CT').split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+alert('Frontend demo only. Real email verification will be added with the backend.');show('home');
 }
 document.querySelectorAll('.otpboxes input').forEach((input,i,all)=>{
- input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,1);if(input.value&&all[i+1])all[i+1].focus()});
- input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&all[i-1])all[i-1].focus()});
+input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,1);if(input.value&&all[i+1])all[i+1].focus();});
+input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&all[i-1])all[i-1].focus();});
 });
 
 function switchTab(btn,id){
- document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
- btn.classList.add('active');showHomeTab(id);
+document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');showHomeTab(id);
 }
 function showHomeTab(id,btn){
- ['chats','updates','communities','calls'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
- document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.toggle('active',t.textContent.trim().toLowerCase()===id));
- document.querySelectorAll('.navbtn').forEach(n=>n.classList.remove('active'));
- if(btn)btn.classList.add('active');
- else{
-  const map={chats:0,updates:1,communities:2,calls:3};
-  document.querySelectorAll('.navbtn')[map[id]].classList.add('active');
- }
+['chats','updates','communities','calls'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.toggle('active',t.textContent.trim().toLowerCase()===id));
+document.querySelectorAll('.navbtn').forEach(n=>n.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else{const map={chats:0,updates:1,communities:2,calls:3};document.querySelectorAll('.navbtn')[map[id]].classList.add('active');}
 }
-function focusSearch(){showHomeTab('chats');document.getElementById('chatSearch').focus()}
+function focusSearch(){showHomeTab('chats');document.getElementById('chatSearch').focus();}
 function searchChats(){
- const value=document.getElementById('chatSearch').value.toLowerCase().trim();
- document.querySelectorAll('#chats .chatrow').forEach(row=>{
-  const name=row.querySelector('.chatname').textContent.toLowerCase();
-  const preview=row.querySelector('.preview').textContent.toLowerCase();
-  row.style.display=(name.includes(value)||preview.includes(value))?'flex':'none';
- });
+const value=document.getElementById('chatSearch').value.toLowerCase().trim();
+document.querySelectorAll('#chats .chatrow').forEach(row=>{
+const name=row.querySelector('.chatname').textContent.toLowerCase();
+const preview=row.querySelector('.preview').textContent.toLowerCase();
+row.style.display=(name.includes(value)||preview.includes(value))?'flex':'none';
+});
 }
 function openChat(name,initials){
- document.getElementById('chatTitle').textContent=name;
- document.getElementById('chatAvatar').textContent=initials;
- document.getElementById('messages').innerHTML='<div class="bubble">Hi! Welcome to Chat Together 👋</div><div class="bubble mine">This is a frontend preview.</div>';
- show('chatview');
+document.getElementById('chatTitle').textContent=name;document.getElementById('chatAvatar').textContent=initials;
+document.getElementById('messages').innerHTML='<div class="bubble">Hi! Welcome to Chat Together 👋</div><div class="bubble mine">This is a frontend preview.</div>';show('chatview');
 }
 function sendMessage(e){
- e.preventDefault();
- const input=document.getElementById('messageInput'),value=input.value.trim();
- if(!value)return;
- const bubble=document.createElement('div');bubble.className='bubble mine';bubble.textContent=value;
- document.getElementById('messages').appendChild(bubble);input.value='';
- const box=document.getElementById('messages');box.scrollTop=box.scrollHeight;
+e.preventDefault();const input=document.getElementById('messageInput'),value=input.value.trim();if(!value)return;
+const bubble=document.createElement('div');bubble.className='bubble mine';bubble.textContent=value;
+document.getElementById('messages').appendChild(bubble);input.value='';const box=document.getElementById('messages');box.scrollTop=box.scrollHeight;
 }
-function openNewChat(){
- renderContacts(sampleContacts);document.getElementById('contactSearch').value='';
- document.getElementById('newChatModal').classList.add('show');
-}
+function openNewChat(){renderContacts(sampleContacts);document.getElementById('contactSearch').value='';document.getElementById('newChatModal').classList.add('show');}
 function renderContacts(list){
- const container=document.getElementById('contactList');container.innerHTML='';
- if(!list.length){container.innerHTML='<div class="empty">No matching contacts found.</div>';return}
- list.forEach(person=>{
-  const button=document.createElement('button');button.className='contactoption';
-  const avatar=document.createElement('span');avatar.className='avatar';avatar.textContent=person.initials;
-  const info=document.createElement('span');info.innerHTML='<b></b><small></small>';
-  info.querySelector('b').textContent=person.name;info.querySelector('small').textContent=person.detail;
-  button.append(avatar,info);button.onclick=()=>{closeModal('newChatModal');openChat(person.name,person.initials)};
-  container.appendChild(button);
- });
+const container=document.getElementById('contactList');container.innerHTML='';
+if(!list.length){container.innerHTML='<div class="empty">No matching contacts found.</div>';return;}
+list.forEach(person=>{
+const button=document.createElement('button');button.className='contactoption';
+const avatar=document.createElement('span');avatar.className='avatar';avatar.textContent=person.initials;
+const info=document.createElement('span');info.innerHTML='<b></b><small></small>';
+info.querySelector('b').textContent=person.name;info.querySelector('small').textContent=person.detail;
+button.append(avatar,info);button.onclick=()=>{closeModal('newChatModal');openChat(person.name,person.initials);};container.appendChild(button);
+});
 }
-function filterContacts(){
- const q=document.getElementById('contactSearch').value.toLowerCase().trim();
- renderContacts(sampleContacts.filter(p=>p.name.toLowerCase().includes(q)));
-}
-function closeModal(id){document.getElementById(id).classList.remove('show')}
+function filterContacts(){const q=document.getElementById('contactSearch').value.toLowerCase().trim();renderContacts(sampleContacts.filter(p=>p.name.toLowerCase().includes(q)));}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
 function openProfileEdit(){
- document.getElementById('editName').value=document.getElementById('profileName').textContent==='Your Profile'?'':document.getElementById('profileName').textContent;
- document.getElementById('editUsername').value=document.getElementById('profileUsername').textContent.replace('@','');
- document.getElementById('profileModal').classList.add('show');
+document.getElementById('editName').value=document.getElementById('profileName').textContent==='Your Profile'?'':document.getElementById('profileName').textContent;
+document.getElementById('editUsername').value=document.getElementById('profileUsername').textContent.replace('@','');
+document.getElementById('profileModal').classList.add('show');
 }
 function saveProfile(){
- const name=document.getElementById('editName').value.trim();
- const user=document.getElementById('editUsername').value.trim();
- if(!name||!user){alert('Please enter your name and username.');return}
- if(!/^[a-zA-Z0-9_]{3,20}$/.test(user)){alert('Username must be 3–20 characters using letters, numbers or underscore.');return}
- document.getElementById('profileName').textContent=name;
- document.getElementById('profileUsername').textContent='@'+user;
- document.getElementById('profileAvatar').textContent=name.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
- closeModal('profileModal');alert('Profile updated in this preview.');
+const name=document.getElementById('editName').value.trim(),user=document.getElementById('editUsername').value.trim();
+if(!name||!user){alert('Please enter your name and username.');return;}
+if(!/^[a-zA-Z0-9_]{3,20}$/.test(user)){alert('Username must be 3–20 characters using letters, numbers or underscore.');return;}
+document.getElementById('profileName').textContent=name;document.getElementById('profileUsername').textContent='@'+user;
+document.getElementById('profileAvatar').textContent=name.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
+closeModal('profileModal');alert('Profile updated in this preview.');
 }
 </script>
 </body>
