@@ -11,6 +11,7 @@ import {
   query,
   where,
   onSnapshot,
+  onAuthStateChanged,
   serverTimestamp
 } from "./firebase.js";
 
@@ -38,17 +39,18 @@ function showMessage(message) {
 
 // GROUP BUTTON
 const communityList = $("communityList");
-const groupButton = document.createElement("button");
 
-groupButton.id = "createGroupBtn";
-groupButton.textContent = "＋ Create Group";
-groupButton.className = "primary";
+if (communityList && !$("createGroupBtn")) {
+  const groupButton = document.createElement("button");
 
-if (communityList) {
+  groupButton.id = "createGroupBtn";
+  groupButton.textContent = "＋ Create Group";
+  groupButton.className = "primary";
+
   communityList.before(groupButton);
-}
 
-groupButton.addEventListener("click", createGroup);
+  groupButton.addEventListener("click", createGroup);
+}
 
 // CREATE GROUP
 async function createGroup() {
@@ -80,16 +82,20 @@ async function createGroup() {
     return showMessage("Add at least 2 different friends.");
   }
 
-  groupButton.disabled = true;
+  const groupButton = $("createGroupBtn");
+
+  if (groupButton) groupButton.disabled = true;
 
   try {
-    const ownProfile = await getDocs(query(
-      collection(db, "users"),
-      where("uid", "==", user.uid)
-    ));
+    const ownProfile = await getDocs(
+      query(
+        collection(db, "users"),
+        where("uid", "==", user.uid)
+      )
+    );
 
     if (ownProfile.empty) {
-      return showMessage("Your profile was not found.");
+      throw new Error("Your profile was not found.");
     }
 
     const ownData = ownProfile.docs[0].data();
@@ -104,10 +110,12 @@ async function createGroup() {
     };
 
     for (const username of usernameList) {
-      const result = await getDocs(query(
-        collection(db, "users"),
-        where("username", "==", username)
-      ));
+      const result = await getDocs(
+        query(
+          collection(db, "users"),
+          where("username", "==", username)
+        )
+      );
 
       if (result.empty) {
         throw new Error("User not found: " + username);
@@ -133,7 +141,7 @@ async function createGroup() {
     }
 
     if (participants.length < 3) {
-      return showMessage("A group needs at least 3 members.");
+      throw new Error("A group needs at least 3 members.");
     }
 
     const groupRef = doc(collection(db, "chats"));
@@ -152,9 +160,11 @@ async function createGroup() {
     showMessage("Group created successfully!");
 
   } catch (error) {
+    console.error("Group error:", error);
     showMessage("Group creation failed: " + error.message);
+
   } finally {
-    groupButton.disabled = false;
+    if (groupButton) groupButton.disabled = false;
   }
 }
 
@@ -210,7 +220,9 @@ if (publishButton) {
         userId: user.uid,
         text,
         createdAt: serverTimestamp(),
-        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000)
+        expiresAt: new Date(
+          Date.now() + 24 * 60 * 60 * 1000
+        )
       });
 
       statusText.value = "";
@@ -222,7 +234,9 @@ if (publishButton) {
       showMessage("Status shared successfully!");
 
     } catch (error) {
+      console.error("Publish status error:", error);
       showMessage("Status failed: " + error.message);
+
     } finally {
       publishButton.disabled = false;
     }
@@ -233,15 +247,22 @@ if (publishButton) {
 function loadStatuses(user) {
   if (statusListener) {
     statusListener();
+    statusListener = null;
   }
+
+  // Small time buffer to avoid client/server clock differences.
+  const safeTime = new Date(
+    Date.now() + 5 * 60 * 1000
+  );
 
   const activeStatuses = query(
     collection(db, "statuses"),
-    where("expiresAt", ">", new Date())
+    where("expiresAt", ">", safeTime)
   );
 
   statusListener = onSnapshot(
     activeStatuses,
+
     async snapshot => {
       currentStatuses = snapshot.docs.map(item => ({
         id: item.id,
@@ -251,11 +272,15 @@ function loadStatuses(user) {
       try {
         await loadUserNames();
         renderStatuses(user);
+
       } catch (error) {
+        console.error("Status render error:", error);
         showMessage("Status loading failed: " + error.message);
       }
     },
+
     error => {
+      console.error("Status listener error:", error);
       showMessage("Status loading failed: " + error.message);
     }
   );
@@ -311,7 +336,9 @@ function renderStatuses(user) {
       try {
         await deleteDoc(doc(db, "statuses", item.id));
         showMessage("Status deleted.");
+
       } catch (error) {
+        console.error("Delete status error:", error);
         showMessage("Delete failed: " + error.message);
       }
     });
@@ -350,26 +377,18 @@ function renderStatuses(user) {
 }
 
 // AUTH STATUS LISTENER
-onSnapshot(
-  query(collection(db, "statuses")),
-  snapshot => {
-    // This listener is intentionally not used.
-  },
-  () => {}
-);
-
-import { onAuthStateChanged } from "./firebase.js";
-
 onAuthStateChanged(auth, user => {
   if (user && user.emailVerified) {
     loadStatuses(user);
+
   } else {
     if (statusListener) {
       statusListener();
+      statusListener = null;
     }
 
-    statusListener = null;
     currentStatuses = [];
+    userNames = {};
 
     if ($("myStatusList")) {
       $("myStatusList").innerHTML = "";
