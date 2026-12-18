@@ -9,271 +9,315 @@
 
 <style>
 :root{
-  --green:#087f5b;
-  --deep:#075e45;
-  --lime:#b7f36b;
-  --bg:#f4f7f5;
-  --white:#ffffff;
-  --ink:#17231f;
-  --muted:#7b8982;
-  --border:#e6ece8;
-  --shadow:0 8px 28px rgba(0,0,0,.08);
+--green:#087f5b;
+--deep:#075e45;
+--lime:#b7f36b;
+--bg:#f4f7f5;
+--white:#fff;
+--ink:#17231e;
+--muted:#7b8982;
+--line:#e5ece8;
+--danger:#e5484d;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 body{
-  font-family:Arial,sans-serif;
-  background:#eaf0ec;
-  color:var(--ink);
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--ink);
 }
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer;border:0}
 .app{
-  max-width:480px;
-  min-height:100vh;
-  margin:auto;
-  background:var(--bg);
-  position:relative;
-  overflow:hidden;
+max-width:480px;
+min-height:100vh;
+margin:auto;
+background:var(--white);
+position:relative;
+overflow:hidden;
 }
 .screen{display:none;min-height:100vh}
 .screen.active{display:block}
-.hidden{display:none!important}
 .topbar{
-  background:var(--deep);
-  color:white;
-  padding:20px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+background:var(--deep);
+color:white;
+padding:18px 16px;
+display:flex;
+align-items:center;
+justify-content:space-between;
 }
-.brand{font-size:23px;font-weight:800}
-.top-actions{display:flex;gap:18px}
-.top-actions button{
-  color:white;background:transparent;font-size:21px;
+.logo{font-size:22px;font-weight:bold}
+.top-actions{display:flex;gap:12px}
+.icon-btn{
+background:transparent;
+color:inherit;
+font-size:21px;
+padding:5px;
 }
-.panel{
-  background:white;
-  border-radius:18px;
-  padding:22px;
-  margin:18px;
-  box-shadow:var(--shadow);
+.content{padding:18px}
+.auth-box{
+max-width:390px;
+margin:65px auto;
+padding:24px;
 }
-.logo{
-  width:82px;height:82px;border-radius:25px;
-  background:var(--deep);color:white;
-  display:grid;place-items:center;
-  font-size:38px;font-weight:bold;
-  margin:0 auto 20px;
+.auth-title{
+font-size:27px;
+font-weight:bold;
+color:var(--deep);
+margin-bottom:8px;
 }
-.center{text-align:center}
-.heading{font-size:27px;font-weight:800;margin-bottom:9px}
-.sub{font-size:14px;color:var(--muted);line-height:1.6}
-.field{margin-top:17px}
-.field label{
-  display:block;font-size:13px;
-  font-weight:bold;margin-bottom:8px;
+.subtitle{color:var(--muted);line-height:1.5}
+.field{
+width:100%;
+padding:14px;
+border:1px solid var(--line);
+border-radius:12px;
+margin:9px 0;
+outline:none;
+background:white;
 }
-.field input{
-  width:100%;padding:15px;
-  border:1px solid var(--border);
-  border-radius:12px;outline:none;
-  background:#f8faf9;
-}
-.field input:focus{border-color:var(--green)}
+.field:focus{border-color:var(--green)}
 .primary{
-  width:100%;padding:15px;
-  border-radius:12px;background:var(--green);
-  color:white;font-weight:bold;margin-top:20px;
+width:100%;
+padding:14px;
+background:var(--green);
+color:white;
+border-radius:12px;
+font-weight:bold;
+margin-top:10px;
 }
 .secondary{
-  width:100%;padding:14px;
-  border-radius:12px;background:#e8f4ee;
-  color:var(--deep);font-weight:bold;margin-top:12px;
+width:100%;
+padding:13px;
+background:#eaf5ef;
+color:var(--deep);
+border-radius:12px;
+margin-top:10px;
 }
-.link{
-  color:var(--green);font-weight:bold;
-  background:transparent;margin-top:17px;
+.text-btn{
+background:none;
+color:var(--green);
+padding:10px 0;
 }
-.auth-footer{text-align:center;margin-top:20px;font-size:14px}
-.auth-footer button{color:var(--green);background:none;font-weight:bold}
-.notice{
-  padding:12px;border-radius:10px;
-  background:#e8f4ee;color:var(--deep);
-  font-size:13px;margin-top:15px;
-}
-.home-header{
-  background:var(--deep);color:white;
-  padding:19px 17px 0;
-}
-.home-title{
-  display:flex;align-items:center;
-  justify-content:space-between;
-}
-.home-title h2{font-size:25px}
-.home-title button{
-  color:white;background:transparent;font-size:21px;
-}
-.search{
-  margin:18px 0 13px;
-  background:#ffffff22;border-radius:12px;
-  padding:12px 14px;display:flex;gap:10px;
-}
-.search input{
-  border:0;outline:0;background:transparent;
-  color:white;width:100%;
-}
-.search input::placeholder{color:#d7e7df}
 .tabs{
-  display:flex;justify-content:space-between;
-  gap:5px;overflow-x:auto;
+display:flex;
+background:var(--deep);
+color:#d8eee5;
 }
-.tabs button{
-  flex:1;white-space:nowrap;
-  padding:13px 5px;color:#c9ddd4;
-  background:transparent;font-size:12px;
-  font-weight:bold;border-bottom:3px solid transparent;
+.tab{
+flex:1;
+padding:13px 3px;
+background:transparent;
+color:inherit;
+font-size:12px;
 }
-.tabs button.active{
-  color:white;border-color:var(--lime);
+.tab.active{
+color:white;
+border-bottom:3px solid var(--lime);
+font-weight:bold;
 }
-.chat-list{padding:5px 0 90px}
-.chat-item{
-  display:flex;align-items:center;gap:13px;
-  padding:14px 16px;background:white;
-  border-bottom:1px solid var(--border);
-  cursor:pointer;
+.search-wrap{padding:12px;background:white}
+.search{
+width:100%;
+border:0;
+background:#f0f4f1;
+padding:13px 16px;
+border-radius:25px;
+outline:none;
+}
+.section-title{
+font-size:18px;
+font-weight:bold;
+margin:15px 0;
+}
+.user-row{
+display:flex;
+align-items:center;
+gap:12px;
+padding:13px 15px;
+border-bottom:1px solid var(--line);
+cursor:pointer;
 }
 .avatar{
-  width:52px;height:52px;border-radius:50%;
-  background:#dceee4;color:var(--deep);
-  display:grid;place-items:center;
-  font-size:21px;font-weight:bold;
-  flex-shrink:0;overflow:hidden;
+width:46px;
+height:46px;
+border-radius:50%;
+background:#d9eee3;
+color:var(--deep);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+flex-shrink:0;
+overflow:hidden;
 }
 .avatar img{width:100%;height:100%;object-fit:cover}
-.chat-info{flex:1;min-width:0}
-.chat-info h4{font-size:15px;margin-bottom:6px}
-.chat-info p{
-  color:var(--muted);font-size:13px;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.chat-meta{font-size:11px;color:var(--muted)}
-.fab{
-  position:absolute;right:20px;bottom:22px;
-  width:58px;height:58px;border-radius:18px;
-  background:var(--green);color:white;
-  font-size:27px;box-shadow:var(--shadow);
-}
-.bottom-nav{
-  position:fixed;bottom:0;
-  width:min(100%,480px);
-  display:flex;background:white;
-  border-top:1px solid var(--border);
-  padding:10px 4px;
-}
-.bottom-nav button{
-  flex:1;background:transparent;
-  color:var(--muted);font-size:11px;
-}
-.bottom-nav button span{
-  display:block;font-size:21px;margin-bottom:4px;
-}
-.bottom-nav button.active{color:var(--green);font-weight:bold}
-.page-title{
-  padding:20px;font-size:22px;font-weight:bold;
-  background:white;
-}
-.profile-card{
-  margin:17px;background:white;
-  border-radius:17px;padding:20px;
-  display:flex;align-items:center;gap:15px;
-}
-.profile-card .avatar{width:65px;height:65px}
-.profile-card h3{margin-bottom:6px}
-.setting-item{
-  padding:17px;background:white;
-  border-bottom:1px solid var(--border);
-  display:flex;justify-content:space-between;
-  align-items:center;cursor:pointer;
-}
-.setting-item span:last-child{color:var(--muted)}
-.chat-screen{
-  height:100vh;display:flex;
-  flex-direction:column;background:#e9f1eb;
-}
+.user-info{flex:1;min-width:0}
+.user-name{font-weight:bold}
+.user-status{font-size:12px;color:var(--muted);margin-top:5px}
 .chat-header{
-  background:var(--deep);color:white;
-  display:flex;align-items:center;
-  gap:12px;padding:13px;
+background:var(--deep);
+color:white;
+padding:12px;
+display:flex;
+align-items:center;
+gap:12px;
 }
-.chat-header button{
-  background:transparent;color:white;font-size:22px;
+.chat-header .user-info{color:white}
+.chat-header .user-status{color:#d4e9df}
+.chat-area{
+height:calc(100vh - 145px);
+min-height:400px;
+display:flex;
+flex-direction:column;
+background:#edf3ef;
 }
-.chat-header .avatar{width:43px;height:43px}
-.chat-header-info{flex:1}
-.chat-header-info h3{font-size:16px}
-.chat-header-info p{font-size:12px;color:#d1e5da;margin-top:4px}
 .messages{
-  flex:1;overflow-y:auto;padding:15px;
-  display:flex;flex-direction:column;gap:10px;
+flex:1;
+overflow-y:auto;
+padding:15px 12px;
 }
 .message{
-  max-width:82%;padding:10px 12px;
-  border-radius:13px;background:white;
-  font-size:14px;line-height:1.5;
-  align-self:flex-start;box-shadow:0 2px 5px #0000000b;
+max-width:82%;
+width:max-content;
+padding:10px 12px;
+border-radius:13px;
+margin:8px 0;
+background:white;
+box-shadow:0 1px 2px #00000010;
+overflow-wrap:anywhere;
 }
 .message.mine{
-  align-self:flex-end;background:#d9fdd3;
+margin-left:auto;
+background:#d9fdd3;
 }
-.message small{
-  display:block;text-align:right;
-  font-size:10px;color:#718078;margin-top:5px;
+.message-time{
+font-size:10px;
+color:#718078;
+text-align:right;
+margin-top:5px;
 }
-.message .receipt{margin-left:5px}
-.message .receipt.seen{color:#1686d9}
-.typing-line{
-  padding:5px 15px;font-size:12px;
-  color:var(--green);
+.message a{color:#087f5b;word-break:break-all}
+.shared-image{
+display:block;
+max-width:220px;
+max-height:240px;
+object-fit:cover;
+border-radius:9px;
+margin:5px 0;
 }
-.message-input{
-  display:flex;gap:8px;padding:10px;
-  background:white;align-items:center;
+.file-card{
+display:flex;
+align-items:center;
+gap:10px;
+background:#f2f7f4;
+border-radius:10px;
+padding:12px;
+margin:5px 0;
 }
-.message-input input{
-  flex:1;min-width:0;padding:13px;
-  border:0;outline:0;background:#f1f5f2;
-  border-radius:25px;
+.file-icon{font-size:27px}
+.file-details{min-width:0;flex:1}
+.file-name{font-weight:bold;overflow-wrap:anywhere}
+.file-open{
+display:inline-block;
+margin-top:5px;
+color:var(--green);
+font-size:13px;
 }
-.message-input button{
-  width:43px;height:43px;border-radius:50%;
-  background:var(--green);color:white;font-size:18px;
+.composer{
+display:flex;
+align-items:center;
+gap:7px;
+padding:10px;
+background:white;
+}
+.composer input{
+flex:1;
+min-width:0;
+padding:13px;
+border:0;
+border-radius:25px;
+background:#f1f4f2;
+outline:none;
+}
+.send-btn,.attach-btn{
+width:43px;
+height:43px;
+border-radius:50%;
+background:var(--green);
+color:white;
+font-size:19px;
+}
+.attach-btn{
+background:#e9f4ed;
+color:var(--deep);
 }
 .modal{
-  position:fixed;inset:0;background:#0008;
-  display:none;align-items:center;justify-content:center;
-  padding:20px;z-index:20;
+display:none;
+position:fixed;
+inset:0;
+background:#0008;
+z-index:20;
+align-items:center;
+justify-content:center;
+padding:18px;
 }
 .modal.show{display:flex}
 .modal-box{
-  width:100%;max-width:420px;
-  background:white;border-radius:18px;
-  padding:22px;max-height:85vh;overflow:auto;
+width:100%;
+max-width:420px;
+background:white;
+padding:22px;
+border-radius:18px;
+max-height:90vh;
+overflow-y:auto;
 }
-.modal-head{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:15px;
+.modal-title{
+font-size:20px;
+font-weight:bold;
+margin-bottom:15px;
 }
-.modal-head button{background:transparent;font-size:22px}
+.modal-actions{
+display:flex;
+gap:10px;
+margin-top:12px;
+}
+.modal-actions button{flex:1}
+.close-btn{
+background:#eef2ef;
+color:#33443a;
+padding:12px;
+border-radius:10px;
+}
+.profile-card{
+padding:20px;
+text-align:center;
+}
+.profile-big{
+width:85px;height:85px;
+margin:auto auto 12px;
+font-size:28px;
+}
+.fab{
+position:fixed;
+bottom:25px;
+right:max(20px,calc((100vw - 440px)/2));
+width:56px;height:56px;
+border-radius:50%;
+background:var(--lime);
+color:var(--deep);
+font-size:25px;
+box-shadow:0 4px 12px #0002;
+}
 .empty{
-  text-align:center;padding:55px 20px;
-  color:var(--muted);
+text-align:center;
+color:var(--muted);
+padding:35px 15px;
 }
-.empty .symbol{font-size:42px;margin-bottom:12px}
+.hidden{display:none!important}
 @media(min-width:481px){
-  body{padding:15px 0}
-  .app{min-height:calc(100vh - 30px);border-radius:18px}
-  .bottom-nav{bottom:15px}
+body{padding:15px 0}
+.app{min-height:calc(100vh - 30px);border-radius:18px}
 }
 </style>
 </head>
@@ -283,259 +327,202 @@ button{cursor:pointer;border:0}
 
 <!-- WELCOME -->
 <section id="welcomeScreen" class="screen active">
-  <div class="panel center" style="margin-top:70px">
-    <div class="logo">C</div>
-    <h1 class="heading">Chat Together</h1>
-    <p class="sub">Connect with friends and family. Share messages and stay together.</p>
-    <button class="primary" onclick="showScreen('signupScreen')">Create Account</button>
-    <button class="secondary" onclick="showScreen('loginScreen')">Login</button>
-  </div>
+<div class="auth-box">
+<div class="auth-title">Chat Together</div>
+<p class="subtitle">Connect with friends and chat together.</p>
+<button class="primary" id="goLogin">Login</button>
+<button class="secondary" id="goSignup">Create Account</button>
+</div>
 </section>
 
 <!-- SIGNUP -->
 <section id="signupScreen" class="screen">
-  <div class="panel">
-    <div class="logo">C</div>
-    <div class="center">
-      <h2 class="heading">Create Account</h2>
-      <p class="sub">Join Chat Together today</p>
-    </div>
-    <div class="field">
-      <label>Full Name</label>
-      <input id="signupName" placeholder="Enter your name">
-    </div>
-    <div class="field">
-      <label>Username / Chat ID</label>
-      <input id="signupUsername" placeholder="Choose a unique ID">
-    </div>
-    <div class="field">
-      <label>Email Address</label>
-      <input id="signupEmail" type="email" placeholder="Enter email">
-    </div>
-    <div class="field">
-      <label>Password</label>
-      <input id="signupPassword" type="password" placeholder="Create password">
-    </div>
-    <button class="primary" id="signupBtn">Create Account</button>
-    <p class="auth-footer">Already have an account?
-      <button onclick="showScreen('loginScreen')">Login</button>
-    </p>
-    <button class="link" onclick="showScreen('welcomeScreen')">← Back</button>
-  </div>
+<div class="auth-box">
+<div class="auth-title">Create Account</div>
+<p class="subtitle">Join Chat Together</p>
+<input id="signupName" class="field" placeholder="Full name">
+<input id="signupUsername" class="field" placeholder="Username">
+<input id="signupEmail" class="field" type="email" placeholder="Email address">
+<input id="signupPassword" class="field" type="password" placeholder="Password">
+<button class="primary" id="signupBtn">Create Account</button>
+<button class="text-btn" id="signupToLogin">Already have an account? Login</button>
+<button class="text-btn" id="signupBack">Back</button>
+</div>
 </section>
 
-<!-- EMAIL VERIFICATION -->
+<!-- VERIFY -->
 <section id="verifyScreen" class="screen">
-  <div class="panel center" style="margin-top:70px">
-    <div class="logo">✉</div>
-    <h2 class="heading">Verify Email</h2>
-    <p class="sub">A verification link has been sent to your email. Verify your email, then return here.</p>
-    <button class="primary" id="checkVerifyBtn">I Verified My Email</button>
-    <button class="secondary" id="resendVerifyBtn">Resend Verification Email</button>
-    <button class="link" onclick="showScreen('loginScreen')">Go to Login</button>
-  </div>
+<div class="auth-box">
+<div class="auth-title">Verify Email</div>
+<p class="subtitle">Please verify your email address before logging in.</p>
+<button class="primary" id="resendVerifyBtn">Resend Verification</button>
+<button class="secondary" id="verifiedLoginBtn">Continue to Login</button>
+</div>
 </section>
 
 <!-- LOGIN -->
 <section id="loginScreen" class="screen">
-  <div class="panel" style="margin-top:65px">
-    <div class="logo">C</div>
-    <div class="center">
-      <h2 class="heading">Welcome Back</h2>
-      <p class="sub">Login to Chat Together</p>
-    </div>
-    <div class="field">
-      <label>Email Address</label>
-      <input id="loginEmail" type="email" placeholder="Enter email">
-    </div>
-    <div class="field">
-      <label>Password</label>
-      <input id="loginPassword" type="password" placeholder="Enter password">
-    </div>
-    <button class="primary" id="loginBtn">Login</button>
-    <button class="link" id="forgotPasswordBtn">Forgot Password?</button>
-    <p class="auth-footer">New here?
-      <button onclick="showScreen('signupScreen')">Create Account</button>
-    </p>
-  </div>
+<div class="auth-box">
+<div class="auth-title">Welcome Back</div>
+<p class="subtitle">Login to your account</p>
+<input id="loginEmail" class="field" type="email" placeholder="Email address">
+<input id="loginPassword" class="field" type="password" placeholder="Password">
+<button class="primary" id="loginBtn">Login</button>
+<button class="text-btn" id="forgotBtn">Forgot Password?</button>
+<button class="text-btn" id="loginToSignup">Create new account</button>
+</div>
 </section>
 
 <!-- HOME -->
 <section id="homeScreen" class="screen">
-  <header class="home-header">
-    <div class="home-title">
-      <h2>Chat Together</h2>
-      <div class="top-actions">
-        <button id="homeSearchBtn">⌕</button>
-        <button id="homeMenuBtn">⋮</button>
-      </div>
-    </div>
-    <div class="search">
-      <span>⌕</span>
-      <input id="searchInput" placeholder="Search chats...">
-    </div>
-    <nav class="tabs">
-      <button class="active" data-tab="chats">CHATS</button>
-      <button data-tab="updates">UPDATES</button>
-      <button data-tab="communities">COMMUNITIES</button>
-      <button data-tab="calls">CALLS</button>
-    </nav>
-  </header>
+<header class="topbar">
+<div class="logo">Chat Together</div>
+<div class="top-actions">
+<button class="icon-btn" id="homeSearchBtn">⌕</button>
+<button class="icon-btn" id="menuBtn">⋮</button>
+</div>
+</header>
 
-  <div id="chatsTab" class="tab-content">
-    <div id="chatList" class="chat-list">
-      <div class="empty">
-        <div class="symbol">💬</div>
-        <h3>Your chats will appear here</h3>
-        <p>Start a conversation with a friend.</p>
-      </div>
-    </div>
-  </div>
+<nav class="tabs">
+<button class="tab active" data-tab="chats">Chats</button>
+<button class="tab" data-tab="updates">Updates</button>
+<button class="tab" data-tab="communities">Communities</button>
+<button class="tab" data-tab="calls">Calls</button>
+</nav>
 
-  <div id="updatesTab" class="tab-content hidden">
-    <div class="page-title">Updates</div>
-    <div class="empty">
-      <div class="symbol">◉</div>
-      <h3>Status Updates</h3>
-      <p>Your friends' updates will appear here.</p>
-    </div>
-  </div>
+<div class="search-wrap">
+<input id="friendSearch" class="search" placeholder="Search friends or username">
+</div>
 
-  <div id="communitiesTab" class="tab-content hidden">
-    <div class="page-title">Communities</div>
-    <div class="empty">
-      <div class="symbol">👥</div>
-      <h3>Stay connected</h3>
-      <p>Communities feature coming soon.</p>
-    </div>
-  </div>
+<div class="content">
+<div id="chatsTab" class="tab-content">
+<div class="section-title">Recent Chats</div>
+<div id="chatList"></div>
+</div>
 
-  <div id="callsTab" class="tab-content hidden">
-    <div class="page-title">Calls</div>
-    <div class="empty">
-      <div class="symbol">☎</div>
-      <h3>Call History</h3>
-      <p>Your calls will appear here.</p>
-    </div>
-  </div>
+<div id="updatesTab" class="tab-content hidden">
+<div class="section-title">Updates</div>
+<div class="empty">No updates yet</div>
+</div>
 
-  <button class="fab" id="newChatBtn">＋</button>
+<div id="communitiesTab" class="tab-content hidden">
+<div class="section-title">Communities</div>
+<div class="empty">Communities coming soon</div>
+</div>
 
-  <nav class="bottom-nav">
-    <button class="active" data-tab="chats"><span>▤</span>Chats</button>
-    <button data-tab="updates"><span>◉</span>Updates</button>
-    <button data-tab="communities"><span>♧</span>Groups</button>
-    <button data-tab="calls"><span>☎</span>Calls</button>
-  </nav>
+<div id="callsTab" class="tab-content hidden">
+<div class="section-title">Calls</div>
+<div class="empty">No calls yet</div>
+</div>
+</div>
+
+<button class="fab" id="newChatBtn">＋</button>
 </section>
 
-<!-- CHAT VIEW -->
+<!-- CHAT -->
 <section id="chatScreen" class="screen">
-  <div class="chat-screen">
-    <header class="chat-header">
-      <button id="backFromChat">‹</button>
-      <div class="avatar" id="chatAvatar">C</div>
-      <div class="chat-header-info">
-        <h3 id="chatName">Friend</h3>
-        <p id="chatStatus">Offline</p>
-      </div>
-      <button id="chatMenuBtn">⋮</button>
-    </header>
-    <div id="messages" class="messages"></div>
-    <div id="typingLine" class="typing-line"></div>
-    <div class="message-input">
-      <button id="emojiBtn">☺</button>
-      <input id="messageInput" placeholder="Type a message...">
-      <button id="attachBtn">＋</button>
-      <button id="sendBtn">➤</button>
-    </div>
-  </div>
+<header class="chat-header">
+<button class="icon-btn" id="backHome">‹</button>
+<div class="avatar" id="chatAvatar">U</div>
+<div class="user-info">
+<div class="user-name" id="chatFriendName">Friend</div>
+<div class="user-status" id="chatFriendStatus">Offline</div>
+</div>
+<button class="icon-btn" id="chatMenuBtn">⋮</button>
+</header>
+
+<div class="chat-area">
+<div class="messages" id="messages"></div>
+<div class="composer">
+<button class="attach-btn" id="attachBtn" title="Share image or file link">＋</button>
+<input id="messageInput" placeholder="Type a message...">
+<button class="send-btn" id="sendBtn">➤</button>
+</div>
+</div>
 </section>
 
 <!-- SETTINGS -->
 <section id="settingsScreen" class="screen">
-  <header class="topbar">
-    <button id="backFromSettings" style="background:none;color:white;font-size:22px">‹</button>
-    <div class="brand">Settings</div>
-    <span></span>
-  </header>
-  <div class="profile-card">
-    <div class="avatar" id="settingsAvatar">C</div>
-    <div>
-      <h3 id="settingsName">Your Name</h3>
-      <p class="sub" id="settingsEmail">your@email.com</p>
-      <p class="sub" id="settingsUsername">@username</p>
-    </div>
-  </div>
-  <div class="setting-item" id="editProfileBtn">
-    <span>✎ Edit Profile</span><span>›</span>
-  </div>
-  <div class="setting-item" id="privacyBtn">
-    <span>🔒 Privacy</span><span>›</span>
-  </div>
-  <div class="setting-item" id="aboutBtn">
-    <span>ⓘ About Chat Together</span><span>›</span>
-  </div>
-  <div class="setting-item" id="logoutBtn">
-    <span style="color:#d33">↪ Logout</span><span>›</span>
-  </div>
+<header class="topbar">
+<button class="icon-btn" id="settingsBack">‹</button>
+<div class="logo">Settings</div>
+<div></div>
+</header>
+<div class="profile-card">
+<div class="avatar profile-big" id="profileAvatar">U</div>
+<div class="user-name" id="profileName">Your Name</div>
+<div class="user-status" id="profileUsername">@username</div>
+</div>
+<div class="content">
+<button class="secondary" id="editProfileBtn">Edit Profile</button>
+<button class="secondary" id="logoutBtn">Logout</button>
+</div>
 </section>
 
 <!-- NEW CHAT MODAL -->
 <div class="modal" id="newChatModal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3>Find Friend</h3>
-      <button data-close="newChatModal">×</button>
-    </div>
-    <p class="sub">Search using your friend's Chat ID.</p>
-    <div class="field">
-      <label>Friend Chat ID</label>
-      <input id="friendIdInput" placeholder="Enter friend's ID">
-    </div>
-    <button class="primary" id="findFriendBtn">Find Friend</button>
-    <div id="friendResult"></div>
-  </div>
+<div class="modal-box">
+<div class="modal-title">Find Friend</div>
+<input id="findFriendInput" class="field" placeholder="Enter username or Chat ID">
+<button class="primary" id="findFriendBtn">Search Friend</button>
+<div id="friendSearchResults"></div>
+<button class="close-btn" id="closeNewChat">Close</button>
+</div>
+</div>
+
+<!-- SHARE IMAGE / FILE LINK MODAL -->
+<div class="modal" id="shareLinkModal">
+<div class="modal-box">
+<div class="modal-title">Share Image or File</div>
+
+<label for="shareType">Select type</label>
+<select id="shareType" class="field">
+<option value="image">Image Link</option>
+<option value="file">PDF / File Link</option>
+</select>
+
+<label for="shareName">Name (optional)</label>
+<input id="shareName" class="field" placeholder="Example: My Photo or Notes PDF">
+
+<label for="shareUrl">Paste link</label>
+<input id="shareUrl" class="field" type="url" placeholder="https://example.com/file">
+
+<p class="subtitle">
+Paste a public image, PDF or file link. The receiver can open it from the chat.
+</p>
+
+<div class="modal-actions">
+<button class="close-btn" id="closeShareModal">Cancel</button>
+<button class="primary" id="sendLinkBtn">Share</button>
+</div>
+</div>
 </div>
 
 <!-- EDIT PROFILE MODAL -->
 <div class="modal" id="editProfileModal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3>Edit Profile</h3>
-      <button data-close="editProfileModal">×</button>
-    </div>
-    <div class="field">
-      <label>Full Name</label>
-      <input id="editName" placeholder="Your name">
-    </div>
-    <div class="field">
-      <label>Profile Photo URL</label>
-      <input id="editPhoto" placeholder="Paste image URL">
-    </div>
-    <div class="field">
-      <label>About</label>
-      <input id="editAbout" placeholder="About you">
-    </div>
-    <button class="primary" id="saveProfileBtn">Save Changes</button>
-  </div>
+<div class="modal-box">
+<div class="modal-title">Edit Profile</div>
+<input id="editName" class="field" placeholder="Your name">
+<input id="editPhoto" class="field" placeholder="Profile image URL">
+<button class="primary" id="saveProfileBtn">Save Changes</button>
+<button class="close-btn" id="closeEditProfile">Cancel</button>
+</div>
 </div>
 
-<!-- APP MENU MODAL -->
+<!-- MENU MODAL -->
 <div class="modal" id="menuModal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3>Menu</h3>
-      <button data-close="menuModal">×</button>
-    </div>
-    <div class="setting-item" id="menuFindFriend">Find Friend by ID</div>
-    <div class="setting-item" id="menuSettings">Settings</div>
-    <div class="setting-item" id="menuLogout">Logout</div>
-  </div>
+<div class="modal-box">
+<div class="modal-title">Menu</div>
+<button class="secondary" id="menuFindFriend">Find Friend by ID</button>
+<button class="secondary" id="menuSettings">Settings</button>
+<button class="secondary" id="menuLogout">Logout</button>
+<button class="close-btn" id="closeMenu">Close</button>
+</div>
 </div>
 
- <script type="module"> 
-   
+</div>
+
+<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
@@ -544,18 +531,19 @@ import {
   signInWithEmailAndPassword,
   sendEmailVerification,
   sendPasswordResetEmail,
-  onAuthStateChanged,
-  signOut
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
   getFirestore,
+  collection,
   doc,
   setDoc,
   getDoc,
-  updateDoc,
+  getDocs,
   addDoc,
-  collection,
+  updateDoc,
   query,
   where,
   orderBy,
@@ -572,6 +560,7 @@ import {
   serverTimestamp as rtdbTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
+/* FIREBASE CONFIG */
 const firebaseConfig = {
   apiKey: "AIzaSyB-GtgXmjUrhsR4ZPJ3VTVTGPjDf2QZBt0",
   authDomain: "chats-7bb7a.firebaseapp.com",
@@ -588,836 +577,705 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const rtdb = getDatabase(app);
 
+/* ELEMENTS */
+const $ = id => document.getElementById(id);
+
 let currentUser = null;
+let currentProfile = null;
 let currentChatId = null;
 let currentFriend = null;
-let chatUnsubscribe = null;
-let listUnsubscribe = null;
-let messageUnsubscribe = null;
-let typingUnsubscribe = null;
-let statusUnsubscribe = null;
-let deliveryListeners = {};
-let typingTimer = null;
-let allChats = [];
-let userProfile = null;
+let stopChats = null;
+let stopMessages = null;
+let stopFriendStatus = null;
+let stopTyping = null;
+let stopChatWatchers = [];
+let userCache = {};
+let chatCache = {};
 
-// -------------------- BASIC HELPERS --------------------
-
-function $(id) {
-  return document.getElementById(id);
+/* HELPERS */
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  $(id).classList.add("active");
 }
 
-function showMessage(message) {
+function modal(id, show = true) {
+  $(id).classList.toggle("show", show);
+}
+
+function notify(message) {
   alert(message);
 }
 
 function escapeHTML(value = "") {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  }[char]));
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.remove("active");
-  });
-
-  const target = $(id);
-  if (target) target.classList.add("active");
+function validURL(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" || u.protocol === "http:";
+  } catch {
+    return false;
+  }
 }
 
-function openModal(id) {
-  $(id)?.classList.add("show");
+function getInitial(name = "U") {
+  return String(name).trim().charAt(0).toUpperCase() || "U";
 }
 
-function closeModal(id) {
-  $(id)?.classList.remove("show");
+function makeChatId(a, b) {
+  return [a, b].sort().join("_");
 }
-
-document.querySelectorAll("[data-close]").forEach(button => {
-  button.addEventListener("click", () => {
-    closeModal(button.dataset.close);
-  });
-});
 
 function formatTime(timestamp) {
-  if (!timestamp || !timestamp.toDate) return "";
-  return timestamp.toDate().toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit"
-  });
+  if (!timestamp) return "";
+  const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+  return date.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
 }
 
-function avatarHTML(name, photo, id = "") {
-  if (photo) {
-    return `<img src="${escapeHTML(photo)}" alt="Profile"
-      onerror="this.style.display='none'">`;
+function profileHTML(profile) {
+  const photo = profile?.photoURL;
+  return photo && validURL(photo)
+    ? `<img src="${escapeHTML(photo)}" alt="">`
+    : escapeHTML(getInitial(profile?.name));
+}
+
+function setLoading(button, loading, label) {
+  if (!button) return;
+  button.disabled = loading;
+  if (loading) {
+    button.dataset.oldText = button.textContent;
+    button.textContent = "Please wait...";
+  } else {
+    button.textContent = label || button.dataset.oldText || "Submit";
   }
-
-  return escapeHTML((name || id || "C").charAt(0).toUpperCase());
 }
 
-// -------------------- AUTH SIGNUP --------------------
+/* SCREEN NAVIGATION */
+$("goLogin").onclick = () => showScreen("loginScreen");
+$("goSignup").onclick = () => showScreen("signupScreen");
+$("signupBack").onclick = () => showScreen("welcomeScreen");
+$("signupToLogin").onclick = () => showScreen("loginScreen");
+$("loginToSignup").onclick = () => showScreen("signupScreen");
+$("verifiedLoginBtn").onclick = () => showScreen("loginScreen");
 
-$("signupBtn").addEventListener("click", async () => {
+/* SIGNUP */
+$("signupBtn").onclick = async () => {
   const name = $("signupName").value.trim();
   const username = $("signupUsername").value.trim().toLowerCase();
   const email = $("signupEmail").value.trim();
   const password = $("signupPassword").value;
 
   if (!name || !username || !email || !password) {
-    return showMessage("Please fill in all fields.");
+    return notify("Please fill all fields.");
   }
-
   if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-    return showMessage("Username must be 3-20 characters. Use letters, numbers and underscore.");
+    return notify("Username must be 3-20 characters (a-z, 0-9, _).");
   }
-
   if (password.length < 6) {
-    return showMessage("Password must contain at least 6 characters.");
+    return notify("Password must be at least 6 characters.");
   }
 
-  const button = $("signupBtn");
-  button.disabled = true;
-  button.textContent = "Creating account...";
+  const btn = $("signupBtn");
+  setLoading(btn, true);
 
   try {
-    const userCredential = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
+    const existing = await getDocs(query(
+      collection(db, "users"),
+      where("username", "==", username)
+    ));
 
-    const user = userCredential.user;
+    if (!existing.empty) throw new Error("Username already taken.");
 
-    await setDoc(doc(db, "users", user.uid), {
-      uid: user.uid,
+    const credential = await createUserWithEmailAndPassword(auth, email, password);
+
+    await setDoc(doc(db, "users", credential.user.uid), {
+      uid: credential.user.uid,
       name,
       username,
       email,
       photoURL: "",
-      about: "Hey there! I am using Chat Together.",
       createdAt: serverTimestamp()
     });
 
-    await sendEmailVerification(user);
-
+    await sendEmailVerification(credential.user);
+    notify("Account created. Please verify your email.");
     showScreen("verifyScreen");
-    showMessage("Account created! Please verify your email.");
 
   } catch (error) {
-    showMessage(error.message);
+    notify(error.message);
   } finally {
-    button.disabled = false;
-    button.textContent = "Create Account";
+    setLoading(btn, false, "Create Account");
   }
-});
+};
 
-// -------------------- EMAIL VERIFICATION --------------------
-
-$("checkVerifyBtn").addEventListener("click", async () => {
+$("resendVerifyBtn").onclick = async () => {
+  if (!auth.currentUser) return notify("Please create your account again.");
   try {
-    if (!auth.currentUser) {
-      return showScreen("loginScreen");
-    }
-
-    await auth.currentUser.reload();
-
-    if (auth.currentUser.emailVerified) {
-      showMessage("Email verified. You can now login.");
-      await signOut(auth);
-      showScreen("loginScreen");
-    } else {
-      showMessage("Email is not verified yet. Please check your inbox.");
-    }
+    await sendEmailVerification(auth.currentUser);
+    notify("Verification email sent.");
   } catch (error) {
-    showMessage(error.message);
+    notify(error.message);
   }
-});
+};
 
-$("resendVerifyBtn").addEventListener("click", async () => {
-  try {
-    if (auth.currentUser) {
-      await sendEmailVerification(auth.currentUser);
-      showMessage("Verification email sent again.");
-    } else {
-      showMessage("Please create your account again or login.");
-    }
-  } catch (error) {
-    showMessage(error.message);
-  }
-});
-
-// -------------------- LOGIN --------------------
-
-$("loginBtn").addEventListener("click", async () => {
+/* LOGIN */
+$("loginBtn").onclick = async () => {
   const email = $("loginEmail").value.trim();
   const password = $("loginPassword").value;
 
-  if (!email || !password) {
-    return showMessage("Enter email and password.");
-  }
+  if (!email || !password) return notify("Enter email and password.");
+
+  const btn = $("loginBtn");
+  setLoading(btn, true);
 
   try {
-    const result = await signInWithEmailAndPassword(
-      auth, email, password
-    );
+    const credential = await signInWithEmailAndPassword(auth, email, password);
 
-    await result.user.reload();
-
-    if (!result.user.emailVerified) {
+    if (!credential.user.emailVerified) {
+      await signOut(auth);
+      notify("Please verify your email first.");
       showScreen("verifyScreen");
-      showMessage("Please verify your email before using the app.");
-      return;
     }
-
-    showMessage("Login successful.");
-
   } catch (error) {
-    showMessage(error.message);
+    notify(error.message);
+  } finally {
+    setLoading(btn, false, "Login");
   }
-});
+};
 
-// -------------------- FORGOT PASSWORD --------------------
-
-$("forgotPasswordBtn").addEventListener("click", async () => {
+$("forgotBtn").onclick = async () => {
   const email = $("loginEmail").value.trim();
-
-  if (!email) {
-    return showMessage("Enter your email address first.");
-  }
+  if (!email) return notify("Enter your email first.");
 
   try {
     await sendPasswordResetEmail(auth, email);
-    showMessage("Password reset link sent to your email.");
+    notify("Password reset email sent.");
   } catch (error) {
-    showMessage(error.message);
+    notify(error.message);
   }
-});
+};
 
-// -------------------- AUTH STATE --------------------
+/* LOAD PROFILE */
+async function loadProfile(user) {
+  const snap = await getDoc(doc(db, "users", user.uid));
+  if (!snap.exists()) throw new Error("User profile not found.");
 
-onAuthStateChanged(auth, async user => {
-  if (!user) {
-    currentUser = null;
-    stopAllListeners();
-    showScreen("welcomeScreen");
-    return;
-  }
+  currentProfile = snap.data();
+  userCache[user.uid] = currentProfile;
 
-  await user.reload();
+  $("profileName").textContent = currentProfile.name || "User";
+  $("profileUsername").textContent = "@" + (currentProfile.username || "");
+  $("profileAvatar").innerHTML = profileHTML(currentProfile);
+}
 
-  if (!user.emailVerified) {
-    showScreen("verifyScreen");
-    return;
-  }
+/* ONLINE STATUS */
+async function startPresence() {
+  const statusRef = ref(rtdb, "status/" + currentUser.uid);
+  const connectedRef = ref(rtdb, ".info/connected");
 
-  currentUser = user;
+  onValue(connectedRef, async snap => {
+    if (snap.val() !== true) return;
+
+    await onDisconnect(statusRef).set({
+      state: "offline",
+      lastChanged: rtdbTimestamp()
+    });
+
+    await set(statusRef, {
+      state: "online",
+      lastChanged: rtdbTimestamp()
+    });
+  });
+}
+
+/* USER LOOKUP */
+async function getUser(uid) {
+  if (userCache[uid]) return userCache[uid];
+
+  const snap = await getDoc(doc(db, "users", uid));
+  if (!snap.exists()) return null;
+
+  userCache[uid] = snap.data();
+  return userCache[uid];
+}
+
+/* FIND FRIEND */
+$("newChatBtn").onclick = () => {
+  $("findFriendInput").value = "";
+  $("friendSearchResults").innerHTML = "";
+  modal("newChatModal");
+};
+
+$("closeNewChat").onclick = () => modal("newChatModal", false);
+
+$("menuFindFriend").onclick = () => {
+  modal("menuModal", false);
+  modal("newChatModal");
+};
+
+$("findFriendBtn").onclick = async () => {
+  const username = $("findFriendInput").value.trim().replace(/^@/, "").toLowerCase();
+  if (!username) return notify("Enter a username.");
 
   try {
-    await loadMyProfile();
-    await setupPresence();
-    listenChats();
-    showScreen("homeScreen");
-  } catch (error) {
-    console.error(error);
-    showMessage("Could not load your account: " + error.message);
-  }
-});
-
-// -------------------- PROFILE --------------------
-
-async function loadMyProfile() {
-  const snap = await getDoc(doc(db, "users", currentUser.uid));
-
-  if (!snap.exists()) {
-    throw new Error("Profile not found.");
-  }
-
-  userProfile = snap.data();
-
-  $("settingsName").textContent = userProfile.name || "User";
-  $("settingsEmail").textContent = userProfile.email || "";
-  $("settingsUsername").textContent = "@" + (userProfile.username || "");
-
-  $("settingsAvatar").innerHTML = avatarHTML(
-    userProfile.name,
-    userProfile.photoURL
-  );
-
-  $("editName").value = userProfile.name || "";
-  $("editPhoto").value = userProfile.photoURL || "";
-  $("editAbout").value = userProfile.about || "";
-}
-
-$("editProfileBtn").addEventListener("click", () => {
-  if (!userProfile) return;
-
-  $("editName").value = userProfile.name || "";
-  $("editPhoto").value = userProfile.photoURL || "";
-  $("editAbout").value = userProfile.about || "";
-
-  openModal("editProfileModal");
-});
-
-$("saveProfileBtn").addEventListener("click", async () => {
-  const name = $("editName").value.trim();
-  const photoURL = $("editPhoto").value.trim();
-  const about = $("editAbout").value.trim();
-
-  if (!name) return showMessage("Name cannot be empty.");
-
-  if (photoURL && !/^https?:\/\/.+/i.test(photoURL)) {
-    return showMessage("Please enter a valid image URL.");
-  }
-
-  try {
-    await updateDoc(doc(db, "users", currentUser.uid), {
-      name,
-      photoURL,
-      about
-    });
-
-    userProfile = {
-      ...userProfile,
-      name,
-      photoURL,
-      about
-    };
-
-    await loadMyProfile();
-    closeModal("editProfileModal");
-    showMessage("Profile updated.");
-
-  } catch (error) {
-    showMessage(error.message);
-  }
-});
-
-// -------------------- PRESENCE --------------------
-
-async function setupPresence() {
-  const myStatusRef = ref(rtdb, "status/" + currentUser.uid);
-
-  await onDisconnect(myStatusRef).set({
-    state: "offline",
-    lastChanged: rtdbTimestamp()
-  });
-
-  await set(myStatusRef, {
-    state: "online",
-    lastChanged: rtdbTimestamp()
-  });
-}
-
-// -------------------- CHAT LIST --------------------
-
-function listenChats() {
-  if (listUnsubscribe) listUnsubscribe();
-
-  const q = query(
-    collection(db, "chats"),
-    where("participants", "array-contains", currentUser.uid)
-  );
-
-  listUnsubscribe = onSnapshot(q, snapshot => {
-    allChats = snapshot.docs.map(d => ({
-      id: d.id,
-      ...d.data()
-    }));
-
-    allChats.forEach(chat => {
-      watchDelivered(chat.id);
-    });
-
-    renderChats();
-  }, error => {
-    console.error("Chat list error:", error);
-  });
-}
-
-// -------------------- DELIVERY WATCHER --------------------
-
-function watchDelivered(chatId) {
-  if (deliveryListeners[chatId]) return;
-
-  const q = query(
-    collection(db, "chats", chatId, "messages"),
-    orderBy("createdAt", "desc")
-  );
-
-  deliveryListeners[chatId] = onSnapshot(q, snapshot => {
-    snapshot.docs.forEach(messageDoc => {
-      const message = messageDoc.data();
-
-      if (
-        message.senderId !== currentUser.uid &&
-        message.delivered !== true
-      ) {
-        updateDoc(
-          doc(db, "chats", chatId, "messages", messageDoc.id),
-          {
-            delivered: true,
-            deliveredAt: serverTimestamp()
-          }
-        ).catch(error => {
-          console.log("Delivery update:", error.message);
-        });
-      }
-    });
-  }, error => {
-    console.log("Delivery listener:", error.message);
-  });
-}
-
-// -------------------- RENDER CHATS --------------------
-
-function renderChats() {
-  const search = $("searchInput").value.trim().toLowerCase();
-
-  const filtered = allChats.filter(chat => {
-    const friend = getFriendData(chat);
-    return (friend.name || "").toLowerCase().includes(search) ||
-      (friend.username || "").toLowerCase().includes(search);
-  });
-
-  if (!filtered.length) {
-    $("chatList").innerHTML = `
-      <div class="empty">
-        <div class="symbol">💬</div>
-        <h3>No chats found</h3>
-        <p>Start a conversation with a friend.</p>
-      </div>`;
-    return;
-  }
-
-  $("chatList").innerHTML = filtered.map(chat => {
-    const friend = getFriendData(chat);
-    const last = chat.lastMessage || "Start chatting";
-
-    return `
-      <div class="chat-item" data-chat="${escapeHTML(chat.id)}">
-        <div class="avatar">
-          ${avatarHTML(friend.name, friend.photoURL)}
-        </div>
-        <div class="chat-info">
-          <h4>${escapeHTML(friend.name || "Friend")}</h4>
-          <p>${escapeHTML(last)}</p>
-        </div>
-        <div class="chat-meta">${formatTime(chat.updatedAt)}</div>
-      </div>`;
-  }).join("");
-
-  document.querySelectorAll(".chat-item").forEach(item => {
-    item.addEventListener("click", () => {
-      const chat = allChats.find(c => c.id === item.dataset.chat);
-      if (chat) openFirebaseChat(chat);
-    });
-  });
-}
-
-function getFriendData(chat) {
-  const friendId = chat.participants.find(
-    id => id !== currentUser.uid
-  );
-
-  const profiles = chat.memberProfiles || {};
-  return {
-    uid: friendId,
-    ...(profiles[friendId] || {})
-  };
-}
-
-$("searchInput").addEventListener("input", renderChats);
-
-// -------------------- FIND FRIEND --------------------
-
-$("newChatBtn").addEventListener("click", () => {
-  $("friendIdInput").value = "";
-  $("friendResult").innerHTML = "";
-  openModal("newChatModal");
-});
-
-$("menuFindFriend").addEventListener("click", () => {
-  closeModal("menuModal");
-  $("friendIdInput").value = "";
-  $("friendResult").innerHTML = "";
-  openModal("newChatModal");
-});
-
-$("findFriendBtn").addEventListener("click", async () => {
-  const username = $("friendIdInput").value.trim().toLowerCase();
-
-  if (!username) return showMessage("Enter a Friend ID.");
-
-  if (username === userProfile.username) {
-    return showMessage("You cannot add yourself.");
-  }
-
-  try {
-    const q = query(
+    const result = await getDocs(query(
       collection(db, "users"),
       where("username", "==", username)
-    );
-
-    const result = await getDocs(q);
+    ));
 
     if (result.empty) {
-      $("friendResult").innerHTML =
-        `<p class="notice">Friend not found.</p>`;
+      $("friendSearchResults").innerHTML = '<p class="empty">No user found.</p>';
       return;
     }
 
-    const friendDoc = result.docs[0];
-    const friend = friendDoc.data();
+    const userDoc = result.docs[0];
+    const friend = userDoc.data();
 
-    $("friendResult").innerHTML = `
-      <div class="profile-card" style="margin:15px 0">
-        <div class="avatar">${avatarHTML(friend.name, friend.photoURL)}</div>
-        <div>
-          <h3>${escapeHTML(friend.name)}</h3>
-          <p class="sub">@${escapeHTML(friend.username)}</p>
+    if (userDoc.id === currentUser.uid) {
+      return notify("This is your own account.");
+    }
+
+    $("friendSearchResults").innerHTML = `
+      <div class="user-row">
+        <div class="avatar">${profileHTML(friend)}</div>
+        <div class="user-info">
+          <div class="user-name">${escapeHTML(friend.name)}</div>
+          <div class="user-status">@${escapeHTML(friend.username)}</div>
         </div>
-      </div>
-      <button class="primary" id="startFriendChat">Start Chat</button>`;
+        <button class="primary" id="startFriendChat">Chat</button>
+      </div>`;
 
-    $("startFriendChat").addEventListener("click", async () => {
-      await createOrOpenChat(friendDoc.id, friend);
-    });
+    $("startFriendChat").onclick = () => openChat(userDoc.id, friend);
 
   } catch (error) {
-    showMessage(error.message);
+    notify(error.message);
   }
-});
+};
 
-// -------------------- CREATE CHAT --------------------
+/* OPEN OR CREATE CHAT */
+async function openChat(friendId, friend) {
+  const chatId = makeChatId(currentUser.uid, friendId);
 
-async function createOrOpenChat(friendId, friend) {
   try {
-    const ids = [currentUser.uid, friendId].sort();
-    const chatId = ids.join("_");
     const chatRef = doc(db, "chats", chatId);
     const snap = await getDoc(chatRef);
 
     if (!snap.exists()) {
       await setDoc(chatRef, {
-        participants: ids,
+        participants: [currentUser.uid, friendId],
         memberProfiles: {
-          [currentUser.uid]: {
-            name: userProfile.name,
-            username: userProfile.username,
-            photoURL: userProfile.photoURL || ""
-          },
-          [friendId]: {
-            name: friend.name,
-            username: friend.username,
-            photoURL: friend.photoURL || ""
-          }
+          [currentUser.uid]: currentProfile,
+          [friendId]: friend
         },
         lastMessage: "",
         updatedAt: serverTimestamp()
       });
     }
 
-    closeModal("newChatModal");
+    currentChatId = chatId;
+    currentFriend = friend;
+    modal("newChatModal", false);
 
-    const chatSnap = await getDoc(chatRef);
+    $("chatFriendName").textContent = friend.name || "Friend";
+    $("chatAvatar").innerHTML = profileHTML(friend);
+    $("chatFriendStatus").textContent = "Offline";
 
-    await openFirebaseChat({
-      id: chatId,
-      ...chatSnap.data()
-    });
+    showScreen("chatScreen");
+    listenMessages(chatId);
+    listenFriendStatus(friendId);
+    listenTyping(chatId, friendId);
 
   } catch (error) {
-    showMessage(error.message);
+    notify(error.message);
   }
 }
 
-// -------------------- OPEN CHAT --------------------
+/* FRIEND STATUS */
+function listenFriendStatus(friendId) {
+  if (stopFriendStatus) stopFriendStatus();
 
-async function openFirebaseChat(chat) {
-  currentChatId = chat.id;
-  currentFriend = getFriendData(chat);
-
-  $("chatName").textContent = currentFriend.name || "Friend";
-  $("chatAvatar").innerHTML = avatarHTML(
-    currentFriend.name,
-    currentFriend.photoURL
-  );
-
-  $("chatStatus").textContent = "Connecting...";
-  $("messages").innerHTML = "";
-
-  showScreen("chatScreen");
-
-  if (messageUnsubscribe) messageUnsubscribe();
-  if (typingUnsubscribe) typingUnsubscribe();
-  if (statusUnsubscribe) statusUnsubscribe();
-
-  const friendStatusRef = ref(rtdb, "status/" + currentFriend.uid);
-
-  statusUnsubscribe = onValue(friendStatusRef, snapshot => {
-    const data = snapshot.val();
-
-    if (data?.state === "online") {
-      $("chatStatus").textContent = "Online";
-    } else {
-      $("chatStatus").textContent = "Offline";
-    }
+  stopFriendStatus = onValue(ref(rtdb, "status/" + friendId), snap => {
+    const data = snap.val();
+    $("chatFriendStatus").textContent =
+      data?.state === "online" ? "Online" : "Offline";
   });
+}
+
+/* TYPING */
+let typingTimer = null;
+
+function listenTyping(chatId, friendId) {
+  if (stopTyping) stopTyping();
+
+  stopTyping = onValue(
+    ref(rtdb, `typing/${chatId}/${friendId}`),
+    snap => {
+      const data = snap.val();
+      if (data?.typing) {
+        $("chatFriendStatus").textContent = "Typing...";
+      }
+    }
+  );
+}
+
+$("messageInput").addEventListener("input", async () => {
+  if (!currentChatId || !currentUser) return;
+
+  const typingRef = ref(rtdb, `typing/${currentChatId}/${currentUser.uid}`);
+
+  await set(typingRef, {typing: true});
+
+  clearTimeout(typingTimer);
+  typingTimer = setTimeout(() => {
+    set(typingRef, {typing: false});
+  }, 1500);
+});
+
+/* MESSAGE LISTENER */
+function listenMessages(chatId) {
+  if (stopMessages) stopMessages();
 
   const messagesQuery = query(
-    collection(db, "chats", chat.id, "messages"),
+    collection(db, "chats", chatId, "messages"),
     orderBy("createdAt", "asc")
   );
 
-  messageUnsubscribe = onSnapshot(messagesQuery, snapshot => {
-    const output = [];
+  stopMessages = onSnapshot(messagesQuery, async snapshot => {
+    const box = $("messages");
+    box.innerHTML = "";
 
-    snapshot.docs.forEach(messageDoc => {
+    for (const messageDoc of snapshot.docs) {
       const m = messageDoc.data();
       const mine = m.senderId === currentUser.uid;
 
-      if (!mine && (m.delivered !== true || m.seen !== true)) {
-        const changes = {};
+      const div = document.createElement("div");
+      div.className = "message" + (mine ? " mine" : "");
 
-        if (m.delivered !== true) {
-          changes.delivered = true;
-          changes.deliveredAt = serverTimestamp();
-        }
+      let body = "";
 
-        if (m.seen !== true) {
-          changes.seen = true;
-          changes.seenAt = serverTimestamp();
-        }
-
-        updateDoc(
-          doc(db, "chats", chat.id, "messages", messageDoc.id),
-          changes
-        ).catch(error => {
-          console.log("Receipt update:", error.message);
-        });
+      if (m.kind === "image" && validURL(m.fileUrl || "")) {
+        body = `
+          <a href="${escapeHTML(m.fileUrl)}" target="_blank" rel="noopener noreferrer">
+            <img class="shared-image" src="${escapeHTML(m.fileUrl)}" alt="Shared image">
+          </a>
+          <div>${escapeHTML(m.fileName || "Shared image")}</div>`;
+      } else if (m.kind === "file" && validURL(m.fileUrl || "")) {
+        body = `
+          <div class="file-card">
+            <div class="file-icon">📎</div>
+            <div class="file-details">
+              <div class="file-name">${escapeHTML(m.fileName || "Shared file")}</div>
+              <a class="file-open" href="${escapeHTML(m.fileUrl)}" target="_blank" rel="noopener noreferrer">Open file</a>
+            </div>
+          </div>`;
+      } else {
+        body = `<div>${escapeHTML(m.text || "")}</div>`;
       }
 
       let receipt = "";
-
       if (mine) {
-        if (m.seen === true) {
-          receipt = `<span class="receipt seen">✓✓ Seen</span>`;
-        } else if (m.delivered === true) {
-          receipt = `<span class="receipt">✓✓ Delivered</span>`;
-        } else {
-          receipt = `<span class="receipt">✓ Sent</span>`;
-        }
+        receipt = m.seen ? "✓✓ Seen" : m.delivered ? "✓✓ Delivered" : "✓ Sent";
       }
 
-      output.push(`
-        <div class="message ${mine ? "mine" : ""}">
-          ${escapeHTML(m.text || "")}
-          <small>
-            ${formatTime(m.createdAt)}
-            ${receipt}
-          </small>
-        </div>
-      `);
-    });
+      div.innerHTML = `
+        ${body}
+        <div class="message-time">${formatTime(m.createdAt)} ${receipt}</div>`;
 
-    $("messages").innerHTML = output.join("");
-    $("messages").scrollTop = $("messages").scrollHeight;
-  });
+      box.appendChild(div);
 
-  const typingRef = ref(
-    rtdb,
-    "typing/" + chat.id + "/" + currentFriend.uid
-  );
+      if (!mine && !m.delivered) {
+        updateDoc(doc(db, "chats", chatId, "messages", messageDoc.id), {
+          delivered: true,
+          deliveredAt: serverTimestamp()
+        }).catch(() => {});
+      }
 
-  typingUnsubscribe = onValue(typingRef, snapshot => {
-    $("typingLine").textContent =
-      snapshot.val() === true ? "Typing..." : "";
+      if (!mine && !m.seen) {
+        updateDoc(doc(db, "chats", chatId, "messages", messageDoc.id), {
+          seen: true,
+          seenAt: serverTimestamp()
+        }).catch(() => {});
+      }
+    }
+
+    box.scrollTop = box.scrollHeight;
   });
 }
 
-// -------------------- SEND MESSAGE --------------------
-
+/* SEND TEXT MESSAGE */
 async function sendMessage() {
   const text = $("messageInput").value.trim();
-
-  if (!text || !currentChatId || !currentUser) return;
-
-  if (text.length > 5000) {
-    return showMessage("Message is too long.");
-  }
+  if (!text || !currentChatId) return;
 
   $("messageInput").value = "";
 
   try {
-    await addDoc(
-      collection(db, "chats", currentChatId, "messages"),
-      {
-        text,
-        senderId: currentUser.uid,
-        createdAt: serverTimestamp(),
-        delivered: false,
-        deliveredAt: null,
-        seen: false,
-        seenAt: null
-      }
-    );
+    await addDoc(collection(db, "chats", currentChatId, "messages"), {
+      text,
+      senderId: currentUser.uid,
+      createdAt: serverTimestamp(),
+      delivered: false,
+      deliveredAt: null,
+      seen: false,
+      seenAt: null,
+      kind: "text"
+    });
 
     await updateDoc(doc(db, "chats", currentChatId), {
-      lastMessage: text,
+      lastMessage: text.slice(0, 100),
       updatedAt: serverTimestamp()
     });
 
   } catch (error) {
-    showMessage("Message failed: " + error.message);
-    $("messageInput").value = text;
+    notify("Message failed: " + error.message);
   }
 }
 
-$("sendBtn").addEventListener("click", sendMessage);
+$("sendBtn").onclick = sendMessage;
 
 $("messageInput").addEventListener("keydown", event => {
   if (event.key === "Enter") sendMessage();
 });
 
-// -------------------- TYPING INDICATOR --------------------
+/* IMAGE / FILE LINK SHARING */
+$("attachBtn").onclick = () => {
+  $("shareType").value = "image";
+  $("shareName").value = "";
+  $("shareUrl").value = "";
+  modal("shareLinkModal");
+};
 
-$("messageInput").addEventListener("input", async () => {
-  if (!currentChatId || !currentUser) return;
+$("closeShareModal").onclick = () => modal("shareLinkModal", false);
 
-  const typingRef = ref(
-    rtdb,
-    "typing/" + currentChatId + "/" + currentUser.uid
-  );
+$("sendLinkBtn").onclick = async () => {
+  if (!currentChatId) return notify("Open a chat first.");
+
+  const kind = $("shareType").value;
+  const url = $("shareUrl").value.trim();
+  const name = $("shareName").value.trim();
+
+  if (!validURL(url)) {
+    return notify("Please enter a valid HTTP or HTTPS link.");
+  }
+
+  const btn = $("sendLinkBtn");
+  setLoading(btn, true);
 
   try {
-    await set(typingRef, true);
+    const label = name || (kind === "image" ? "Shared image" : "Shared file");
 
-    clearTimeout(typingTimer);
+    await addDoc(collection(db, "chats", currentChatId, "messages"), {
+      text: label,
+      senderId: currentUser.uid,
+      createdAt: serverTimestamp(),
+      delivered: false,
+      deliveredAt: null,
+      seen: false,
+      seenAt: null,
+      kind,
+      fileUrl: url,
+      fileName: label
+    });
 
-    typingTimer = setTimeout(() => {
-      set(typingRef, false);
-    }, 1500);
+    await updateDoc(doc(db, "chats", currentChatId), {
+      lastMessage: kind === "image" ? "📷 Image" : "📎 " + label,
+      updatedAt: serverTimestamp()
+    });
+
+    modal("shareLinkModal", false);
+    notify("Link shared successfully.");
 
   } catch (error) {
-    console.log(error.message);
+    notify("Sharing failed: " + error.message);
+  } finally {
+    setLoading(btn, false, "Share");
+  }
+};
+
+/* CHAT LIST */
+function listenChats() {
+  if (stopChats) stopChats();
+
+  const chatsQuery = query(
+    collection(db, "chats"),
+    where("participants", "array-contains", currentUser.uid)
+  );
+
+  stopChats = onSnapshot(chatsQuery, async snapshot => {
+    const list = $("chatList");
+    list.innerHTML = "";
+
+    const chats = snapshot.docs.map(d => ({id:d.id,...d.data()}));
+    chats.sort((a,b) => {
+      const at = a.updatedAt?.toMillis?.() || 0;
+      const bt = b.updatedAt?.toMillis?.() || 0;
+      return bt - at;
+    });
+
+    for (const chat of chats) {
+      const friendId = chat.participants.find(id => id !== currentUser.uid);
+      if (!friendId) continue;
+
+      const friend = await getUser(friendId);
+      if (!friend) continue;
+
+      const row = document.createElement("div");
+      row.className = "user-row";
+
+      row.innerHTML = `
+        <div class="avatar">${profileHTML(friend)}</div>
+        <div class="user-info">
+          <div class="user-name">${escapeHTML(friend.name || "Friend")}</div>
+          <div class="user-status">${escapeHTML(chat.lastMessage || "Start chatting")}</div>
+        </div>`;
+
+      row.onclick = () => openChat(friendId, friend);
+      list.appendChild(row);
+    }
+  });
+}
+
+/* SEARCH */
+$("friendSearch").addEventListener("input", async () => {
+  const term = $("friendSearch").value.trim().toLowerCase();
+  if (!term) {
+    listenChats();
+    return;
+  }
+
+  try {
+    const result = await getDocs(query(
+      collection(db, "users"),
+      where("username", "==", term)
+    ));
+
+    const list = $("chatList");
+    list.innerHTML = "";
+
+    result.forEach(userDoc => {
+      if (userDoc.id === currentUser.uid) return;
+      const friend = userDoc.data();
+
+      const row = document.createElement("div");
+      row.className = "user-row";
+      row.innerHTML = `
+        <div class="avatar">${profileHTML(friend)}</div>
+        <div class="user-info">
+          <div class="user-name">${escapeHTML(friend.name)}</div>
+          <div class="user-status">@${escapeHTML(friend.username)}</div>
+        </div>`;
+
+      row.onclick = () => openChat(userDoc.id, friend);
+      list.appendChild(row);
+    });
+  } catch (error) {
+    console.error(error);
   }
 });
 
-// -------------------- BACK BUTTONS --------------------
+/* TABS */
+document.querySelectorAll(".tab").forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    button.classList.add("active");
 
-$("backFromChat").addEventListener("click", () => {
-  if (messageUnsubscribe) messageUnsubscribe();
-  if (typingUnsubscribe) typingUnsubscribe();
-  if (statusUnsubscribe) statusUnsubscribe();
+    document.querySelectorAll(".tab-content").forEach(t => t.classList.add("hidden"));
+    $(button.dataset.tab + "Tab").classList.remove("hidden");
+  };
+});
+
+/* BACK */
+$("backHome").onclick = () => {
+  if (stopMessages) stopMessages();
+  if (stopFriendStatus) stopFriendStatus();
+  if (stopTyping) stopTyping();
 
   currentChatId = null;
+  currentFriend = null;
   showScreen("homeScreen");
-});
+};
 
-$("backFromSettings").addEventListener("click", () => {
-  showScreen("homeScreen");
-});
+/* MENU AND SETTINGS */
+$("menuBtn").onclick = () => modal("menuModal");
+$("closeMenu").onclick = () => modal("menuModal", false);
 
-// -------------------- SETTINGS AND MENU --------------------
-
-$("homeMenuBtn").addEventListener("click", () => {
-  openModal("menuModal");
-});
-
-$("menuSettings").addEventListener("click", () => {
-  closeModal("menuModal");
+$("menuSettings").onclick = () => {
+  modal("menuModal", false);
   showScreen("settingsScreen");
-});
+};
 
-$("menuLogout").addEventListener("click", async () => {
-  closeModal("menuModal");
-  await signOut(auth);
-});
+$("settingsBack").onclick = () => showScreen("homeScreen");
 
-$("logoutBtn").addEventListener("click", async () => {
-  if (confirm("Are you sure you want to logout?")) {
+$("homeSearchBtn").onclick = () => $("friendSearch").focus();
+
+$("chatMenuBtn").onclick = () => notify("More chat options coming soon.");
+
+$("menuLogout").onclick = () => signOut(auth);
+$("logoutBtn").onclick = () => signOut(auth);
+
+/* EDIT PROFILE */
+$("editProfileBtn").onclick = () => {
+  $("editName").value = currentProfile?.name || "";
+  $("editPhoto").value = currentProfile?.photoURL || "";
+  modal("editProfileModal");
+};
+
+$("closeEditProfile").onclick = () => modal("editProfileModal", false);
+
+$("saveProfileBtn").onclick = async () => {
+  const name = $("editName").value.trim();
+  const photoURL = $("editPhoto").value.trim();
+
+  if (!name) return notify("Enter your name.");
+  if (photoURL && !validURL(photoURL)) return notify("Invalid photo URL.");
+
+  try {
+    await updateDoc(doc(db, "users", currentUser.uid), {name,photoURL});
+    currentProfile.name = name;
+    currentProfile.photoURL = photoURL;
+    userCache[currentUser.uid] = currentProfile;
+    await loadProfile(currentUser);
+    modal("editProfileModal", false);
+    notify("Profile updated.");
+  } catch (error) {
+    notify(error.message);
+  }
+};
+
+/* AUTH STATE */
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    currentUser = null;
+    currentProfile = null;
+    if (stopChats) stopChats();
+    if (stopMessages) stopMessages();
+    if (stopFriendStatus) stopFriendStatus();
+    if (stopTyping) stopTyping();
+    showScreen("welcomeScreen");
+    return;
+  }
+
+  if (!user.emailVerified) {
+    showScreen("verifyScreen");
+    return;
+  }
+
+  try {
+    currentUser = user;
+    await loadProfile(user);
+    await startPresence();
+    listenChats();
+    showScreen("homeScreen");
+  } catch (error) {
+    notify(error.message);
     await signOut(auth);
   }
 });
-
-$("privacyBtn").addEventListener("click", () => {
-  showMessage("Your account is protected by Firebase authentication.");
-});
-
-$("aboutBtn").addEventListener("click", () => {
-  showMessage("Chat Together\nVersion 1.0");
-});
-
-// -------------------- HOME TABS --------------------
-
-function changeTab(tab) {
-  document.querySelectorAll(".tab-content").forEach(el => {
-    el.classList.add("hidden");
-  });
-
-  const target = $(tab + "Tab");
-  if (target) target.classList.remove("hidden");
-
-  document.querySelectorAll("[data-tab]").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.tab === tab
-    );
-  });
-}
-
-document.querySelectorAll("[data-tab]").forEach(button => {
-  button.addEventListener("click", () => {
-    changeTab(button.dataset.tab);
-  });
-});
-
-$("homeSearchBtn").addEventListener("click", () => {
-  $("searchInput").focus();
-});
-
-// -------------------- EXTRA BUTTONS --------------------
-
-$("emojiBtn").addEventListener("click", () => {
-  $("messageInput").value += " 😊";
-  $("messageInput").focus();
-});
-
-$("attachBtn").addEventListener("click", () => {
-  showMessage("File and photo upload will need a storage service.");
-});
-
-$("chatMenuBtn").addEventListener("click", () => {
-  showMessage("Chat Together");
-});
-
-// -------------------- CLEANUP --------------------
-
-function stopAllListeners() {
-  if (listUnsubscribe) listUnsubscribe();
-  if (messageUnsubscribe) messageUnsubscribe();
-  if (typingUnsubscribe) typingUnsubscribe();
-  if (statusUnsubscribe) statusUnsubscribe();
-
-  Object.values(deliveryListeners).forEach(unsubscribe => {
-    if (unsubscribe) unsubscribe();
-  });
-
-  deliveryListeners = {};
-  allChats = [];
-}
-
-// -------------------- LOAD FIRESTORE GETDOC --------------------
-
-import { getDocs } from
-  "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
 </script>
 </body>
 </html>
 
- 
+
