@@ -27,5 +27,14 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "categories": [
+    "beauty",
+    "books",
+    "business",
+    "development",
+    "events",
+    "government",
+    "health"
   ]
 }
