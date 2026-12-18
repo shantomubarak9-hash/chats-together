@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#075e45">
 <title>Chat Together</title>
+
 <style>
 :root{--green:#087f5b;--deep:#075e45;--lime:#b7f36b;--bg:#f4f7f5;--ink:#17231e;--muted:#718078;--line:#e5ece8}
 *{box-sizing:border-box}
@@ -84,9 +85,11 @@ button,input{font:inherit}button{cursor:pointer;border:0}
 .statusline{display:flex;align-items:center;gap:5px;font-size:12px;color:#718078;margin-top:3px}
 .statusdot{width:8px;height:8px;border-radius:50%;background:#9aa59e;display:inline-block;flex-shrink:0}
 .statusdot.online{background:#20b76a;box-shadow:0 0 0 2px #20b76a22}
+.typingline{font-size:12px;color:#b7f36b;margin-top:3px;min-height:14px;font-weight:700}
 @media(min-width:481px){.modalback{align-items:center}.modal{border-radius:22px}}
 </style>
 </head>
+
 <body>
 <div class="app">
 
@@ -160,11 +163,12 @@ button,input{font:inherit}button{cursor:pointer;border:0}
 <header class="chathead">
 <button class="textbtn" style="color:white" onclick="backToHome()">‹</button>
 <div class="avatar" id="chatAvatar">CT</div>
-<div style="min-width:0"><b id="chatTitle">Chat</b><div id="chatSub" class="statusline" style="color:#c9e8d9">Status unavailable</div></div>
+<div style="min-width:0;flex:1"><b id="chatTitle">Chat</b><div id="chatSub" class="statusline" style="color:#c9e8d9">Status unavailable</div><div id="typingSub" class="typingline"></div></div>
 </header>
 <div id="messages" class="messages"></div>
 <form class="composer" onsubmit="sendMessage(event)">
-<input id="messageInput" placeholder="Message" autocomplete="off" maxlength="5000"><button type="submit">➤</button>
+<input id="messageInput" placeholder="Message" autocomplete="off" maxlength="5000" oninput="handleTyping()" onblur="stopMyTyping()">
+<button type="submit">➤</button>
 </form>
 </section>
 
@@ -215,14 +219,14 @@ function openNewChat(){document.getElementById('contactSearch').value='';documen
 function initials(s){return(s||'U').trim().split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()}
 window.setAvatar=function(element,name,url){if(!element)return;element.innerHTML='';element.style.background='linear-gradient(145deg,#c9f3d9,#83c9a4)';element.textContent=initials(name);if(!url)return;const img=document.createElement('img');img.src=url;img.alt=(name||'User')+' profile picture';img.referrerPolicy='no-referrer';img.onload=()=>{element.textContent='';element.style.background='transparent'};img.onerror=()=>{img.remove();element.style.background='linear-gradient(145deg,#c9f3d9,#83c9a4)';element.textContent=initials(name)};element.appendChild(img)}
 function previewProfilePhoto(){const name=document.getElementById('editName').value.trim()||'User';const url=document.getElementById('editPhotoURL').value.trim();window.setAvatar(document.getElementById('editPhotoPreview'),name,url)}
-function backToHome(){show('home')}
+function backToHome(){if(window.stopChatTyping)window.stopChatTyping();show('home')}
 </script>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,sendEmailVerification,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile,reload}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,collection,query,where,onSnapshot,addDoc,serverTimestamp,orderBy}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import{getDatabase,ref,onValue,set,onDisconnect}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+import{getDatabase,ref,onValue,set,onDisconnect,remove}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyB-GtgXmjUrhsR4ZPJ3VTVTGPjDf2QZBt0",
@@ -242,11 +246,9 @@ const rtdb=getDatabase(app);
 
 let currentUser=null,currentChatId=null,stopChats=null,stopMessages=null;
 let chatCache=[];
-let connectedUnsub=null;
-let presenceDisconnect=null;
-let statusStops={};
-let statusCache={};
-let activeFriendUid=null;
+let connectedUnsub=null,presenceDisconnect=null;
+let statusStops={},statusCache={},activeFriendUid=null;
+let stopTypingListener=null,typingTimer=null,typingDisconnect=null;
 
 const $=id=>document.getElementById(id);
 const offlineValue={state:"offline",lastChanged:{".sv":"timestamp"}};
@@ -270,22 +272,19 @@ if(!value)return true;
 try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:'}catch(e){return false}
 }
 
-/* ONLINE / OFFLINE PRESENCE */
+/* ONLINE / OFFLINE */
 function startPresence(){
 if(!currentUser)return;
 if(connectedUnsub)connectedUnsub();
 const myStatusRef=ref(rtdb,'status/'+currentUser.uid);
 const connectionRef=ref(rtdb,'.info/connected');
-
 connectedUnsub=onValue(connectionRef,async snap=>{
 if(snap.val()!==true)return;
 try{
 presenceDisconnect=onDisconnect(myStatusRef);
 await presenceDisconnect.set(offlineValue);
 await set(myStatusRef,onlineValue);
-}catch(e){
-console.error('Presence error:',e);
-}
+}catch(e){console.error('Presence error:',e)}
 });
 }
 
@@ -304,9 +303,7 @@ function formatLastSeen(value){
 if(!value)return'Last seen unavailable';
 const d=new Date(value);
 if(isNaN(d.getTime()))return'Last seen unavailable';
-return'Last seen '+d.toLocaleString([],{
-month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'
-});
+return'Last seen '+d.toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
 }
 
 function statusText(uid){
@@ -340,9 +337,61 @@ if(activeFriendUid===uid)updateChatSub();
 
 function stopStatusListeners(){
 Object.values(statusStops).forEach(stop=>stop());
-statusStops={};
-statusCache={};
-activeFriendUid=null;
+statusStops={};statusCache={};activeFriendUid=null;
+}
+
+/* TYPING INDICATOR */
+function myTypingRef(){
+if(!currentUser||!currentChatId)return null;
+return ref(rtdb,'typing/'+currentChatId+'/'+currentUser.uid);
+}
+
+async function stopMyTyping(){
+if(typingTimer){clearTimeout(typingTimer);typingTimer=null}
+const r=myTypingRef();
+if(r){
+try{if(typingDisconnect)await typingDisconnect.cancel();await remove(r)}
+catch(e){console.log('Typing cleanup:',e)}
+}
+typingDisconnect=null;
+}
+
+window.stopChatTyping=stopMyTyping;
+
+window.handleTyping=function(){
+if(!currentUser||!currentChatId)return;
+const input=$('messageInput');
+const r=myTypingRef();
+if(!r)return;
+
+if(!input.value.trim()){
+stopMyTyping();
+return;
+}
+
+if(typingTimer)clearTimeout(typingTimer);
+
+(async()=>{
+try{
+typingDisconnect=onDisconnect(r);
+await typingDisconnect.remove();
+await set(r,{typing:true,updatedAt:{".sv":"timestamp"}});
+}catch(e){console.log('Typing update error:',e)}
+})();
+
+typingTimer=setTimeout(()=>stopMyTyping(),1800);
+};
+
+function watchChatTyping(chatId,friendUid){
+if(stopTypingListener){stopTypingListener();stopTypingListener=null}
+$('typingSub').textContent='';
+if(!chatId||!friendUid)return;
+
+const typingRef=ref(rtdb,'typing/'+chatId+'/'+friendUid);
+stopTypingListener=onValue(typingRef,snap=>{
+const data=snap.val();
+$('typingSub').textContent=data&&data.typing===true?'Typing...':'';
+},e=>console.log('Typing listener error:',e));
 }
 
 window.startVerification=async function(){
@@ -379,12 +428,9 @@ const userRef=doc(db,'users',currentUser.uid);
 const snap=await getDoc(userRef);
 if(!snap.exists()){
 await setDoc(userRef,{
-uid:currentUser.uid,
-name:currentUser.displayName||'User',
+uid:currentUser.uid,name:currentUser.displayName||'User',
 username:'user_'+currentUser.uid.slice(0,6),
-email:currentUser.email,
-photoURL:currentUser.photoURL||'',
-createdAt:serverTimestamp()
+email:currentUser.email,photoURL:currentUser.photoURL||'',createdAt:serverTimestamp()
 });
 }
 await loadProfile();
@@ -404,6 +450,8 @@ catch(e){alert('Reset error: '+errText(e))}
 
 window.logoutUser=async function(){
 try{
+await stopMyTyping();
+if(stopTypingListener){stopTypingListener();stopTypingListener=null}
 if(stopChats)stopChats();
 if(stopMessages)stopMessages();
 stopChats=stopMessages=null;
@@ -549,13 +597,16 @@ openFirebaseChat(chatId,fresh.data(),friend);
 };
 
 function openFirebaseChat(id,data,friend){
+if(currentChatId&&currentChatId!==id)stopMyTyping();
 currentChatId=id;
 activeFriendUid=friend.uid;
 $('chatTitle').textContent=friend.name||'Chat user';
 window.setAvatar($('chatAvatar'),friend.name,friend.photoURL||'');
 updateChatSub();
+$('typingSub').textContent='';
 $('messages').innerHTML='';
 show('chatview');
+watchChatTyping(id,friend.uid);
 if(stopMessages)stopMessages();
 const q=query(collection(db,'chats',id,'messages'),orderBy('createdAt','asc'));
 stopMessages=onSnapshot(q,snap=>{
@@ -580,6 +631,7 @@ e.preventDefault();
 const input=$('messageInput');
 const text=input.value.trim();
 if(!text||!currentChatId||!currentUser)return;
+await stopMyTyping();
 input.value='';
 try{
 await addDoc(collection(db,'chats',currentChatId,'messages'),{
@@ -588,7 +640,7 @@ text,senderId:currentUser.uid,createdAt:serverTimestamp()
 }catch(err){input.value=text;alert('Message could not send: '+errText(err))}
 };
 
-console.log('Chat Together with Firebase Presence ready');
+console.log('Chat Together with Typing Indicator ready');
 </script>
 </body>
 </html>
