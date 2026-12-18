@@ -8,9 +8,12 @@
 :root {
   --green: #087f5b;
   --deep: #075e45;
-  --bg: #f4f7f5;
+  --dark: #064b38;
+  --lime: #b7f36b;
+  --bg: #f3f7f5;
   --white: #ffffff;
   --text: #172b24;
+  --muted: #82918a;
 }
 
 body {
@@ -20,57 +23,62 @@ body {
 }
 
 #app {
+  width: 100%;
   max-width: 480px;
   min-height: 100vh;
   margin: auto;
-  background: var(--white);
+  background: white;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 0 20px #00000008;
 }
 
 .screen {
   display: none;
   min-height: 100vh;
-  padding: 20px;
+  background: white;
+  padding: 0;
 }
 
 .screen.active {
   display: block;
 }
 
+/* Welcome and authentication */
+
 #welcomeScreen,
 #signupScreen,
 #loginScreen,
 #verifyScreen {
+  padding: 75px 25px 30px;
   text-align: center;
-  padding-top: 100px;
+  background: linear-gradient(160deg, #e8f8ef, white 65%);
 }
 
-h1 {
+#welcomeScreen h1 {
   color: var(--deep);
-  font-size: 30px;
-  margin-bottom: 15px;
+  font-size: 34px;
+  margin: 35px 0 15px;
 }
 
 h2 {
-  margin-bottom: 18px;
   color: var(--deep);
+  margin-bottom: 18px;
 }
 
 p {
-  margin-bottom: 20px;
-  color: #64756e;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 input {
-  display: block;
   width: 100%;
-  padding: 14px;
-  margin: 12px 0;
-  border: 1px solid #dce5df;
-  border-radius: 10px;
+  padding: 15px;
+  border: 1px solid #e1e9e4;
+  border-radius: 12px;
+  margin: 9px 0;
   outline: none;
-  font-size: 16px;
+  font-size: 15px;
   background: #f8faf9;
 }
 
@@ -80,12 +88,11 @@ input:focus {
 
 button {
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 13px 18px;
-  margin: 5px 2px;
   background: var(--green);
   color: white;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -94,130 +101,278 @@ button:active {
 }
 
 #welcomeScreen button {
-  width: 85%;
+  width: 100%;
   margin-top: 12px;
+  padding: 16px;
+  font-weight: bold;
 }
 
+#loginBtn,
+#signupBtn {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* Header */
+
 .topbar {
+  min-height: 72px;
+  padding: 15px 18px;
   background: var(--deep);
   color: white;
-  padding: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  box-shadow: 0 2px 8px #00000012;
 }
 
 .topbar h2 {
   color: white;
+  font-size: 21px;
   margin: 0;
+  letter-spacing: .2px;
 }
 
 .topbar button {
   background: transparent;
-  font-size: 22px;
+  color: white;
+  font-size: 23px;
 }
+
+/* Search */
+
+#friendSearch {
+  width: calc(100% - 28px);
+  margin: 13px 14px;
+  padding: 13px 16px;
+  border-radius: 25px;
+  background: #f1f5f2;
+  border: 1px solid #edf1ee;
+}
+
+/* Navigation */
 
 .tabs {
   display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #edf0ed;
   overflow-x: auto;
-  border-bottom: 1px solid #eee;
 }
 
 .tabs button {
   flex: 1;
-  white-space: nowrap;
-  background: transparent;
-  color: #52645b;
+  min-width: 65px;
+  padding: 15px 5px;
   border-radius: 0;
-  padding: 14px 8px;
+  background: white;
+  color: #68776f;
+  font-size: 12px;
 }
 
 .tabs button:first-child {
   color: var(--green);
   border-bottom: 3px solid var(--green);
+  font-weight: bold;
 }
 
-#chatList,
-#communityList {
-  padding: 10px 0;
+/* Chat list */
+
+#chatList {
+  padding-bottom: 90px;
 }
 
 .chat-item {
-  padding: 15px;
-  border-bottom: 1px solid #edf1ee;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  padding: 13px 16px;
+  border-bottom: 1px solid #f0f2f0;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
+  position: relative;
+}
+
+.chat-item::before {
+  content: "👤";
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: #e2f4e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 13px;
+  font-size: 21px;
+  flex-shrink: 0;
 }
 
 .chat-item:hover {
-  background: #f4f8f5;
+  background: #f7faf8;
 }
+
+/* Create Group */
+
+#createGroupBtn {
+  margin: 12px 15px;
+  background: #e7f5ed;
+  color: var(--deep);
+  font-weight: bold;
+}
+
+/* New Chat button */
 
 #newChatBtn {
   position: fixed;
-  bottom: 22px;
-  right: max(22px, calc((100vw - 440px) / 2));
-  border-radius: 50px;
-  padding: 16px 22px;
-  box-shadow: 0 3px 12px #0002;
+  bottom: 85px;
+  right: max(20px, calc((100vw - 440px) / 2));
+  background: var(--green);
+  color: white;
+  border-radius: 30px;
+  padding: 16px 23px;
+  box-shadow: 0 4px 14px #075e4530;
+  z-index: 10;
+}
+
+/* Chat screen */
+
+#chatScreen {
+  display: none;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 100dvh;
+}
+
+#chatScreen.active {
+  display: flex;
+}
+
+#chatFriendName {
+  color: white;
+}
+
+#chatFriendStatus {
+  display: block;
+  color: #d1eadc;
+  font-size: 12px;
+  margin-top: 4px;
 }
 
 #messages {
-  height: calc(100vh - 160px);
+  flex: 1;
   overflow-y: auto;
-  padding: 15px;
-  background: #edf5ef;
+  padding: 16px;
+  background-color: #eaf3ec;
+  background-image: radial-gradient(#d6e6d9 0.6px, transparent 0.6px);
+  background-size: 15px 15px;
 }
 
 .message {
-  padding: 10px 14px;
-  background: white;
-  border-radius: 12px;
-  margin: 8px 0;
-  max-width: 85%;
   width: fit-content;
+  max-width: 85%;
+  padding: 11px 14px;
+  border-radius: 13px 13px 13px 3px;
+  margin: 8px 0;
+  background: white;
+  box-shadow: 0 1px 2px #00000010;
   overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .message.own {
-  background: #d9fdd3;
   margin-left: auto;
+  background: #d8f8c9;
+  border-radius: 13px 13px 3px 13px;
 }
 
 .composer {
   display: flex;
+  gap: 7px;
   align-items: center;
-  padding: 8px;
-  gap: 5px;
+  padding: 10px;
   background: white;
+  border-top: 1px solid #edf0ed;
 }
 
 .composer input {
-  margin: 0;
   flex: 1;
   min-width: 0;
+  margin: 0;
+  border-radius: 25px;
+  background: #f3f6f4;
 }
 
-#profileAvatar {
-  width: 90px;
-  height: 90px;
+.composer button {
   border-radius: 50%;
-  background: #d9eee4;
-  margin: 25px auto;
+  min-width: 43px;
+  height: 43px;
+  padding: 8px;
 }
+
+/* Settings */
 
 #settingsScreen {
+  padding: 20px;
   text-align: center;
 }
 
+#settingsBack {
+  display: block;
+  margin-bottom: 25px;
+}
+
+#profileAvatar {
+  width: 100px;
+  height: 100px;
+  margin: 25px auto;
+  border-radius: 50%;
+  background: #e0f3e7;
+  border: 4px solid #c7ead5;
+}
+
+#profileName {
+  margin-bottom: 8px;
+}
+
+#profileUsername {
+  margin-bottom: 20px;
+}
+
+/* Reply */
+
+#replyBar {
+  padding: 10px;
+  background: #e9f6ed;
+  color: var(--deep);
+}
+
+/* Toast */
+
 #appToast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #222;
-  color: white;
-  padding: 12px 18px;
-  border-radius: 10px;
   display: none;
+  position: fixed;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%);
+  background: #173e30;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 12px;
   z-index: 1000;
+  max-width: 90%;
+  font-size: 13px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  #app {
+    width: 100%;
+  }
+
+  .topbar {
+    min-height: 68px;
+  }
 }
