@@ -67,6 +67,7 @@ button,input{font:inherit}button{cursor:pointer;border:0}
 .bubble{max-width:80%;padding:11px 13px;border-radius:14px;background:white;box-shadow:0 1px 2px #0001;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
 .bubble.mine{align-self:flex-end;background:#d8f8c8}
 .bubble small{display:block;text-align:right;color:#718078;font-size:10px;margin-top:4px}
+.bubble small.seen{color:#087fcb;font-weight:700}
 .composer{display:flex;gap:8px;padding:10px;background:#f7faf8}
 .composer input{flex:1;min-width:0;border:0;border-radius:22px;padding:13px;outline:0}
 .composer button{width:45px;border-radius:50%;background:var(--green);color:white;font-size:18px}
@@ -225,7 +226,7 @@ function backToHome(){if(window.stopChatTyping)window.stopChatTyping();show('hom
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,sendEmailVerification,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,updateProfile,reload}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import{getFirestore,doc,setDoc,getDoc,collection,query,where,onSnapshot,addDoc,serverTimestamp,orderBy}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import{getFirestore,doc,setDoc,getDoc,collection,query,where,onSnapshot,addDoc,serverTimestamp,orderBy,updateDoc}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import{getDatabase,ref,onValue,set,onDisconnect,remove}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
 const firebaseConfig={
@@ -596,6 +597,7 @@ openFirebaseChat(chatId,fresh.data(),friend);
 }catch(e){alert('Could not start chat: '+errText(e))}
 };
 
+/* OPEN CHAT + SEEN RECEIPT */
 function openFirebaseChat(id,data,friend){
 if(currentChatId&&currentChatId!==id)stopMyTyping();
 currentChatId=id;
@@ -607,22 +609,52 @@ $('typingSub').textContent='';
 $('messages').innerHTML='';
 show('chatview');
 watchChatTyping(id,friend.uid);
+
 if(stopMessages)stopMessages();
-const q=query(collection(db,'chats',id,'messages'),orderBy('createdAt','asc'));
+
+const q=query(
+collection(db,'chats',id,'messages'),
+orderBy('createdAt','asc')
+);
+
 stopMessages=onSnapshot(q,snap=>{
 const box=$('messages');
 box.innerHTML='';
+
 snap.forEach(d=>{
 const m=d.data();
+const mine=m.senderId===currentUser.uid;
+
+/* Mark incoming messages as seen */
+if(!mine && m.seen!==true){
+updateDoc(
+doc(db,'chats',id,'messages',d.id),
+{
+seen:true,
+seenAt:serverTimestamp()
+}
+).catch(err=>console.log('Seen update error:',err));
+}
+
 const b=document.createElement('div');
-b.className='bubble'+(m.senderId===currentUser.uid?' mine':'');
+b.className='bubble'+(mine?' mine':'');
 b.append(document.createTextNode(m.text||''));
+
 const small=document.createElement('small');
-small.textContent=m.senderId===currentUser.uid?'You':'Friend';
+
+if(mine){
+small.textContent=m.seen===true?'✓✓ Seen':'✓ Sent';
+if(m.seen===true)small.classList.add('seen');
+}else{
+small.textContent='Friend';
+}
+
 b.append(small);
 box.append(b);
 });
+
 box.scrollTop=box.scrollHeight;
+
 },e=>alert('Message loading error: '+errText(e)));
 }
 
@@ -631,16 +663,25 @@ e.preventDefault();
 const input=$('messageInput');
 const text=input.value.trim();
 if(!text||!currentChatId||!currentUser)return;
+
 await stopMyTyping();
 input.value='';
+
 try{
 await addDoc(collection(db,'chats',currentChatId,'messages'),{
-text,senderId:currentUser.uid,createdAt:serverTimestamp()
+text,
+senderId:currentUser.uid,
+createdAt:serverTimestamp(),
+seen:false,
+seenAt:null
 });
-}catch(err){input.value=text;alert('Message could not send: '+errText(err))}
+}catch(err){
+input.value=text;
+alert('Message could not send: '+errText(err));
+}
 };
 
-console.log('Chat Together with Typing Indicator ready');
+console.log('Chat Together with Seen Receipt ready');
 </script>
 </body>
 </html>
