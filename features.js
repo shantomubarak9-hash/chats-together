@@ -11,7 +11,6 @@ import {
   query,
   where,
   onSnapshot,
-  onAuthStateChanged,
   serverTimestamp
 } from "./firebase.js";
 
@@ -21,28 +20,46 @@ let statusListener = null;
 let currentStatuses = [];
 let userNames = {};
 
+// MESSAGE
+function showMessage(message) {
+  const box = $("appToast");
+
+  if (box) {
+    box.textContent = message;
+    box.style.display = "block";
+
+    setTimeout(() => {
+      box.style.display = "none";
+    }, 3000);
+  } else {
+    alert(message);
+  }
+}
+
+// GROUP BUTTON
 const communityList = $("communityList");
 const groupButton = document.createElement("button");
 
 groupButton.id = "createGroupBtn";
 groupButton.textContent = "＋ Create Group";
+groupButton.className = "primary";
 
 if (communityList) {
   communityList.before(groupButton);
 }
 
-groupButton.onclick = createGroup;
+groupButton.addEventListener("click", createGroup);
 
-// GROUP CREATION
+// CREATE GROUP
 async function createGroup() {
   const user = auth.currentUser;
 
   if (!user || !user.emailVerified) {
-    showMessage("Please login with a verified account.");
-    return;
+    return showMessage("Please login first.");
   }
 
   const groupName = prompt("Enter group name:");
+
   if (!groupName || !groupName.trim()) return;
 
   const usernames = prompt(
@@ -54,35 +71,36 @@ async function createGroup() {
   const usernameList = [
     ...new Set(
       usernames.split(",")
-        .map(name => name.trim().toLowerCase())
+        .map(name => name.trim().toLowerCase().replace(/^@/, ""))
         .filter(Boolean)
     )
   ];
 
   if (usernameList.length < 2) {
-    showMessage("Add at least 2 different friends.");
-    return;
+    return showMessage("Add at least 2 different friends.");
   }
 
-  try {
-    const participants = [user.uid];
-    const memberProfiles = {};
+  groupButton.disabled = true;
 
-    const ownQuery = await getDocs(query(
+  try {
+    const ownProfile = await getDocs(query(
       collection(db, "users"),
       where("uid", "==", user.uid)
     ));
 
-    if (ownQuery.empty) {
-      showMessage("Your profile was not found.");
-      return;
+    if (ownProfile.empty) {
+      return showMessage("Your profile was not found.");
     }
 
-    const ownProfile = ownQuery.docs[0].data();
+    const ownData = ownProfile.docs[0].data();
+
+    const participants = [user.uid];
+
+    const memberProfiles = {};
 
     memberProfiles[user.uid] = {
-      name: ownProfile.name || "User",
-      username: ownProfile.username || ""
+      name: ownData.name || "User",
+      username: ownData.username || ""
     };
 
     for (const username of usernameList) {
@@ -92,15 +110,13 @@ async function createGroup() {
       ));
 
       if (result.empty) {
-        showMessage("User not found: " + username);
-        return;
+        throw new Error("User not found: " + username);
       }
 
       const friend = result.docs[0].data();
 
       if (!friend.uid) {
-        showMessage("Invalid user profile: " + username);
-        return;
+        throw new Error("Invalid user profile.");
       }
 
       if (
@@ -117,8 +133,7 @@ async function createGroup() {
     }
 
     if (participants.length < 3) {
-      showMessage("A group needs at least 3 members.");
-      return;
+      return showMessage("A group needs at least 3 members.");
     }
 
     const groupRef = doc(collection(db, "chats"));
@@ -130,13 +145,16 @@ async function createGroup() {
       adminId: user.uid,
       isGroup: true,
       createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp()
+      updatedAt: serverTimestamp(),
+      lastMessage: ""
     });
 
     showMessage("Group created successfully!");
 
   } catch (error) {
     showMessage("Group creation failed: " + error.message);
+  } finally {
+    groupButton.disabled = false;
   }
 }
 
@@ -158,17 +176,18 @@ async function loadUserNames() {
 
   result.forEach(item => {
     const data = item.data();
+
     if (data.uid) {
       userNames[data.uid] = data.name || "User";
     }
   });
 }
 
-// CREATE STATUS
+// PUBLISH STATUS
 const publishButton = $("publishStatusBtn");
 
 if (publishButton) {
-  publishButton.onclick = async () => {
+  publishButton.addEventListener("click", async () => {
     const user = auth.currentUser;
     const text = statusText?.value.trim();
 
@@ -207,12 +226,14 @@ if (publishButton) {
     } finally {
       publishButton.disabled = false;
     }
-  };
+  });
 }
 
-// STATUS LISTENER
+// LOAD STATUSES
 function loadStatuses(user) {
-  if (statusListener) statusListener();
+  if (statusListener) {
+    statusListener();
+  }
 
   const activeStatuses = query(
     collection(db, "statuses"),
@@ -234,7 +255,9 @@ function loadStatuses(user) {
         showMessage("Status loading failed: " + error.message);
       }
     },
-    error => showMessage("Status loading failed: " + error.message)
+    error => {
+      showMessage("Status loading failed: " + error.message);
+    }
   );
 }
 
@@ -256,7 +279,7 @@ function renderStatuses(user) {
     item => item.userId !== user.uid
   );
 
-  if (mine.length === 0) {
+  if (!mine.length) {
     myList.textContent = "You have no active status.";
   }
 
@@ -276,29 +299,30 @@ function renderStatuses(user) {
     message.textContent = item.text;
 
     const time = document.createElement("small");
-    time.textContent = "Expires in 24 hours";
+    time.textContent = "Expires within 24 hours";
 
     const remove = document.createElement("button");
     remove.className = "status-delete-btn";
     remove.textContent = "Delete";
 
-    remove.onclick = async () => {
+    remove.addEventListener("click", async () => {
       if (!confirm("Delete this status?")) return;
 
       try {
         await deleteDoc(doc(db, "statuses", item.id));
         showMessage("Status deleted.");
       } catch (error) {
-        showMessage(error.message);
+        showMessage("Delete failed: " + error.message);
       }
-    };
+    });
 
     card.append(title, message, time, remove);
     myList.appendChild(card);
   });
 
-  if (friends.length === 0) {
-    friendList.textContent = "No friends have shared updates yet.";
+  if (!friends.length) {
+    friendList.textContent =
+      "No friends have shared updates yet.";
   }
 
   friends.sort((a, b) =>
@@ -325,100 +349,34 @@ function renderStatuses(user) {
   });
 }
 
-// MESSAGE
-function showMessage(message) {
-  const box = $("appToast");
+// AUTH STATUS LISTENER
+onSnapshot(
+  query(collection(db, "statuses")),
+  snapshot => {
+    // This listener is intentionally not used.
+  },
+  () => {}
+);
 
-  if (box) {
-    box.textContent = message;
-    box.style.display = "block";
+import { onAuthStateChanged } from "./firebase.js";
 
-    setTimeout(() => {
-      box.style.display = "none";
-    }, 3000);
-  } else {
-    alert(message);
-  }
-}
-
-// NAVIGATION
-function changeTab(tab) {
-  const chatList = $("chatList");
-  const updates = $("updatesPanel");
-  const groups = $("communityList");
-  const newChat = $("newChatBtn");
-  const settings = $("settingsScreen");
-
-  if (tab === "settings") {
-    if (settings) settings.classList.add("active");
-
-    document.querySelectorAll(".screen").forEach(screen => {
-      if (screen.id !== "settingsScreen") {
-        screen.classList.remove("active");
-      }
-    });
-
-    return;
-  }
-
-  if (tab === "calls") {
-    showMessage("Calls feature is coming soon.");
-    return;
-  }
-
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.toggle(
-      "active",
-      screen.id === "homeScreen"
-    );
-  });
-
-  if (chatList) {
-    chatList.style.display = tab === "chats" ? "block" : "none";
-  }
-
-  if (updates) {
-    updates.style.display = tab === "updates" ? "block" : "none";
-  }
-
-  if (groups) {
-    groups.style.display = tab === "groups" ? "block" : "none";
-  }
-
-  if (newChat) {
-    newChat.style.display = tab === "chats" ? "block" : "none";
-  }
-
-  groupButton.style.display =
-    tab === "groups" ? "block" : "none";
-
-  document.querySelectorAll(".nav-item").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.tab === tab
-    );
-  });
-}
-
-// NAVIGATION CLICK
-document.addEventListener("click", event => {
-  const button = event.target.closest("[data-tab]");
-  if (!button) return;
-
-  event.preventDefault();
-  event.stopImmediatePropagation();
-
-  changeTab(button.dataset.tab);
-}, true);
-
-// AUTH LISTENER
 onAuthStateChanged(auth, user => {
   if (user && user.emailVerified) {
     loadStatuses(user);
   } else {
-    if (statusListener) statusListener();
+    if (statusListener) {
+      statusListener();
+    }
 
     statusListener = null;
     currentStatuses = [];
+
+    if ($("myStatusList")) {
+      $("myStatusList").innerHTML = "";
+    }
+
+    if ($("friendStatusList")) {
+      $("friendStatusList").innerHTML = "";
+    }
   }
 });
