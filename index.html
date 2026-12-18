@@ -6,461 +6,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#075e45">
 <title>Chat Together</title>
-
 <style>
 :root{
---green:#087f5b;
---deep:#075e45;
---dark:#064b38;
---lime:#b7f36b;
---bg:#f3f7f5;
---white:#fff;
---ink:#17231e;
---muted:#819087;
---line:#e7eee9;
+--green:#087f5b;--deep:#075e45;--dark:#064b38;
+--lime:#b7f36b;--bg:#f3f7f5;--white:#fff;
+--ink:#17231e;--muted:#819087;--line:#e7eee9;
 --danger:#e5484d;
---shadow:0 8px 25px #064b3810;
 }
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:var(--bg);
-color:var(--ink);
-}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
 button,input,select{font:inherit}
 button{cursor:pointer;border:0}
-.app{
-max-width:480px;
-min-height:100vh;
-margin:auto;
-background:var(--white);
-position:relative;
-overflow:hidden;
-box-shadow:0 0 35px #00000008;
-}
+.app{max-width:480px;min-height:100vh;margin:auto;background:white;position:relative;overflow:hidden}
 .screen{display:none;min-height:100vh}
 .screen.active{display:block}
-
-/* AUTH */
-.auth-box{
-max-width:390px;
-margin:0 auto;
-padding:70px 25px 35px;
-}
-.auth-box:before{
-content:"";
-display:block;
-width:75px;
-height:75px;
-border-radius:25px;
-background:linear-gradient(135deg,var(--green),var(--dark));
-margin-bottom:28px;
-box-shadow:0 10px 25px #087f5b35;
-}
-.auth-title{
-font-size:29px;
-font-weight:800;
-color:var(--deep);
-margin-bottom:9px;
-letter-spacing:-.6px;
-}
-.subtitle{
-color:var(--muted);
-line-height:1.6;
-font-size:14px;
-}
-.field{
-width:100%;
-padding:15px;
-border:1px solid var(--line);
-border-radius:13px;
-margin:9px 0;
-outline:none;
-background:#f9fbfa;
-transition:.2s;
-}
-.field:focus{
-border-color:var(--green);
-background:white;
-box-shadow:0 0 0 3px #087f5b12;
-}
-.primary{
-width:100%;
-padding:15px;
-background:linear-gradient(135deg,var(--green),var(--deep));
-color:white;
-border-radius:13px;
-font-weight:bold;
-margin-top:10px;
-box-shadow:0 5px 14px #087f5b20;
-}
+.auth-box{max-width:390px;margin:auto;padding:70px 25px 35px}
+.auth-box:before{content:"";display:block;width:75px;height:75px;border-radius:25px;background:linear-gradient(135deg,var(--green),var(--dark));margin-bottom:28px}
+.auth-title{font-size:29px;font-weight:800;color:var(--deep);margin-bottom:9px}
+.subtitle{color:var(--muted);line-height:1.6;font-size:14px}
+.field{width:100%;padding:15px;border:1px solid var(--line);border-radius:13px;margin:9px 0;outline:none;background:#f9fbfa}
+.field:focus{border-color:var(--green);background:white}
+.primary{width:100%;padding:15px;background:linear-gradient(135deg,var(--green),var(--deep));color:white;border-radius:13px;font-weight:bold;margin-top:10px}
 .primary:disabled{opacity:.6}
-.secondary{
-width:100%;
-padding:14px;
-background:#eaf5ef;
-color:var(--deep);
-border-radius:13px;
-margin-top:10px;
-font-weight:bold;
-}
-.text-btn{
-background:none;
-color:var(--green);
-padding:12px 0;
-font-size:14px;
-}
-
-/* HOME HEADER */
-.topbar{
-background:linear-gradient(135deg,var(--deep),#087f5b);
-color:white;
-padding:20px 18px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-}
-.logo{
-font-size:21px;
-font-weight:800;
-letter-spacing:-.4px;
-}
+.secondary{width:100%;padding:14px;background:#eaf5ef;color:var(--deep);border-radius:13px;margin-top:10px;font-weight:bold}
+.text-btn{background:none;color:var(--green);padding:12px 0;font-size:14px}
+.topbar{background:linear-gradient(135deg,var(--deep),#087f5b);color:white;padding:20px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:21px;font-weight:800}
 .top-actions{display:flex;gap:12px}
-.icon-btn{
-background:transparent;
-color:inherit;
-font-size:23px;
-padding:5px 8px;
-border-radius:10px;
-}
-.icon-btn:active{background:#ffffff20}
-
-/* SEARCH */
-.search-wrap{
-padding:15px 17px 8px;
-background:white;
-}
-.search{
-width:100%;
-border:1px solid #edf1ee;
-background:#f3f6f4;
-padding:14px 18px;
-border-radius:15px;
-outline:none;
-font-size:14px;
-}
-.search:focus{
-border-color:#9bcdb5;
-background:white;
-}
-
-/* HOME CONTENT */
+.icon-btn{background:transparent;color:inherit;font-size:23px;padding:5px 8px;border-radius:10px}
+.search-wrap{padding:15px 17px 8px;background:white}
+.search{width:100%;border:1px solid #edf1ee;background:#f3f6f4;padding:14px 18px;border-radius:15px;outline:none;font-size:14px}
 .content{padding:12px 0 100px}
-.section-title{
-font-size:18px;
-font-weight:800;
-margin:12px 17px 15px;
-letter-spacing:-.3px;
-}
+.section-title{font-size:18px;font-weight:800;margin:12px 17px 15px}
 .tab-content{min-height:250px}
-.empty{
-text-align:center;
-color:var(--muted);
-padding:45px 15px;
-font-size:14px;
-}
-
-/* CHAT LIST */
-.user-row{
-display:flex;
-align-items:center;
-gap:13px;
-padding:14px 17px;
-border-bottom:1px solid #f0f3f1;
-cursor:pointer;
-transition:.15s;
-background:white;
-}
-.user-row:active{background:#f4f8f5}
-.avatar{
-width:50px;
-height:50px;
-border-radius:50%;
-background:linear-gradient(135deg,#d9eee3,#bde3ce);
-color:var(--deep);
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:bold;
-font-size:18px;
-flex-shrink:0;
-overflow:hidden;
-}
-.avatar img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
+.empty{text-align:center;color:var(--muted);padding:45px 15px;font-size:14px}
+.user-row{display:flex;align-items:center;gap:13px;padding:14px 17px;border-bottom:1px solid #f0f3f1;cursor:pointer;background:white}
+.avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#d9eee3,#bde3ce);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
 .user-info{flex:1;min-width:0}
-.user-name{
-font-weight:700;
-font-size:15px;
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap;
-}
-.user-status{
-font-size:12px;
-color:var(--muted);
-margin-top:6px;
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap;
-}
-
-/* BOTTOM NAVIGATION */
-.tabs{
-position:fixed;
-bottom:0;
-left:50%;
-transform:translateX(-50%);
-width:100%;
-max-width:480px;
-display:flex;
-background:white;
-color:#87938c;
-padding:9px 5px calc(9px + env(safe-area-inset-bottom));
-border-top:1px solid var(--line);
-z-index:5;
-box-shadow:0 -5px 20px #00000006;
-}
-.tab{
-flex:1;
-padding:9px 2px;
-background:transparent;
-color:inherit;
-font-size:11px;
-font-weight:600;
-border-radius:12px;
-}
-.tab:before{
-display:block;
-font-size:20px;
-margin-bottom:5px;
-}
+.user-name{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-status{font-size:12px;color:var(--muted);margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:white;color:#87938c;padding:9px 5px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:5}
+.tab{flex:1;padding:9px 2px;background:transparent;color:inherit;font-size:11px;font-weight:600;border-radius:12px}
+.tab:before{display:block;font-size:20px;margin-bottom:5px}
 .tab[data-tab="chats"]:before{content:"▤"}
 .tab[data-tab="updates"]:before{content:"◉"}
 .tab[data-tab="communities"]:before{content:"♧"}
 .tab[data-tab="calls"]:before{content:"⌕"}
-.tab.active{
-color:var(--green);
-background:#edf7f1;
-}
-
-/* FLOATING BUTTON */
-.fab{
-position:fixed;
-bottom:90px;
-right:max(20px,calc((100vw - 440px)/2));
-width:58px;
-height:58px;
-border-radius:20px;
-background:var(--lime);
-color:var(--deep);
-font-size:28px;
-box-shadow:0 7px 20px #064b3825;
-z-index:6;
-}
-.fab:active{transform:scale(.95)}
-
-/* CHAT SCREEN */
-.chat-header{
-background:linear-gradient(135deg,var(--deep),#087f5b);
-color:white;
-padding:12px 10px;
-display:flex;
-align-items:center;
-gap:11px;
-}
-.chat-header .avatar{
-width:43px;
-height:43px;
-}
+.tab.active{color:var(--green);background:#edf7f1}
+.fab{position:fixed;bottom:90px;right:max(20px,calc((100vw - 440px)/2));width:58px;height:58px;border-radius:20px;background:var(--lime);color:var(--deep);font-size:28px;z-index:6}
+.chat-header{background:linear-gradient(135deg,var(--deep),#087f5b);color:white;padding:12px 10px;display:flex;align-items:center;gap:11px}
+.chat-header .avatar{width:43px;height:43px}
 .chat-header .user-info{color:white}
-.chat-header .user-status{
-color:#d4e9df;
-}
-.chat-area{
-height:calc(100vh - 70px);
-min-height:400px;
-display:flex;
-flex-direction:column;
-background:#edf3ef;
-}
-.messages{
-flex:1;
-overflow-y:auto;
-padding:15px 12px;
-}
-.message{
-max-width:82%;
-width:max-content;
-padding:11px 13px;
-border-radius:15px;
-margin:8px 0;
-background:white;
-box-shadow:0 2px 5px #00000009;
-overflow-wrap:anywhere;
-font-size:14px;
-line-height:1.5;
-}
-.message.mine{
-margin-left:auto;
-background:#d9fdd3;
-border-bottom-right-radius:4px;
-}
+.chat-header .user-status{color:#d4e9df}
+.chat-area{height:calc(100vh - 70px);min-height:400px;display:flex;flex-direction:column;background:#edf3ef}
+.messages{flex:1;overflow-y:auto;padding:15px 12px}
+.message{max-width:84%;width:max-content;padding:11px 13px;border-radius:15px;margin:8px 0;background:white;box-shadow:0 2px 5px #00000009;overflow-wrap:anywhere;font-size:14px;line-height:1.5;position:relative}
+.message.mine{margin-left:auto;background:#d9fdd3;border-bottom-right-radius:4px}
 .message:not(.mine){border-bottom-left-radius:4px}
-.message-time{
-font-size:10px;
-color:#718078;
-text-align:right;
-margin-top:5px;
-}
+.message-time{font-size:10px;color:#718078;text-align:right;margin-top:5px}
 .message a{color:#087f5b;word-break:break-all}
-.shared-image{
-display:block;
-max-width:220px;
-max-height:240px;
-object-fit:cover;
-border-radius:9px;
-margin:5px 0;
-}
-.file-card{
-display:flex;
-align-items:center;
-gap:10px;
-background:#f2f7f4;
-border-radius:10px;
-padding:12px;
-margin:5px 0;
-}
+.shared-image{display:block;max-width:220px;max-height:240px;object-fit:cover;border-radius:9px;margin:5px 0}
+.file-card{display:flex;align-items:center;gap:10px;background:#f2f7f4;border-radius:10px;padding:12px;margin:5px 0}
 .file-icon{font-size:27px}
 .file-details{min-width:0;flex:1}
 .file-name{font-weight:bold;overflow-wrap:anywhere}
-.file-open{
-display:inline-block;
-margin-top:5px;
-color:var(--green);
-font-size:13px;
-}
-.composer{
-display:flex;
-align-items:center;
-gap:8px;
-padding:10px;
-background:white;
-border-top:1px solid var(--line);
-}
-.composer input{
-flex:1;
-min-width:0;
-padding:14px 16px;
-border:0;
-border-radius:25px;
-background:#f1f4f2;
-outline:none;
-}
-.send-btn,.attach-btn{
-width:44px;
-height:44px;
-border-radius:50%;
-background:var(--green);
-color:white;
-font-size:19px;
-flex-shrink:0;
-}
-.attach-btn{
-background:#e9f4ed;
-color:var(--deep);
-}
-
-/* SETTINGS */
-.profile-card{
-padding:28px 20px;
-text-align:center;
-background:#f6faf7;
-}
-.profile-big{
-width:90px;
-height:90px;
-margin:0 auto 13px;
-font-size:28px;
-border:4px solid white;
-box-shadow:var(--shadow);
-}
-
-/* MODALS */
-.modal{
-display:none;
-position:fixed;
-inset:0;
-background:#0008;
-z-index:20;
-align-items:center;
-justify-content:center;
-padding:18px;
-}
+.file-open{display:inline-block;margin-top:5px;color:var(--green);font-size:13px}
+.reply-preview{background:#0000000b;border-left:3px solid var(--green);padding:7px 9px;border-radius:5px;margin-bottom:7px;font-size:12px;color:#52645a}
+.edited-label{font-size:10px;color:#718078;margin-left:4px}
+.reaction-line{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.reaction-chip{border:1px solid #c5dfcc;background:#f3fff5;border-radius:15px;padding:3px 8px;font-size:13px}
+.composer{display:flex;align-items:center;gap:8px;padding:10px;background:white;border-top:1px solid var(--line)}
+.composer input{flex:1;min-width:0;padding:14px 16px;border:0;border-radius:25px;background:#f1f4f2;outline:none}
+.send-btn,.attach-btn{width:44px;height:44px;border-radius:50%;background:var(--green);color:white;font-size:19px;flex-shrink:0}
+.attach-btn{background:#e9f4ed;color:var(--deep)}
+.reply-bar{display:none;background:#edf7f1;padding:9px 13px;border-top:1px solid #dcebe1;font-size:12px;color:#355b46}
+.reply-bar.show{display:flex;justify-content:space-between;align-items:center}
+.reply-bar button{background:none;color:#52645a;font-size:18px}
+.profile-card{padding:28px 20px;text-align:center;background:#f6faf7}
+.profile-big{width:90px;height:90px;margin:0 auto 13px;font-size:28px;border:4px solid white}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
-.modal-box{
-width:100%;
-max-width:420px;
-background:white;
-padding:23px;
-border-radius:20px;
-max-height:90vh;
-overflow-y:auto;
-box-shadow:0 15px 50px #0002;
-}
-.modal-title{
-font-size:20px;
-font-weight:800;
-margin-bottom:15px;
-}
-.modal-actions{
-display:flex;
-gap:10px;
-margin-top:12px;
-}
+.modal-box{width:100%;max-width:420px;background:white;padding:23px;border-radius:20px;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:20px;font-weight:800;margin-bottom:15px}
+.modal-actions{display:flex;gap:10px;margin-top:12px}
 .modal-actions button{flex:1}
-.close-btn{
-background:#eef2ef;
-color:#33443a;
-padding:13px;
-border-radius:11px;
-width:100%;
-margin-top:10px;
-font-weight:600;
-}
-
-/* UTILITIES */
+.close-btn{background:#eef2ef;color:#33443a;padding:13px;border-radius:11px;width:100%;margin-top:10px;font-weight:600}
+.action-btn{width:100%;padding:13px;text-align:left;background:white;border-bottom:1px solid #edf1ee;color:#26372d;border-radius:8px}
+.action-btn:active{background:#edf7f1}
+.action-btn.danger{color:var(--danger)}
+.emoji-row{display:flex;justify-content:space-between;gap:5px;margin:12px 0}
+.emoji-btn{font-size:25px;background:#f1f7f2;border-radius:10px;padding:8px}
 .hidden{display:none!important}
-
 @media(min-width:481px){
 body{padding:15px 0}
-.app{
-min-height:calc(100vh - 30px);
-border-radius:20px;
-}
+.app{min-height:calc(100vh - 30px);border-radius:20px}
 .tabs{bottom:15px;border-radius:0 0 20px 20px}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
 
-<!-- WELCOME -->
 <section id="welcomeScreen" class="screen active">
 <div class="auth-box">
 <div class="auth-title">Chat Together</div>
@@ -470,7 +117,6 @@ border-radius:20px;
 </div>
 </section>
 
-<!-- SIGNUP -->
 <section id="signupScreen" class="screen">
 <div class="auth-box">
 <div class="auth-title">Create Account</div>
@@ -485,7 +131,6 @@ border-radius:20px;
 </div>
 </section>
 
-<!-- VERIFY -->
 <section id="verifyScreen" class="screen">
 <div class="auth-box">
 <div class="auth-title">Verify Email</div>
@@ -495,7 +140,6 @@ border-radius:20px;
 </div>
 </section>
 
-<!-- LOGIN -->
 <section id="loginScreen" class="screen">
 <div class="auth-box">
 <div class="auth-title">Welcome Back</div>
@@ -508,7 +152,6 @@ border-radius:20px;
 </div>
 </section>
 
-<!-- HOME -->
 <section id="homeScreen" class="screen">
 <header class="topbar">
 <div class="logo">Chat Together</div>
@@ -517,44 +160,22 @@ border-radius:20px;
 <button class="icon-btn" id="menuBtn">⋮</button>
 </div>
 </header>
-
-<div class="search-wrap">
-<input id="friendSearch" class="search" placeholder="⌕  Search friends or username">
-</div>
-
+<div class="search-wrap"><input id="friendSearch" class="search" placeholder="⌕ Search friends or username"></div>
 <div class="content">
-<div id="chatsTab" class="tab-content">
-<div class="section-title">Recent Chats</div>
-<div id="chatList"></div>
+<div id="chatsTab" class="tab-content"><div class="section-title">Recent Chats</div><div id="chatList"></div></div>
+<div id="updatesTab" class="tab-content hidden"><div class="section-title">Updates</div><div class="empty">No updates yet</div></div>
+<div id="communitiesTab" class="tab-content hidden"><div class="section-title">Communities</div><div class="empty">Communities coming soon</div></div>
+<div id="callsTab" class="tab-content hidden"><div class="section-title">Calls</div><div class="empty">No calls yet</div></div>
 </div>
-
-<div id="updatesTab" class="tab-content hidden">
-<div class="section-title">Updates</div>
-<div class="empty">No updates yet</div>
-</div>
-
-<div id="communitiesTab" class="tab-content hidden">
-<div class="section-title">Communities</div>
-<div class="empty">Communities coming soon</div>
-</div>
-
-<div id="callsTab" class="tab-content hidden">
-<div class="section-title">Calls</div>
-<div class="empty">No calls yet</div>
-</div>
-</div>
-
 <nav class="tabs">
 <button class="tab active" data-tab="chats">Chats</button>
 <button class="tab" data-tab="updates">Updates</button>
 <button class="tab" data-tab="communities">Communities</button>
 <button class="tab" data-tab="calls">Calls</button>
 </nav>
-
 <button class="fab" id="newChatBtn">＋</button>
 </section>
 
-<!-- CHAT -->
 <section id="chatScreen" class="screen">
 <header class="chat-header">
 <button class="icon-btn" id="backHome">‹</button>
@@ -565,23 +186,24 @@ border-radius:20px;
 </div>
 <button class="icon-btn" id="chatMenuBtn">⋮</button>
 </header>
-
 <div class="chat-area">
 <div class="messages" id="messages"></div>
+<div class="reply-bar" id="replyBar">
+<span id="replyBarText">Replying...</span>
+<button id="cancelReply">×</button>
+</div>
 <div class="composer">
-<button class="attach-btn" id="attachBtn" title="Share image or file link">＋</button>
+<button class="attach-btn" id="attachBtn">＋</button>
 <input id="messageInput" placeholder="Type a message...">
 <button class="send-btn" id="sendBtn">➤</button>
 </div>
 </div>
 </section>
 
-<!-- SETTINGS -->
 <section id="settingsScreen" class="screen">
 <header class="topbar">
 <button class="icon-btn" id="settingsBack">‹</button>
-<div class="logo">Settings</div>
-<div></div>
+<div class="logo">Settings</div><div></div>
 </header>
 <div class="profile-card">
 <div class="avatar profile-big" id="profileAvatar">U</div>
@@ -594,951 +216,619 @@ border-radius:20px;
 </div>
 </section>
 
-<!-- NEW CHAT MODAL -->
-<div class="modal" id="newChatModal">
-<div class="modal-box">
+<div class="modal" id="newChatModal"><div class="modal-box">
 <div class="modal-title">Find Friend</div>
-<input id="findFriendInput" class="field" placeholder="Enter username or Chat ID">
+<input id="findFriendInput" class="field" placeholder="Enter username">
 <button class="primary" id="findFriendBtn">Search Friend</button>
 <div id="friendSearchResults"></div>
 <button class="close-btn" id="closeNewChat">Close</button>
-</div>
-</div>
+</div></div>
 
-<!-- SHARE IMAGE / FILE LINK MODAL -->
-<div class="modal" id="shareLinkModal">
-<div class="modal-box">
+<div class="modal" id="shareLinkModal"><div class="modal-box">
 <div class="modal-title">Share Image or File</div>
-<label for="shareType">Select type</label>
-<select id="shareType" class="field">
-<option value="image">Image Link</option>
-<option value="file">PDF / File Link</option>
-</select>
-<label for="shareName">Name (optional)</label>
-<input id="shareName" class="field" placeholder="Example: My Photo or Notes PDF">
-<label for="shareUrl">Paste link</label>
+<label>Select type</label>
+<select id="shareType" class="field"><option value="image">Image Link</option><option value="file">PDF / File Link</option></select>
+<label>Name (optional)</label>
+<input id="shareName" class="field" placeholder="My Photo or Notes PDF">
+<label>Paste link</label>
 <input id="shareUrl" class="field" type="url" placeholder="https://example.com/file">
-<p class="subtitle">
-Paste a public image, PDF or file link. The receiver can open it from the chat.
-</p>
+<p class="subtitle">Paste a public image, PDF or file link.</p>
 <div class="modal-actions">
 <button class="close-btn" id="closeShareModal">Cancel</button>
 <button class="primary" id="sendLinkBtn">Share</button>
 </div>
-</div>
-</div>
+</div></div>
 
-<!-- EDIT PROFILE MODAL -->
-<div class="modal" id="editProfileModal">
-<div class="modal-box">
+<div class="modal" id="editProfileModal"><div class="modal-box">
 <div class="modal-title">Edit Profile</div>
 <input id="editName" class="field" placeholder="Your name">
 <input id="editPhoto" class="field" placeholder="Profile image URL">
 <button class="primary" id="saveProfileBtn">Save Changes</button>
 <button class="close-btn" id="closeEditProfile">Cancel</button>
-</div>
-</div>
+</div></div>
 
-<!-- MENU MODAL -->
-<div class="modal" id="menuModal">
-<div class="modal-box">
+<div class="modal" id="menuModal"><div class="modal-box">
 <div class="modal-title">Menu</div>
 <button class="secondary" id="menuFindFriend">Find Friend by ID</button>
 <button class="secondary" id="menuSettings">Settings</button>
 <button class="secondary" id="menuLogout">Logout</button>
 <button class="close-btn" id="closeMenu">Close</button>
+</div></div>
+
+<!-- MESSAGE ACTIONS -->
+<div class="modal" id="messageActionModal">
+<div class="modal-box">
+<div class="modal-title">Message Options</div>
+<div class="emoji-row">
+<button class="emoji-btn" data-emoji="❤️">❤️</button>
+<button class="emoji-btn" data-emoji="😂">😂</button>
+<button class="emoji-btn" data-emoji="👍">👍</button>
+<button class="emoji-btn" data-emoji="😮">😮</button>
+<button class="emoji-btn" data-emoji="😢">😢</button>
+<button class="emoji-btn" data-emoji="🔥">🔥</button>
+</div>
+<button class="action-btn" id="replyMessageBtn">↩ Reply</button>
+<button class="action-btn" id="copyMessageBtn">▢ Copy</button>
+<button class="action-btn" id="editMessageBtn">✎ Edit Message</button>
+<button class="action-btn danger" id="deleteMessageBtn">⌫ Delete Message</button>
+<button class="close-btn" id="closeMessageAction">Close</button>
 </div>
 </div>
+
+<div class="modal" id="editMessageModal"><div class="modal-box">
+<div class="modal-title">Edit Message</div>
+<textarea id="editMessageText" class="field" rows="4" style="resize:vertical"></textarea>
+<button class="primary" id="saveEditedMessage">Save Changes</button>
+<button class="close-btn" id="cancelEditMessage">Cancel</button>
+</div></div>
+
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  signOut,
-  onAuthStateChanged
+getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+sendEmailVerification,sendPasswordResetEmail,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
 import {
-  getFirestore,
-  collection,
-  doc,
-  setDoc,
-  getDoc,
-  getDocs,
-  addDoc,
-  updateDoc,
-  query,
-  where,
-  orderBy,
-  onSnapshot,
-  serverTimestamp
+getFirestore,collection,doc,setDoc,getDoc,getDocs,addDoc,
+updateDoc,deleteDoc,query,where,orderBy,onSnapshot,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
 import {
-  getDatabase,
-  ref,
-  set,
-  onValue,
-  onDisconnect,
-  serverTimestamp as rtdbTimestamp
+getDatabase,ref,set,onValue,onDisconnect,
+serverTimestamp as rtdbTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
-/* FIREBASE CONFIG */
-const firebaseConfig = {
-  apiKey: "AIzaSyB-GtgXmjUrhsR4ZPJ3VTVTGPjDf2QZBt0",
-  authDomain: "chats-7bb7a.firebaseapp.com",
-  projectId: "chats-7bb7a",
-  storageBucket: "chats-7bb7a.firebasestorage.app",
-  messagingSenderId: "175836427218",
-  appId: "1:175836427218:web:0cac4bdacda3c736b10e0b",
-  measurementId: "G-XDJ3Z4CL3Q",
-  databaseURL: "https://chats-7bb7a-default-rtdb.asia-southeast1.firebasedatabase.app"
+const firebaseConfig={
+apiKey:"AIzaSyB-GtgXmjUrhsR4ZPJ3VTVTGPjDf2QZBt0",
+authDomain:"chats-7bb7a.firebaseapp.com",
+projectId:"chats-7bb7a",
+storageBucket:"chats-7bb7a.firebasestorage.app",
+messagingSenderId:"175836427218",
+appId:"1:175836427218:web:0cac4bdacda3c736b10e0b",
+measurementId:"G-XDJ3Z4CL3Q",
+databaseURL:"https://chats-7bb7a-default-rtdb.asia-southeast1.firebasedatabase.app"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const rtdb = getDatabase(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const rtdb=getDatabase(app);
+const $=id=>document.getElementById(id);
 
-/* ELEMENTS */
-const $ = id => document.getElementById(id);
+let currentUser=null,currentProfile=null,currentChatId=null,currentFriend=null;
+let stopChats=null,stopMessages=null,stopFriendStatus=null,stopTyping=null;
+let userCache={},typingTimer=null;
+let selectedMessageId=null,selectedMessageData=null,replyTarget=null;
 
-let currentUser = null;
-let currentProfile = null;
-let currentChatId = null;
-let currentFriend = null;
-let stopChats = null;
-let stopMessages = null;
-let stopFriendStatus = null;
-let stopTyping = null;
-let userCache = {};
-let typingTimer = null;
-
-/* HELPERS */
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-  $(id).classList.add("active");
+function showScreen(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+$(id).classList.add("active");
+}
+function modal(id,show=true){$(id).classList.toggle("show",show)}
+function notify(message){alert(message)}
+function escapeHTML(value=""){
+return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function validURL(value){
+try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}
+}
+function getInitial(name="U"){return String(name).trim().charAt(0).toUpperCase()||"U"}
+function makeChatId(a,b){return [a,b].sort().join("_")}
+function formatTime(timestamp){
+if(!timestamp)return "";
+const date=timestamp.toDate?timestamp.toDate():new Date(timestamp);
+return date.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+}
+function formatDate(timestamp){
+if(!timestamp)return "";
+const date=timestamp.toDate?timestamp.toDate():new Date(timestamp);
+return date.toLocaleDateString();
+}
+function profileHTML(profile){
+const photo=profile?.photoURL;
+return photo&&validURL(photo)?`<img src="${escapeHTML(photo)}" alt="">`:escapeHTML(getInitial(profile?.name));
+}
+function setLoading(button,loading,label){
+if(!button)return;
+button.disabled=loading;
+if(loading){button.dataset.oldText=button.textContent;button.textContent="Please wait..."}
+else button.textContent=label||button.dataset.oldText||"Submit";
 }
 
-function modal(id, show = true) {
-  $(id).classList.toggle("show", show);
-}
-
-function notify(message) {
-  alert(message);
-}
-
-function escapeHTML(value = "") {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
-}
-
-function validURL(value) {
-  try {
-    const u = new URL(value);
-    return u.protocol === "https:" || u.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
-
-function getInitial(name = "U") {
-  return String(name).trim().charAt(0).toUpperCase() || "U";
-}
-
-function makeChatId(a, b) {
-  return [a, b].sort().join("_");
-}
-
-function formatTime(timestamp) {
-  if (!timestamp) return "";
-  const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
-  return date.toLocaleTimeString([], {
-    hour:"2-digit",
-    minute:"2-digit"
-  });
-}
-
-function profileHTML(profile) {
-  const photo = profile?.photoURL;
-  return photo && validURL(photo)
-    ? `<img src="${escapeHTML(photo)}" alt="">`
-    : escapeHTML(getInitial(profile?.name));
-}
-
-function setLoading(button, loading, label) {
-  if (!button) return;
-
-  button.disabled = loading;
-
-  if (loading) {
-    button.dataset.oldText = button.textContent;
-    button.textContent = "Please wait...";
-  } else {
-    button.textContent = label || button.dataset.oldText || "Submit";
-  }
-}
-
-/* SCREEN NAVIGATION */
-$("goLogin").onclick = () => showScreen("loginScreen");
-$("goSignup").onclick = () => showScreen("signupScreen");
-$("signupBack").onclick = () => showScreen("welcomeScreen");
-$("signupToLogin").onclick = () => showScreen("loginScreen");
-$("loginToSignup").onclick = () => showScreen("signupScreen");
-$("verifiedLoginBtn").onclick = () => showScreen("loginScreen");
+/* NAVIGATION */
+$("goLogin").onclick=()=>showScreen("loginScreen");
+$("goSignup").onclick=()=>showScreen("signupScreen");
+$("signupBack").onclick=()=>showScreen("welcomeScreen");
+$("signupToLogin").onclick=()=>showScreen("loginScreen");
+$("loginToSignup").onclick=()=>showScreen("signupScreen");
+$("verifiedLoginBtn").onclick=()=>showScreen("loginScreen");
 
 /* SIGNUP */
-$("signupBtn").onclick = async () => {
-  const name = $("signupName").value.trim();
-  const username = $("signupUsername").value.trim().toLowerCase();
-  const email = $("signupEmail").value.trim();
-  const password = $("signupPassword").value;
-
-  if (!name || !username || !email || !password) {
-    return notify("Please fill all fields.");
-  }
-
-  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-    return notify("Username must be 3-20 characters (a-z, 0-9, _).");
-  }
-
-  if (password.length < 6) {
-    return notify("Password must be at least 6 characters.");
-  }
-
-  const btn = $("signupBtn");
-  setLoading(btn, true);
-
-  try {
-    const existing = await getDocs(query(
-      collection(db, "users"),
-      where("username", "==", username)
-    ));
-
-    if (!existing.empty) throw new Error("Username already taken.");
-
-    const credential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    await setDoc(doc(db, "users", credential.user.uid), {
-      uid: credential.user.uid,
-      name,
-      username,
-      email,
-      photoURL: "",
-      createdAt: serverTimestamp()
-    });
-
-    await sendEmailVerification(credential.user);
-
-    notify("Account created. Please verify your email.");
-    showScreen("verifyScreen");
-
-  } catch (error) {
-    notify(error.message);
-  } finally {
-    setLoading(btn, false, "Create Account");
-  }
+$("signupBtn").onclick=async()=>{
+const name=$("signupName").value.trim();
+const username=$("signupUsername").value.trim().toLowerCase();
+const email=$("signupEmail").value.trim();
+const password=$("signupPassword").value;
+if(!name||!username||!email||!password)return notify("Please fill all fields.");
+if(!/^[a-z0-9_]{3,20}$/.test(username))return notify("Username must be 3-20 characters.");
+if(password.length<6)return notify("Password must be at least 6 characters.");
+const btn=$("signupBtn");setLoading(btn,true);
+try{
+const existing=await getDocs(query(collection(db,"users"),where("username","==",username)));
+if(!existing.empty)throw new Error("Username already taken.");
+const credential=await createUserWithEmailAndPassword(auth,email,password);
+await setDoc(doc(db,"users",credential.user.uid),{
+uid:credential.user.uid,name,username,email,photoURL:"",createdAt:serverTimestamp()
+});
+await sendEmailVerification(credential.user);
+notify("Account created. Please verify your email.");
+showScreen("verifyScreen");
+}catch(error){notify(error.message)}
+finally{setLoading(btn,false,"Create Account")}
 };
 
-$("resendVerifyBtn").onclick = async () => {
-  if (!auth.currentUser) {
-    return notify("Please create your account again.");
-  }
-
-  try {
-    await sendEmailVerification(auth.currentUser);
-    notify("Verification email sent.");
-  } catch (error) {
-    notify(error.message);
-  }
+$("resendVerifyBtn").onclick=async()=>{
+if(!auth.currentUser)return notify("Please create your account again.");
+try{await sendEmailVerification(auth.currentUser);notify("Verification email sent.")}
+catch(error){notify(error.message)}
 };
 
 /* LOGIN */
-$("loginBtn").onclick = async () => {
-  const email = $("loginEmail").value.trim();
-  const password = $("loginPassword").value;
-
-  if (!email || !password) {
-    return notify("Enter email and password.");
-  }
-
-  const btn = $("loginBtn");
-  setLoading(btn, true);
-
-  try {
-    const credential = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-    if (!credential.user.emailVerified) {
-      await signOut(auth);
-      notify("Please verify your email first.");
-      showScreen("verifyScreen");
-    }
-
-  } catch (error) {
-    notify(error.message);
-  } finally {
-    setLoading(btn, false, "Login");
-  }
+$("loginBtn").onclick=async()=>{
+const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+if(!email||!password)return notify("Enter email and password.");
+const btn=$("loginBtn");setLoading(btn,true);
+try{
+const credential=await signInWithEmailAndPassword(auth,email,password);
+if(!credential.user.emailVerified){
+await signOut(auth);notify("Please verify your email first.");showScreen("verifyScreen");
+}
+}catch(error){notify(error.message)}
+finally{setLoading(btn,false,"Login")}
+};
+$("forgotBtn").onclick=async()=>{
+const email=$("loginEmail").value.trim();
+if(!email)return notify("Enter your email first.");
+try{await sendPasswordResetEmail(auth,email);notify("Password reset email sent.")}
+catch(error){notify(error.message)}
 };
 
-$("forgotBtn").onclick = async () => {
-  const email = $("loginEmail").value.trim();
+/* PROFILE */
+async function loadProfile(user){
+const snap=await getDoc(doc(db,"users",user.uid));
+if(!snap.exists())throw new Error("User profile not found.");
+currentProfile=snap.data();userCache[user.uid]=currentProfile;
+$("profileName").textContent=currentProfile.name||"User";
+$("profileUsername").textContent="@"+(currentProfile.username||"");
+$("profileAvatar").innerHTML=profileHTML(currentProfile);
+}
+async function getUser(uid){
+if(userCache[uid])return userCache[uid];
+const snap=await getDoc(doc(db,"users",uid));
+if(!snap.exists())return null;
+userCache[uid]=snap.data();return userCache[uid];
+}
 
-  if (!email) return notify("Enter your email first.");
+/* PRESENCE */
+async function startPresence(){
+const statusRef=ref(rtdb,"status/"+currentUser.uid);
+const connectedRef=ref(rtdb,".info/connected");
+onValue(connectedRef,async snap=>{
+if(snap.val()!==true)return;
+await onDisconnect(statusRef).set({state:"offline",lastChanged:rtdbTimestamp()});
+await set(statusRef,{state:"online",lastChanged:rtdbTimestamp()});
+});
+}
 
-  try {
-    await sendPasswordResetEmail(auth, email);
-    notify("Password reset email sent.");
-  } catch (error) {
-    notify(error.message);
-  }
+/* FRIEND SEARCH */
+$("newChatBtn").onclick=()=>{
+$("findFriendInput").value="";$("friendSearchResults").innerHTML="";modal("newChatModal");
+};
+$("closeNewChat").onclick=()=>modal("newChatModal",false);
+$("menuFindFriend").onclick=()=>{modal("menuModal",false);modal("newChatModal")};
+
+$("findFriendBtn").onclick=async()=>{
+const username=$("findFriendInput").value.trim().replace(/^@/,"").toLowerCase();
+if(!username)return notify("Enter a username.");
+try{
+const result=await getDocs(query(collection(db,"users"),where("username","==",username)));
+if(result.empty){$("friendSearchResults").innerHTML='<p class="empty">No user found.</p>';return}
+const userDoc=result.docs[0],friend=userDoc.data();
+if(userDoc.id===currentUser.uid)return notify("This is your own account.");
+$("friendSearchResults").innerHTML=`
+<div class="user-row">
+<div class="avatar">${profileHTML(friend)}</div>
+<div class="user-info"><div class="user-name">${escapeHTML(friend.name)}</div>
+<div class="user-status">@${escapeHTML(friend.username)}</div></div>
+<button class="primary" id="startFriendChat">Chat</button></div>`;
+$("startFriendChat").onclick=()=>openChat(userDoc.id,friend);
+}catch(error){notify(error.message)}
 };
 
-/* LOAD PROFILE */
-async function loadProfile(user) {
-  const snap = await getDoc(doc(db, "users", user.uid));
-
-  if (!snap.exists()) {
-    throw new Error("User profile not found.");
-  }
-
-  currentProfile = snap.data();
-  userCache[user.uid] = currentProfile;
-
-  $("profileName").textContent = currentProfile.name || "User";
-  $("profileUsername").textContent = "@" + (currentProfile.username || "");
-  $("profileAvatar").innerHTML = profileHTML(currentProfile);
+/* OPEN CHAT */
+async function openChat(friendId,friend){
+const chatId=makeChatId(currentUser.uid,friendId);
+try{
+const chatRef=doc(db,"chats",chatId),snap=await getDoc(chatRef);
+if(!snap.exists()){
+await setDoc(chatRef,{
+participants:[currentUser.uid,friendId],
+memberProfiles:{[currentUser.uid]:currentProfile,[friendId]:friend},
+lastMessage:"",updatedAt:serverTimestamp()
+});
+}
+currentChatId=chatId;currentFriend=friend;replyTarget=null;
+$("replyBar").classList.remove("show");
+modal("newChatModal",false);
+$("chatFriendName").textContent=friend.name||"Friend";
+$("chatAvatar").innerHTML=profileHTML(friend);
+$("chatFriendStatus").textContent="Offline";
+showScreen("chatScreen");
+listenMessages(chatId);listenFriendStatus(friendId);listenTyping(chatId,friendId);
+}catch(error){notify(error.message)}
 }
 
-/* ONLINE STATUS */
-async function startPresence() {
-  const statusRef = ref(rtdb, "status/" + currentUser.uid);
-  const connectedRef = ref(rtdb, ".info/connected");
-
-  onValue(connectedRef, async snap => {
-    if (snap.val() !== true) return;
-
-    await onDisconnect(statusRef).set({
-      state: "offline",
-      lastChanged: rtdbTimestamp()
-    });
-
-    await set(statusRef, {
-      state: "online",
-      lastChanged: rtdbTimestamp()
-    });
-  });
+function listenFriendStatus(friendId){
+if(stopFriendStatus)stopFriendStatus();
+stopFriendStatus=onValue(ref(rtdb,"status/"+friendId),snap=>{
+const data=snap.val();
+$("chatFriendStatus").textContent=data?.state==="online"?"Online":"Offline";
+});
 }
-
-/* USER LOOKUP */
-async function getUser(uid) {
-  if (userCache[uid]) return userCache[uid];
-
-  const snap = await getDoc(doc(db, "users", uid));
-
-  if (!snap.exists()) return null;
-
-  userCache[uid] = snap.data();
-  return userCache[uid];
+function listenTyping(chatId,friendId){
+if(stopTyping)stopTyping();
+stopTyping=onValue(ref(rtdb,`typing/${chatId}/${friendId}`),snap=>{
+if(snap.val()?.typing)$("chatFriendStatus").textContent="Typing...";
+});
 }
-
-/* FIND FRIEND */
-$("newChatBtn").onclick = () => {
-  $("findFriendInput").value = "";
-  $("friendSearchResults").innerHTML = "";
-  modal("newChatModal");
-};
-
-$("closeNewChat").onclick = () => modal("newChatModal", false);
-
-$("menuFindFriend").onclick = () => {
-  modal("menuModal", false);
-  modal("newChatModal");
-};
-
-$("findFriendBtn").onclick = async () => {
-  const username = $("findFriendInput")
-    .value.trim().replace(/^@/, "").toLowerCase();
-
-  if (!username) return notify("Enter a username.");
-
-  try {
-    const result = await getDocs(query(
-      collection(db, "users"),
-      where("username", "==", username)
-    ));
-
-    if (result.empty) {
-      $("friendSearchResults").innerHTML =
-        '<p class="empty">No user found.</p>';
-      return;
-    }
-
-    const userDoc = result.docs[0];
-    const friend = userDoc.data();
-
-    if (userDoc.id === currentUser.uid) {
-      return notify("This is your own account.");
-    }
-
-    $("friendSearchResults").innerHTML = `
-      <div class="user-row">
-        <div class="avatar">${profileHTML(friend)}</div>
-        <div class="user-info">
-          <div class="user-name">${escapeHTML(friend.name)}</div>
-          <div class="user-status">@${escapeHTML(friend.username)}</div>
-        </div>
-        <button class="primary" id="startFriendChat">Chat</button>
-      </div>`;
-
-    $("startFriendChat").onclick = () => openChat(userDoc.id, friend);
-
-  } catch (error) {
-    notify(error.message);
-  }
-};
-
-/* OPEN OR CREATE CHAT */
-async function openChat(friendId, friend) {
-  const chatId = makeChatId(currentUser.uid, friendId);
-
-  try {
-    const chatRef = doc(db, "chats", chatId);
-    const snap = await getDoc(chatRef);
-
-    if (!snap.exists()) {
-      await setDoc(chatRef, {
-        participants: [currentUser.uid, friendId],
-        memberProfiles: {
-          [currentUser.uid]: currentProfile,
-          [friendId]: friend
-        },
-        lastMessage: "",
-        updatedAt: serverTimestamp()
-      });
-    }
-
-    currentChatId = chatId;
-    currentFriend = friend;
-
-    modal("newChatModal", false);
-
-    $("chatFriendName").textContent = friend.name || "Friend";
-    $("chatAvatar").innerHTML = profileHTML(friend);
-    $("chatFriendStatus").textContent = "Offline";
-
-    showScreen("chatScreen");
-
-    listenMessages(chatId);
-    listenFriendStatus(friendId);
-    listenTyping(chatId, friendId);
-
-  } catch (error) {
-    notify(error.message);
-  }
-}
-
-/* FRIEND STATUS */
-function listenFriendStatus(friendId) {
-  if (stopFriendStatus) stopFriendStatus();
-
-  stopFriendStatus = onValue(
-    ref(rtdb, "status/" + friendId),
-    snap => {
-      const data = snap.val();
-
-      $("chatFriendStatus").textContent =
-        data?.state === "online" ? "Online" : "Offline";
-    }
-  );
-}
-
-/* TYPING */
-function listenTyping(chatId, friendId) {
-  if (stopTyping) stopTyping();
-
-  stopTyping = onValue(
-    ref(rtdb, `typing/${chatId}/${friendId}`),
-    snap => {
-      const data = snap.val();
-
-      if (data?.typing) {
-        $("chatFriendStatus").textContent = "Typing...";
-      }
-    }
-  );
-}
-
-$("messageInput").addEventListener("input", async () => {
-  if (!currentChatId || !currentUser) return;
-
-  const typingRef = ref(
-    rtdb,
-    `typing/${currentChatId}/${currentUser.uid}`
-  );
-
-  await set(typingRef, {typing:true});
-
-  clearTimeout(typingTimer);
-
-  typingTimer = setTimeout(() => {
-    set(typingRef, {typing:false});
-  }, 1500);
+$("messageInput").addEventListener("input",async()=>{
+if(!currentChatId||!currentUser)return;
+const typingRef=ref(rtdb,`typing/${currentChatId}/${currentUser.uid}`);
+await set(typingRef,{typing:true});
+clearTimeout(typingTimer);
+typingTimer=setTimeout(()=>set(typingRef,{typing:false}),1500);
 });
 
-/* MESSAGE LISTENER */
-function listenMessages(chatId) {
-  if (stopMessages) stopMessages();
-
-  const messagesQuery = query(
-    collection(db, "chats", chatId, "messages"),
-    orderBy("createdAt", "asc")
-  );
-
-  stopMessages = onSnapshot(messagesQuery, async snapshot => {
-    const box = $("messages");
-    box.innerHTML = "";
-
-    for (const messageDoc of snapshot.docs) {
-      const m = messageDoc.data();
-      const mine = m.senderId === currentUser.uid;
-
-      const div = document.createElement("div");
-      div.className = "message" + (mine ? " mine" : "");
-
-      let body = "";
-
-      if (m.kind === "image" && validURL(m.fileUrl || "")) {
-        body = `
-          <a href="${escapeHTML(m.fileUrl)}"
-             target="_blank" rel="noopener noreferrer">
-            <img class="shared-image"
-                 src="${escapeHTML(m.fileUrl)}"
-                 alt="Shared image">
-          </a>
-          <div>${escapeHTML(m.fileName || "Shared image")}</div>`;
-
-      } else if (m.kind === "file" && validURL(m.fileUrl || "")) {
-        body = `
-          <div class="file-card">
-            <div class="file-icon">📎</div>
-            <div class="file-details">
-              <div class="file-name">
-                ${escapeHTML(m.fileName || "Shared file")}
-              </div>
-              <a class="file-open"
-                 href="${escapeHTML(m.fileUrl)}"
-                 target="_blank" rel="noopener noreferrer">
-                Open file
-              </a>
-            </div>
-          </div>`;
-
-      } else {
-        body = `<div>${escapeHTML(m.text || "")}</div>`;
-      }
-
-      let receipt = "";
-
-      if (mine) {
-        receipt = m.seen
-          ? "✓✓ Seen"
-          : m.delivered
-          ? "✓✓ Delivered"
-          : "✓ Sent";
-      }
-
-      div.innerHTML = `
-        ${body}
-        <div class="message-time">
-          ${formatTime(m.createdAt)} ${receipt}
-        </div>`;
-
-      box.appendChild(div);
-
-      if (!mine && !m.delivered) {
-        updateDoc(
-          doc(db, "chats", chatId, "messages", messageDoc.id),
-          {
-            delivered:true,
-            deliveredAt:serverTimestamp()
-          }
-        ).catch(() => {});
-      }
-
-      if (!mine && !m.seen) {
-        updateDoc(
-          doc(db, "chats", chatId, "messages", messageDoc.id),
-          {
-            seen:true,
-            seenAt:serverTimestamp()
-          }
-        ).catch(() => {});
-      }
-    }
-
-    box.scrollTop = box.scrollHeight;
-  });
+/* MESSAGE DISPLAY */
+function listenMessages(chatId){
+if(stopMessages)stopMessages();
+const messagesQuery=query(collection(db,"chats",chatId,"messages"),orderBy("createdAt","asc"));
+stopMessages=onSnapshot(messagesQuery,async snapshot=>{
+const box=$("messages");box.innerHTML="";
+let previousDate="";
+for(const messageDoc of snapshot.docs){
+const m=messageDoc.data(),mine=m.senderId===currentUser.uid;
+const dateLabel=formatDate(m.createdAt);
+if(dateLabel&&dateLabel!==previousDate){
+const separator=document.createElement("div");
+separator.style.cssText="text-align:center;color:#75857b;font-size:11px;margin:15px";
+separator.textContent=dateLabel;box.appendChild(separator);previousDate=dateLabel;
 }
+const div=document.createElement("div");
+div.className="message"+(mine?" mine":"");
+let body="";
+if(m.kind==="image"&&validURL(m.fileUrl||"")){
+body=`<a href="${escapeHTML(m.fileUrl)}" target="_blank" rel="noopener noreferrer">
+<img class="shared-image" src="${escapeHTML(m.fileUrl)}" alt="Shared image"></a>
+<div>${escapeHTML(m.fileName||"Shared image")}</div>`;
+}else if(m.kind==="file"&&validURL(m.fileUrl||"")){
+body=`<div class="file-card"><div class="file-icon">📎</div>
+<div class="file-details"><div class="file-name">${escapeHTML(m.fileName||"Shared file")}</div>
+<a class="file-open" href="${escapeHTML(m.fileUrl)}" target="_blank" rel="noopener noreferrer">Open file</a>
+</div></div>`;
+}else{body=`<div>${escapeHTML(m.text||"")}</div>`}
 
-/* SEND TEXT MESSAGE */
-async function sendMessage() {
-  const text = $("messageInput").value.trim();
-
-  if (!text || !currentChatId) return;
-
-  $("messageInput").value = "";
-
-  try {
-    await addDoc(
-      collection(db, "chats", currentChatId, "messages"),
-      {
-        text,
-        senderId:currentUser.uid,
-        createdAt:serverTimestamp(),
-        delivered:false,
-        deliveredAt:null,
-        seen:false,
-        seenAt:null,
-        kind:"text"
-      }
-    );
-
-    await updateDoc(doc(db, "chats", currentChatId), {
-      lastMessage:text.slice(0, 100),
-      updatedAt:serverTimestamp()
-    });
-
-  } catch (error) {
-    notify("Message failed: " + error.message);
-  }
+let replyHTML="";
+if(m.replyText){
+replyHTML=`<div class="reply-preview">${escapeHTML(m.replyName||"Message")}: ${escapeHTML(m.replyText)}</div>`;
 }
+let receipt="";
+if(mine)receipt=m.seen?"✓✓ Seen":m.delivered?"✓✓ Delivered":"✓ Sent";
 
-$("sendBtn").onclick = sendMessage;
-
-$("messageInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") sendMessage();
+let reactionsHTML="";
+if(m.reactions&&typeof m.reactions==="object"){
+const counts={};
+Object.values(m.reactions).forEach(emoji=>{if(emoji)counts[emoji]=(counts[emoji]||0)+1});
+const chips=Object.entries(counts).map(([emoji,count])=>
+`<span class="reaction-chip">${emoji} ${count}</span>`).join("");
+if(chips)reactionsHTML=`<div class="reaction-line">${chips}</div>`;
+}
+div.innerHTML=`
+${replyHTML}${body}
+<div class="message-time">${formatTime(m.createdAt)}
+${m.edited?"<span class='edited-label'>edited</span>":""} ${receipt}</div>
+${reactionsHTML}`;
+div.addEventListener("click",()=>{
+selectedMessageId=messageDoc.id;selectedMessageData=m;
+modal("messageActionModal");
 });
+box.appendChild(div);
 
-/* IMAGE / FILE LINK SHARING */
-$("attachBtn").onclick = () => {
-  $("shareType").value = "image";
-  $("shareName").value = "";
-  $("shareUrl").value = "";
-  modal("shareLinkModal");
+/* DELIVERED / SEEN RECEIPTS */
+if(!mine&&!m.delivered){
+updateDoc(doc(db,"chats",chatId,"messages",messageDoc.id),{
+delivered:true,deliveredAt:serverTimestamp()
+}).catch(()=>{});
+}
+if(!mine&&!m.seen){
+updateDoc(doc(db,"chats",chatId,"messages",messageDoc.id),{
+seen:true,seenAt:serverTimestamp()
+}).catch(()=>{});
+}
+}
+box.scrollTop=box.scrollHeight;
+});
+}
+
+/* REPLY */
+function clearReply(){
+replyTarget=null;$("replyBar").classList.remove("show");
+}
+$("cancelReply").onclick=clearReply;
+$("replyMessageBtn").onclick=()=>{
+if(!selectedMessageData)return;
+const m=selectedMessageData;
+replyTarget={
+id:selectedMessageId,
+text:m.text||m.fileName||"Shared attachment",
+name:m.senderId===currentUser.uid?"You":(currentFriend?.name||"Friend")
+};
+$("replyBarText").textContent="Replying to "+replyTarget.name+": "+replyTarget.text;
+$("replyBar").classList.add("show");
+modal("messageActionModal",false);
+$("messageInput").focus();
 };
 
-$("closeShareModal").onclick = () => modal("shareLinkModal", false);
+/* COPY */
+$("copyMessageBtn").onclick=async()=>{
+if(!selectedMessageData)return;
+const text=selectedMessageData.text||selectedMessageData.fileUrl||"";
+try{
+await navigator.clipboard.writeText(text);
+notify("Message copied.");
+}catch{
+const input=document.createElement("textarea");
+input.value=text;document.body.appendChild(input);input.select();
+document.execCommand("copy");input.remove();notify("Message copied.");
+}
+modal("messageActionModal",false);
+};
 
-$("sendLinkBtn").onclick = async () => {
-  if (!currentChatId) return notify("Open a chat first.");
+/* EDIT */
+$("editMessageBtn").onclick=()=>{
+if(!selectedMessageData)return;
+if(selectedMessageData.senderId!==currentUser.uid){
+return notify("You can only edit your own messages.");
+}
+if(selectedMessageData.kind!=="text"){
+return notify("Only text messages can be edited.");
+}
+$("editMessageText").value=selectedMessageData.text||"";
+modal("messageActionModal",false);modal("editMessageModal");
+};
+$("cancelEditMessage").onclick=()=>modal("editMessageModal",false);
+$("saveEditedMessage").onclick=async()=>{
+const text=$("editMessageText").value.trim();
+if(!text)return notify("Message cannot be empty.");
+if(text.length>5000)return notify("Message is too long.");
+try{
+await updateDoc(doc(db,"chats",currentChatId,"messages",selectedMessageId),{
+text,edited:true,editedAt:serverTimestamp()
+});
+modal("editMessageModal",false);notify("Message updated.");
+}catch(error){notify("Edit failed: "+error.message)}
+};
 
-  const kind = $("shareType").value;
-  const url = $("shareUrl").value.trim();
-  const name = $("shareName").value.trim();
+/* DELETE */
+$("deleteMessageBtn").onclick=async()=>{
+if(!selectedMessageData)return;
+if(selectedMessageData.senderId!==currentUser.uid){
+modal("messageActionModal",false);
+return notify("You can only delete your own messages.");
+}
+if(!confirm("Delete this message for everyone?"))return;
+try{
+await deleteDoc(doc(db,"chats",currentChatId,"messages",selectedMessageId));
+modal("messageActionModal",false);notify("Message deleted.");
+}catch(error){notify("Delete failed: "+error.message)}
+};
+$("closeMessageAction").onclick=()=>modal("messageActionModal",false);
 
-  if (!validURL(url)) {
-    return notify("Please enter a valid HTTP or HTTPS link.");
-  }
+/* REACTIONS */
+document.querySelectorAll(".emoji-btn").forEach(button=>{
+button.onclick=async()=>{
+if(!selectedMessageId||!currentUser)return;
+const emoji=button.dataset.emoji;
+try{
+await updateDoc(doc(db,"chats",currentChatId,"messages",selectedMessageId),{
+reactions:{[currentUser.uid]:emoji}
+});
+modal("messageActionModal",false);
+}catch(error){notify("Reaction failed: "+error.message)}
+};
+});
 
-  const btn = $("sendLinkBtn");
-  setLoading(btn, true);
+/* SEND MESSAGE */
+async function sendMessage(){
+const text=$("messageInput").value.trim();
+if(!text||!currentChatId)return;
+$("messageInput").value="";
+const reply=replyTarget;
+clearReply();
+try{
+await addDoc(collection(db,"chats",currentChatId,"messages"),{
+text,senderId:currentUser.uid,createdAt:serverTimestamp(),
+delivered:false,deliveredAt:null,seen:false,seenAt:null,kind:"text",
+...(reply?{replyTo:reply.id,replyText:reply.text,replyName:reply.name}:{})
+});
+await updateDoc(doc(db,"chats",currentChatId),{
+lastMessage:text.slice(0,100),updatedAt:serverTimestamp()
+});
+}catch(error){notify("Message failed: "+error.message)}
+}
+$("sendBtn").onclick=sendMessage;
+$("messageInput").addEventListener("keydown",event=>{
+if(event.key==="Enter")sendMessage();
+});
 
-  try {
-    const label = name || (
-      kind === "image" ? "Shared image" : "Shared file"
-    );
-
-    await addDoc(
-      collection(db, "chats", currentChatId, "messages"),
-      {
-        text:label,
-        senderId:currentUser.uid,
-        createdAt:serverTimestamp(),
-        delivered:false,
-        deliveredAt:null,
-        seen:false,
-        seenAt:null,
-        kind,
-        fileUrl:url,
-        fileName:label
-      }
-    );
-
-    await updateDoc(doc(db, "chats", currentChatId), {
-      lastMessage:kind === "image" ? "📷 Image" : "📎 " + label,
-      updatedAt:serverTimestamp()
-    });
-
-    modal("shareLinkModal", false);
-    notify("Link shared successfully.");
-
-  } catch (error) {
-    notify("Sharing failed: " + error.message);
-  } finally {
-    setLoading(btn, false, "Share");
-  }
+/* SHARE IMAGE / FILE LINKS */
+$("attachBtn").onclick=()=>{
+$("shareType").value="image";$("shareName").value="";$("shareUrl").value="";
+modal("shareLinkModal");
+};
+$("closeShareModal").onclick=()=>modal("shareLinkModal",false);
+$("sendLinkBtn").onclick=async()=>{
+if(!currentChatId)return notify("Open a chat first.");
+const kind=$("shareType").value,url=$("shareUrl").value.trim(),name=$("shareName").value.trim();
+if(!validURL(url))return notify("Please enter a valid HTTP or HTTPS link.");
+const btn=$("sendLinkBtn");setLoading(btn,true);
+try{
+const label=name||(kind==="image"?"Shared image":"Shared file");
+await addDoc(collection(db,"chats",currentChatId,"messages"),{
+text:label,senderId:currentUser.uid,createdAt:serverTimestamp(),
+delivered:false,deliveredAt:null,seen:false,seenAt:null,
+kind,fileUrl:url,fileName:label
+});
+await updateDoc(doc(db,"chats",currentChatId),{
+lastMessage:kind==="image"?"📷 Image":"📎 "+label,
+updatedAt:serverTimestamp()
+});
+modal("shareLinkModal",false);notify("Link shared successfully.");
+}catch(error){notify("Sharing failed: "+error.message)}
+finally{setLoading(btn,false,"Share")}
 };
 
 /* CHAT LIST */
-function listenChats() {
-  if (stopChats) stopChats();
-
-  const chatsQuery = query(
-    collection(db, "chats"),
-    where("participants", "array-contains", currentUser.uid)
-  );
-
-  stopChats = onSnapshot(chatsQuery, async snapshot => {
-    const list = $("chatList");
-    list.innerHTML = "";
-
-    const chats = snapshot.docs.map(d => ({
-      id:d.id,
-      ...d.data()
-    }));
-
-    chats.sort((a, b) => {
-      const at = a.updatedAt?.toMillis?.() || 0;
-      const bt = b.updatedAt?.toMillis?.() || 0;
-      return bt - at;
-    });
-
-    for (const chat of chats) {
-      const friendId = chat.participants.find(
-        id => id !== currentUser.uid
-      );
-
-      if (!friendId) continue;
-
-      const friend = await getUser(friendId);
-      if (!friend) continue;
-
-      const row = document.createElement("div");
-      row.className = "user-row";
-
-      row.innerHTML = `
-        <div class="avatar">${profileHTML(friend)}</div>
-        <div class="user-info">
-          <div class="user-name">
-            ${escapeHTML(friend.name || "Friend")}
-          </div>
-          <div class="user-status">
-            ${escapeHTML(chat.lastMessage || "Start chatting")}
-          </div>
-        </div>`;
-
-      row.onclick = () => openChat(friendId, friend);
-
-      list.appendChild(row);
-    }
-
-    if (chats.length === 0) {
-      list.innerHTML = `
-        <div class="empty">
-          No chats yet.<br>
-          Tap + to find your friends.
-        </div>`;
-    }
-  });
+function listenChats(){
+if(stopChats)stopChats();
+const chatsQuery=query(collection(db,"chats"),where("participants","array-contains",currentUser.uid));
+stopChats=onSnapshot(chatsQuery,async snapshot=>{
+const list=$("chatList");list.innerHTML="";
+const chats=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+chats.sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));
+for(const chat of chats){
+const friendId=chat.participants.find(id=>id!==currentUser.uid);
+if(!friendId)continue;
+const friend=await getUser(friendId);if(!friend)continue;
+const row=document.createElement("div");row.className="user-row";
+row.innerHTML=`<div class="avatar">${profileHTML(friend)}</div>
+<div class="user-info"><div class="user-name">${escapeHTML(friend.name||"Friend")}</div>
+<div class="user-status">${escapeHTML(chat.lastMessage||"Start chatting")}</div></div>`;
+row.onclick=()=>openChat(friendId,friend);list.appendChild(row);
+}
+if(chats.length===0)list.innerHTML='<div class="empty">No chats yet.<br>Tap + to find your friends.</div>';
+});
 }
 
 /* SEARCH */
-$("friendSearch").addEventListener("input", async () => {
-  const term = $("friendSearch").value.trim().toLowerCase();
-
-  if (!term) {
-    listenChats();
-    return;
-  }
-
-  try {
-    const result = await getDocs(query(
-      collection(db, "users"),
-      where("username", "==", term)
-    ));
-
-    const list = $("chatList");
-    list.innerHTML = "";
-
-    result.forEach(userDoc => {
-      if (userDoc.id === currentUser.uid) return;
-
-      const friend = userDoc.data();
-      const row = document.createElement("div");
-
-      row.className = "user-row";
-
-      row.innerHTML = `
-        <div class="avatar">${profileHTML(friend)}</div>
-        <div class="user-info">
-          <div class="user-name">
-            ${escapeHTML(friend.name)}
-          </div>
-          <div class="user-status">
-            @${escapeHTML(friend.username)}
-          </div>
-        </div>`;
-
-      row.onclick = () => openChat(userDoc.id, friend);
-
-      list.appendChild(row);
-    });
-
-    if (list.innerHTML === "") {
-      list.innerHTML = '<div class="empty">No user found.</div>';
-    }
-
-  } catch (error) {
-    console.error(error);
-  }
+$("friendSearch").addEventListener("input",async()=>{
+const term=$("friendSearch").value.trim().toLowerCase();
+if(!term){listenChats();return}
+try{
+const result=await getDocs(query(collection(db,"users"),where("username","==",term)));
+const list=$("chatList");list.innerHTML="";
+result.forEach(userDoc=>{
+if(userDoc.id===currentUser.uid)return;
+const friend=userDoc.data(),row=document.createElement("div");
+row.className="user-row";
+row.innerHTML=`<div class="avatar">${profileHTML(friend)}</div>
+<div class="user-info"><div class="user-name">${escapeHTML(friend.name)}</div>
+<div class="user-status">@${escapeHTML(friend.username)}</div></div>`;
+row.onclick=()=>openChat(userDoc.id,friend);list.appendChild(row);
+});
+if(!list.innerHTML)list.innerHTML='<div class="empty">No user found.</div>';
+}catch(error){console.error(error)}
 });
 
 /* TABS */
-document.querySelectorAll(".tab").forEach(button => {
-  button.onclick = () => {
-    document.querySelectorAll(".tab").forEach(t =>
-      t.classList.remove("active")
-    );
-
-    button.classList.add("active");
-
-    document.querySelectorAll(".tab-content").forEach(t =>
-      t.classList.add("hidden")
-    );
-
-    $(button.dataset.tab + "Tab").classList.remove("hidden");
-  };
+document.querySelectorAll(".tab").forEach(button=>{
+button.onclick=()=>{
+document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+button.classList.add("active");
+document.querySelectorAll(".tab-content").forEach(t=>t.classList.add("hidden"));
+$(button.dataset.tab+"Tab").classList.remove("hidden");
+};
 });
 
 /* BACK */
-$("backHome").onclick = () => {
-  if (stopMessages) stopMessages();
-  if (stopFriendStatus) stopFriendStatus();
-  if (stopTyping) stopTyping();
-
-  currentChatId = null;
-  currentFriend = null;
-
-  showScreen("homeScreen");
+$("backHome").onclick=()=>{
+if(stopMessages)stopMessages();
+if(stopFriendStatus)stopFriendStatus();
+if(stopTyping)stopTyping();
+currentChatId=null;currentFriend=null;clearReply();
+showScreen("homeScreen");
 };
 
-/* MENU AND SETTINGS */
-$("menuBtn").onclick = () => modal("menuModal");
-$("closeMenu").onclick = () => modal("menuModal", false);
-
-$("menuSettings").onclick = () => {
-  modal("menuModal", false);
-  showScreen("settingsScreen");
+/* MENU */
+$("menuBtn").onclick=()=>modal("menuModal");
+$("closeMenu").onclick=()=>modal("menuModal",false);
+$("menuSettings").onclick=()=>{modal("menuModal",false);showScreen("settingsScreen")};
+$("settingsBack").onclick=()=>showScreen("homeScreen");
+$("homeSearchBtn").onclick=()=>{
+$("friendSearch").focus();
+$("friendSearch").scrollIntoView({behavior:"smooth",block:"center"});
 };
-
-$("settingsBack").onclick = () => showScreen("homeScreen");
-
-$("homeSearchBtn").onclick = () => {
-  $("friendSearch").focus();
-  $("friendSearch").scrollIntoView({behavior:"smooth",block:"center"});
-};
-
-$("chatMenuBtn").onclick = () => {
-  notify("More chat options coming soon.");
-};
-
-$("menuLogout").onclick = () => signOut(auth);
-$("logoutBtn").onclick = () => signOut(auth);
+$("chatMenuBtn").onclick=()=>notify("More chat options coming soon.");
+$("menuLogout").onclick=()=>signOut(auth);
+$("logoutBtn").onclick=()=>signOut(auth);
 
 /* EDIT PROFILE */
-$("editProfileBtn").onclick = () => {
-  $("editName").value = currentProfile?.name || "";
-  $("editPhoto").value = currentProfile?.photoURL || "";
-  modal("editProfileModal");
+$("editProfileBtn").onclick=()=>{
+$("editName").value=currentProfile?.name||"";
+$("editPhoto").value=currentProfile?.photoURL||"";
+modal("editProfileModal");
 };
-
-$("closeEditProfile").onclick = () =>
-  modal("editProfileModal", false);
-
-$("saveProfileBtn").onclick = async () => {
-  const name = $("editName").value.trim();
-  const photoURL = $("editPhoto").value.trim();
-
-  if (!name) return notify("Enter your name.");
-
-  if (photoURL && !validURL(photoURL)) {
-    return notify("Invalid photo URL.");
-  }
-
-  try {
-    await updateDoc(doc(db, "users", currentUser.uid), {
-      name,
-      photoURL
-    });
-
-    currentProfile.name = name;
-    currentProfile.photoURL = photoURL;
-    userCache[currentUser.uid] = currentProfile;
-
-    await loadProfile(currentUser);
-
-    modal("editProfileModal", false);
-    notify("Profile updated.");
-
-  } catch (error) {
-    notify(error.message);
-  }
+$("closeEditProfile").onclick=()=>modal("editProfileModal",false);
+$("saveProfileBtn").onclick=async()=>{
+const name=$("editName").value.trim(),photoURL=$("editPhoto").value.trim();
+if(!name)return notify("Enter your name.");
+if(photoURL&&!validURL(photoURL))return notify("Invalid photo URL.");
+try{
+await updateDoc(doc(db,"users",currentUser.uid),{name,photoURL});
+currentProfile.name=name;currentProfile.photoURL=photoURL;
+userCache[currentUser.uid]=currentProfile;
+await loadProfile(currentUser);
+modal("editProfileModal",false);notify("Profile updated.");
+}catch(error){notify(error.message)}
 };
 
 /* AUTH STATE */
-onAuthStateChanged(auth, async user => {
-  if (!user) {
-    currentUser = null;
-    currentProfile = null;
-
-    if (stopChats) stopChats();
-    if (stopMessages) stopMessages();
-    if (stopFriendStatus) stopFriendStatus();
-    if (stopTyping) stopTyping();
-
-    showScreen("welcomeScreen");
-    return;
-  }
-
-  if (!user.emailVerified) {
-    showScreen("verifyScreen");
-    return;
-  }
-
-  try {
-    currentUser = user;
-
-    await loadProfile(user);
-    await startPresence();
-
-    listenChats();
-
-    showScreen("homeScreen");
-
-  } catch (error) {
-    notify(error.message);
-    await signOut(auth);
-  }
+onAuthStateChanged(auth,async user=>{
+if(!user){
+currentUser=null;currentProfile=null;
+if(stopChats)stopChats();if(stopMessages)stopMessages();
+if(stopFriendStatus)stopFriendStatus();if(stopTyping)stopTyping();
+showScreen("welcomeScreen");return;
+}
+if(!user.emailVerified){showScreen("verifyScreen");return}
+try{
+currentUser=user;
+await loadProfile(user);
+await startPresence();
+listenChats();
+showScreen("homeScreen");
+}catch(error){notify(error.message);await signOut(auth)}
 });
 </script>
 </body>
