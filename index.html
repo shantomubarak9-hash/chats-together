@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -289,14 +288,14 @@ getFirestore,doc,setDoc,getDoc,collection,query,where,
 onSnapshot,addDoc,serverTimestamp,orderBy
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-const firebaseConfig={
-apiKey:"AIzaSyB-GtgXmjUrhsR4ZPJ3TVTGPjDf2QZBt0",
-authDomain:"chats-7bb7a.firebaseapp.com",
-projectId:"chats-7bb7a",
-storageBucket:"chats-7bb7a.firebasestorage.app",
-messagingSenderId:"175836427218",
-appId:"1:175836427218:web:0cac4bdacda3c736b10e0b",
-measurementId:"G-XDJ3Z4CL3Q"
+const firebaseConfig = {
+  apiKey: "AIzaSyB-GtgXmjUrhsR4ZPJ3VTVTGPjDf2QZBt0",
+  authDomain: "chats-7bb7a.firebaseapp.com",
+  projectId: "chats-7bb7a",
+  storageBucket: "chats-7bb7a.firebasestorage.app",
+  messagingSenderId: "175836427218",
+  appId: "1:175836427218:web:0cac4bdacda3c736b10e0b",
+  measurementId: "G-XDJ3Z4CL3Q"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -322,7 +321,7 @@ const m={
 'auth/network-request-failed':'Network error. Check your internet.',
 'permission-denied':'Firebase permission denied. Check Firestore Rules.'
 };
-return m[e.code]||e.message;
+return (e.code?e.code+': ':'')+(m[e.code]||e.message||'Unknown error');
 }
 
 window.startVerification=async function(){
@@ -360,6 +359,9 @@ const password=$('loginPassword').value;
 
 if(!email||!password)return alert('Enter email and password.');
 
+const loginButton=document.querySelector('#login .primary');
+if(loginButton){loginButton.disabled=true;loginButton.textContent='Logging in...';}
+
 try{
 const c=await signInWithEmailAndPassword(auth,email,password);
 await reload(c.user);
@@ -390,6 +392,8 @@ listenChats();
 
 }catch(e){
 alert('Login error: '+errText(e));
+}finally{
+if(loginButton){loginButton.disabled=false;loginButton.textContent='Log in';}
 }
 };
 
