@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075e45">
+<title>Chat Together</title>
+<style>
+:root{--green:#087f5b;--deep:#075e45;--lime:#b7f36b;--bg:#f4f7f5;--ink:#17231e;--muted:#718078;--line:#e5ece8}
+*{box-sizing:border-box}body{margin:0;background:#e8efeb;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.app{width:100%;max-width:480px;min-height:100dvh;margin:auto;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 35px #1232}
+.screen{display:none;min-height:100dvh}.screen.active{display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--deep)}
+.brandmark{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#19c783,#056044);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 6px 16px #087f5b40}
+.splash{align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 35%,#168c65,#064a39 72%);color:white;padding:28px}
+.splash .brandmark{width:104px;height:104px;border-radius:34px;font-size:54px;background:linear-gradient(145deg,#b9ff70,#08a66d);color:#075e45}
+.splash h1{font-size:32px;margin:22px 0 8px}.splash p{color:#d4f5e5;margin:0}.loader{width:130px;height:4px;background:#ffffff40;border-radius:8px;margin-top:42px;overflow:hidden}.loader:after{content:"";display:block;height:100%;width:45%;background:#c8ff83;border-radius:8px;animation:load 1.5s infinite}@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+.auth{padding:28px 24px 34px;justify-content:center;background:linear-gradient(160deg,#fafffc,#edf5f0)}
+.auth h1{font-size:29px;margin:28px 0 8px}.sub{color:var(--muted);line-height:1.5;margin:0 0 25px}
+.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin:0 0 7px;color:#34463d}.field input{width:100%;padding:15px;border:1px solid #dce7e0;border-radius:14px;background:white;outline:none}.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #087f5b15}
+.primary{width:100%;padding:15px;border-radius:14px;color:white;font-weight:700;background:linear-gradient(100deg,#087f5b,#0a9c6b);box-shadow:0 7px 16px #087f5b30;margin-top:12px}.textbtn{background:none;color:var(--green);font-weight:700;padding:10px}.authfoot{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}.notice{background:#fff8df;border:1px solid #f3e5ad;color:#715b13;padding:12px;border-radius:12px;font-size:12px;line-height:1.45;margin-top:14px}
+.otpboxes{display:flex;gap:8px;margin:20px 0}.otpboxes input{width:16.2%;min-width:0;text-align:center;font-size:22px;font-weight:700;padding:14px 0;border:1px solid #dce7e0;border-radius:12px;background:white}
+.topbar{background:var(--deep);color:white;padding:17px 18px 12px}.topline{display:flex;justify-content:space-between;align-items:center}.topbar .brand{color:white}.topbar .brandmark{background:#ffffff20;color:white;box-shadow:none}.topicons{display:flex;gap:18px;font-size:21px}.search{margin-top:16px;background:#ffffff18;border-radius:12px;padding:11px 13px;color:#d8eee4;display:flex;gap:9px}.search input{border:0;outline:0;background:none;color:white;width:100%}.search input::placeholder{color:#c2dfd2}
+.tabs{display:flex;background:var(--deep);color:#c6e2d5;justify-content:space-around}.tab{flex:1;text-align:center;padding:13px 2px 11px;font-size:12px;font-weight:700;background:none;color:inherit;border-bottom:3px solid transparent}.tab.active{color:white;border-color:#b7f36b}
+.content{flex:1;overflow:auto;padding-bottom:80px}.chatrow{display:flex;align-items:center;gap:13px;padding:13px 16px;background:white;border-bottom:1px solid var(--line);cursor:pointer}.avatar{width:51px;height:51px;border-radius:50%;background:linear-gradient(145deg,#c9f3d9,#83c9a4);display:grid;place-items:center;color:#176347;font-weight:800;font-size:18px;flex-shrink:0}.chatinfo{flex:1;min-width:0}.chatname{font-weight:700;margin-bottom:5px}.preview{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chatmeta{font-size:11px;color:var(--muted);align-self:flex-start;text-align:right}.unread{background:var(--green);color:white;border-radius:20px;padding:3px 7px;display:inline-block;margin-top:7px}
+.fab{position:absolute;right:20px;bottom:92px;width:58px;height:58px;border-radius:20px;background:#a8ed64;color:#075e45;font-size:27px;box-shadow:0 8px 20px #0002}
+.bottomnav{position:absolute;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px max(10px,env(safe-area-inset-bottom))}.navbtn{background:none;color:#7a8981;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:60px}.navbtn b{font-size:21px;font-weight:400}.navbtn.active{color:var(--green);font-weight:700}
+.pagehead{background:var(--deep);color:white;padding:20px;font-size:21px;font-weight:800}.empty{padding:55px 28px;text-align:center;color:var(--muted)}.empty .big{font-size:46px;margin-bottom:14px}.profilecard{background:white;padding:28px 20px;text-align:center}.profilecard .avatar{width:82px;height:82px;margin:auto;font-size:27px}.settingrow{padding:17px;background:white;border-bottom:1px solid var(--line);display:flex;gap:13px;align-items:center}.settingrow span:last-child{margin-left:auto;color:#98a49d}
+.chatview{background:#eaf2ed}.chathead{background:var(--deep);color:white;padding:12px;display:flex;align-items:center;gap:12px}.chathead .avatar{width:40px;height:40px}.messages{flex:1;padding:18px 12px;display:flex;flex-direction:column;gap:10px;overflow:auto;background:linear-gradient(#eaf2eddd,#eaf2eddd),radial-gradient(#c7d9ce 1px,transparent 1px);background-size:auto,18px 18px}.bubble{max-width:80%;padding:11px 13px;border-radius:14px;background:white;box-shadow:0 1px 2px #0001;font-size:14px;line-height:1.4}.bubble.mine{align-self:flex-end;background:#d8f8c8}.composer{display:flex;gap:8px;padding:10px;background:#f7faf8}.composer input{flex:1;border:0;border-radius:22px;padding:13px;outline:0}.composer button{width:45px;border-radius:50%;background:var(--green);color:white;font-size:18px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="splash" class="screen active splash">
+    <div class="brandmark">✉</div><h1>Chat Together</h1><p>Connect • Chat • Share</p><div class="loader"></div>
+  </section>
+
+  <section id="welcome" class="screen auth">
+    <div class="brand"><div class="brandmark">✉</div> Chat Together</div>
+    <h1>Stay connected.</h1><p class="sub">Simple, private and friendly conversations with the people who matter.</p>
+    <button class="primary" onclick="show('signup')">Create account</button>
+    <button class="textbtn" onclick="show('login')">I already have an account · Log in</button>
+  </section>
+
+  <section id="signup" class="screen auth">
+    <div class="brand"><div class="brandmark">✉</div> Chat Together</div>
+    <h1>Create account</h1><p class="sub">Join Chat Together and start connecting.</p>
+    <div class="field"><label>Full name</label><input id="fullName" placeholder="Your name" autocomplete="name"></div>
+    <div class="field"><label>Username</label><input id="username" placeholder="Choose a username" autocomplete="username"></div>
+    <div class="field"><label>Email address</label><input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+    <div class="field"><label>Password</label><input id="signupPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password"></div>
+    <button class="primary" onclick="startVerification()">Continue to email verification</button>
+    <div class="notice">Frontend preview: this button demonstrates the verification screen only. Real email codes will be connected securely with Firebase/backend in a later step.</div>
+    <div class="authfoot">Already have an account? <button class="textbtn" onclick="show('login')">Log in</button></div>
+  </section>
+
+  <section id="verify" class="screen auth">
+    <div class="brand"><div class="brandmark">✉</div> Chat Together</div>
+    <h1>Verify your email</h1><p class="sub">Enter the 6-digit code sent to <b id="verifyAddress">your email</b>.</p>
+    <div class="otpboxes">
+      <input maxlength="1" inputmode="numeric" aria-label="Code digit 1"><input maxlength="1" inputmode="numeric" aria-label="Code digit 2"><input maxlength="1" inputmode="numeric" aria-label="Code digit 3"><input maxlength="1" inputmode="numeric" aria-label="Code digit 4"><input maxlength="1" inputmode="numeric" aria-label="Code digit 5"><input maxlength="1" inputmode="numeric" aria-label="Code digit 6">
+    </div>
+    <button class="primary" onclick="demoVerify()">Verify email</button>
+    <button class="textbtn" onclick="show('signup')">Change email</button>
+    <div class="notice">Demo only — no email or real OTP is sent yet. Do not use a real password in this preview.</div>
+  </section>
+
+  <section id="login" class="screen auth">
+    <div class="brand"><div class="brandmark">✉</div> Chat Together</div>
+    <h1>Welcome back</h1><p class="sub">Log in to continue your conversations.</p>
+    <div class="field"><label>Email address</label><input type="email" placeholder="you@example.com"></div>
+    <div class="field"><label>Password</label><input type="password" placeholder="Your password"></div>
+    <button class="primary" onclick="alert('Login will work after Firebase Authentication is connected.')">Log in</button>
+    <div class="authfoot">New to Chat Together? <button class="textbtn" onclick="show('signup')">Create account</button></div>
+  </section>
+
+  <section id="home" class="screen">
+    <header class="topbar">
+      <div class="topline"><div class="brand"><div class="brandmark">✉</div> Chat Together</div><div class="topicons"><span>⌕</span><span>⋮</span></div></div>
+      <div class="search">⌕ <input placeholder="Search chats"></div>
+    </header>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this,'chats')">CHATS</button>
+      <button class="tab" onclick="switchTab(this,'updates')">UPDATES</button>
+      <button class="tab" onclick="switchTab(this,'communities')">COMMUNITIES</button>
+      <button class="tab" onclick="switchTab(this,'calls')">CALLS</button>
+    </div>
+    <main id="homeContent" class="content">
+      <div id="chats">
+        <div class="chatrow" onclick="openChat('Alex Morgan','AM')"><div class="avatar">AM</div><div class="chatinfo"><div class="chatname">Alex Morgan</div><div class="preview">Hey! How are you doing?</div></div><div class="chatmeta">10:42<br><span class="unread">2</span></div></div>
+        <div class="chatrow" onclick="openChat('Sarah Lee','SL')"><div class="avatar">SL</div><div class="chatinfo"><div class="chatname">Sarah Lee</div><div class="preview">📷 Photo</div></div><div class="chatmeta">Yesterday</div></div>
+        <div class="chatrow" onclick="openChat('Design Team','DT')"><div class="avatar">DT</div><div class="chatinfo"><div class="chatname">Design Team</div><div class="preview">You: The new design looks great!</div></div><div class="chatmeta">Yesterday</div></div>
+        <div class="chatrow" onclick="openChat('David Kim','DK')"><div class="avatar">DK</div><div class="chatinfo"><div class="chatname">David Kim</div><div class="preview">Voice message</div></div><div class="chatmeta">Mon</div></div>
+      </div>
+      <div id="updates" class="hidden"><div class="pagehead">Updates</div><div class="empty"><div class="big">◉</div><b>Status updates</b><p>See what your friends are sharing. Status feature will be connected in a later step.</p></div></div>
+      <div id="communities" class="hidden"><div class="pagehead">Communities</div><div class="empty"><div class="big">♧</div><b>Bring groups together</b><p>Community creation and group announcements are coming soon.</p></div></div>
+      <div id="calls" class="hidden"><div class="pagehead">Calls</div><div class="empty"><div class="big">☎</div><b>Stay close with calls</b><p>Your recent calls will appear here after calling is connected.</p></div></div>
+    </main>
+    <button class="fab" onclick="alert('New chat will be connected to contacts and user search later.')">＋</button>
+    <nav class="bottomnav">
+      <button class="navbtn active" onclick="showHomeTab('chats',this)"><b>▤</b>Chats</button>
+      <button class="navbtn" onclick="showHomeTab('updates',this)"><b>◉</b>Updates</button>
+      <button class="navbtn" onclick="showHomeTab('communities',this)"><b>♧</b>Communities</button>
+      <button class="navbtn" onclick="showHomeTab('calls',this)"><b>☎</b>Calls</button>
+      <button class="navbtn" onclick="show('settings')"><b>⚙</b>Settings</button>
+    </nav>
+  </section>
+
+  <section id="chatview" class="screen chatview">
+    <header class="chathead"><button class="textbtn" style="color:white" onclick="show('home')">‹</button><div class="avatar" id="chatAvatar">AM</div><div><b id="chatTitle">Alex Morgan</b><div style="font-size:11px;color:#c9e8d9">Tap for contact info</div></div><span style="margin-left:auto">☎　⋮</span></header>
+    <div id="messages" class="messages"><div class="bubble">Hi! Welcome to Chat Together 👋</div><div class="bubble mine">This is a frontend preview.</div></div>
+    <form class="composer" onsubmit="sendMessage(event)"><input id="messageInput" placeholder="Message" autocomplete="off"><button type="submit">➤</button></form>
+  </section>
+
+  <section id="settings" class="screen">
+    <div class="pagehead">Settings</div>
+    <div class="profilecard"><div class="avatar">CT</div><h2 style="margin:12px 0 4px">Your Profile</h2><div style="color:#718078;font-size:13px">Set up your name and profile photo</div></div>
+    <div class="settingrow">👤 <b>Account</b><span>›</span></div><div class="settingrow">🔒 <b>Privacy</b><span>›</span></div><div class="settingrow">💬 <b>Chats</b><span>›</span></div><div class="settingrow">🔔 <b>Notifications</b><span>›</span></div><div class="settingrow">🎨 <b>Theme</b><span>›</span></div>
+    <button class="primary" style="width:calc(100% - 36px);margin:20px 18px" onclick="show('home')">Back to Chats</button>
+  </section>
+</div>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+setTimeout(()=>{if(document.getElementById('splash').classList.contains('active'))show('welcome')},1500);
+function startVerification(){
+ const name=document.getElementById('fullName').value.trim(),user=document.getElementById('username').value.trim(),email=document.getElementById('signupEmail').value.trim(),pass=document.getElementById('signupPassword').value;
+ if(!name||!user||!email||!pass){alert('Please complete all fields.');return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Please enter a valid email address.');return}
+ if(pass.length<8){alert('Password must be at least 8 characters.');return}
+ document.getElementById('verifyAddress').textContent=email;show('verify');
+}
+function demoVerify(){const digits=[...document.querySelectorAll('.otpboxes input')].map(x=>x.value).join('');if(digits.length!==6){alert('Enter all 6 digits to preview the next screen.');return}alert('This is only a frontend demo. Real email verification will be added with the backend.');show('home')}
+document.querySelectorAll('.otpboxes input').forEach((input,i,all)=>{input.addEventListener('input',()=>{input.value=input.value.replace(/\D/g,'').slice(0,1);if(input.value&&all[i+1])all[i+1].focus()});input.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!input.value&&all[i-1])all[i-1].focus()})});
+function switchTab(btn,id){document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');showHomeTab(id)}
+function showHomeTab(id,btn){['chats','updates','communities','calls'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.navbtn').forEach(n=>n.classList.remove('active'));if(btn)btn.classList.add('active');else{const map={chats:0,updates:1,communities:2,calls:3};document.querySelectorAll('.navbtn')[map[id]].classList.add('active')}}
+function openChat(name,initials){document.getElementById('chatTitle').textContent=name;document.getElementById('chatAvatar').textContent=initials;show('chatview')}
+function sendMessage(e){e.preventDefault();const input=document.getElementById('messageInput'),value=input.value.trim();if(!value)return;const bubble=document.createElement('div');bubble.className='bubble mine';bubble.textContent=value;document.getElementById('messages').appendChild(bubble);input.value='';document.getElementById('messages').scrollTop=document.getElementById('messages').scrollHeight}
+</script>
+</body>
+  </html>
